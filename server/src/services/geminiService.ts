@@ -22,38 +22,46 @@ import { z } from "zod";
 
 // ── Zod schema for the extracted resume ──────────────────────────────────
 
+// Helper: treat null/undefined string fields from Gemini as ""
+const nullableString = (fallback = "") =>
+  z
+    .string()
+    .nullable()
+    .optional()
+    .transform((v) => (v ?? fallback).trim());
+
 const SkillSchema = z.object({
   name: z.string().trim().min(1),
-  category: z.string().trim().default("General"),
-  evidence: z.string().trim().default(""),
+  category: nullableString("General").transform((v) => v || "General"),
+  evidence: nullableString(""),
 });
 
 const EducationSchema = z.object({
-  qualification: z.string().trim().default(""),
-  institution: z.string().trim().default(""),
-  fieldOfStudy: z.string().trim().default(""),
-  graduationYear: z.number().int().nullable().default(null),
+  qualification: nullableString(""),
+  institution: nullableString(""),
+  fieldOfStudy: nullableString(""),
+  graduationYear: z.number().int().nullable().optional().transform((v) => v ?? null),
 });
 
 const ExperienceSchema = z.object({
-  organization: z.string().trim().default(""),
-  designation: z.string().trim().default(""),
-  description: z.string().trim().default(""),
-  startDate: z.string().nullable().default(null),
-  endDate: z.string().nullable().default(null),
+  organization: nullableString(""),
+  designation: nullableString(""),
+  description: nullableString(""),
+  startDate: z.string().nullable().optional().transform((v) => v ?? null),
+  endDate: z.string().nullable().optional().transform((v) => v ?? null),
 });
 
 const ProjectSchema = z.object({
-  name: z.string().trim().default(""),
-  description: z.string().trim().default(""),
-  technologies: z.array(z.string().trim()).default([]),
-  achievements: z.array(z.string().trim()).default([]),
+  name: nullableString(""),
+  description: nullableString(""),
+  technologies: z.array(z.string().trim()).nullable().optional().transform((v) => v ?? []),
+  achievements: z.array(z.string().trim()).nullable().optional().transform((v) => v ?? []),
 });
 
 const CertificationSchema = z.object({
-  name: z.string().trim().default(""),
-  issuer: z.string().trim().default(""),
-  issueDate: z.string().nullable().default(null),
+  name: nullableString(""),
+  issuer: nullableString(""),
+  issueDate: z.string().nullable().optional().transform((v) => v ?? null),
 });
 
 export const ExtractedDataSchema = z.object({
