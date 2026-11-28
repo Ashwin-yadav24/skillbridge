@@ -161,11 +161,11 @@ After running `npm run dev`:
 | Phase | Description                                | Status     |
 | ----- | ------------------------------------------ | ---------- |
 | 1     | Project foundation & architecture          | ✅ Complete |
-| 2     | UI/UX & frontend development               | ⬜ Pending  |
-| 3     | Authentication & user management           | ⬜ Pending  |
-| 4     | Resume upload & AI parsing                 | ⬜ Pending  |
-| 5     | Occupation & skills database               | ⬜ Pending  |
-| 6     | Skill gap analysis engine                  | ⬜ Pending  |
+| 2     | UI/UX & frontend development               | ✅ Complete |
+| 3     | Authentication & user management           | ✅ Complete |
+| 4     | Resume upload & AI parsing                 | ✅ Complete |
+| 5     | Occupation & skills database               | ✅ Complete |
+| 6     | Skill gap analysis engine                  | ✅ Complete |
 | 7     | PMKVY course & training-centre integration | ⬜ Pending  |
 | 8     | AI recommendation engine & career roadmap  | ⬜ Pending  |
 | 9     | Semantic search & RAG career assistant     | ⬜ Pending  |

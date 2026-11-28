@@ -463,6 +463,231 @@ export const analysisApi = {
     }),
 };
 
+// ── Phase 7: Course, Centre & Recommendation types ─────────────────────────
+
+export interface ApiCourse {
+  _id: string;
+  courseName: string;
+  slug: string;
+  description?: string;
+  courseCode?: string;
+  qualificationCode?: string;
+  qpCode?: string;
+  sector: ApiSector | string;
+  nsqfLevel?: number;
+  duration?: number;
+  durationUnit: "hours" | "days" | "weeks" | "months";
+  learningOutcomes: string[];
+  skillsCovered: string[];
+  eligibility?: string;
+  certificationInformation?: string;
+  schemeAssociations: ApiSchemeAssociation[];
+  providerInformation?: { name: string; website?: string; accreditationId?: string };
+  sourceInformation: ApiOccupationSource & { lastSyncedAt?: string };
+  verificationStatus: "demo" | "imported" | "verified" | "pending";
+  lastVerifiedAt?: string;
+  lastUpdatedAt?: string;
+  isActive: boolean;
+  mappedSkills?: Array<{
+    _id: string;
+    skillId: { _id: string; name: string; category: string; normalizedName: string };
+    learningOutcome?: string;
+    coverageLevel: string;
+  }>;
+}
+
+export interface ApiTrainingCentre {
+  _id: string;
+  centreName: string;
+  centreCode?: string;
+  description?: string;
+  address?: string;
+  city: string;
+  district?: string;
+  state: string;
+  pinCode?: string;
+  latitude?: number;
+  longitude?: number;
+  contactInformation?: {
+    phone?: string;
+    email?: string;
+    website?: string;
+    verified: boolean;
+  };
+  affiliatedSchemes: Array<{ schemeName: string; schemeCode?: string; verified: boolean }>;
+  availableCourses: Array<ApiCourse | string>;
+  availabilityStatus: "unknown" | "verified_open" | "verified_closed" | "demo";
+  sourceInformation: ApiOccupationSource & { lastSyncedAt?: string };
+  verificationStatus: "demo" | "imported" | "verified" | "pending";
+  lastVerifiedAt?: string;
+  lastUpdatedAt?: string;
+  isActive: boolean;
+}
+
+export interface ApiRecommendedCourseItem {
+  courseId: string;
+  courseName: string;
+  slug: string;
+  sectorName: string;
+  nsqfLevel?: number;
+  duration?: number;
+  durationUnit?: string;
+  verificationStatus: string;
+  pmkvyAssociated: boolean;
+  relevanceScore: number;
+  coveredMissingSkills: string[];
+  coveredPartialSkills: string[];
+  explanation: string;
+}
+
+export interface ApiCourseRecommendation {
+  _id: string;
+  userId: string;
+  analysisId: string;
+  occupationId: string;
+  occupationTitle: string;
+  missingSkills: string[];
+  partialSkills: string[];
+  recommendedCourses: ApiRecommendedCourseItem[];
+  recommendationMethod: string;
+  generatedAt: string;
+}
+
+export const coursesApi = {
+  list: (params?: Record<string, string>) => {
+    const qs = params ? "?" + new URLSearchParams(params).toString() : "";
+    return request<{ success: boolean; data: ApiCourse[]; pagination: ApiPagination }>(
+      `/api/courses${qs}`,
+      null
+    );
+  },
+  getSectors: () =>
+    request<{ success: boolean; data: ApiSector[] }>("/api/courses/sectors", null),
+  getById: (id: string) =>
+    request<{ success: boolean; data: ApiCourse }>(`/api/courses/${id}`, null),
+  getCentres: (id: string) =>
+    request<{ success: boolean; data: ApiTrainingCentre[] }>(
+      `/api/courses/${id}/centres`,
+      null
+    ),
+};
+
+export const centresApi = {
+  list: (params?: Record<string, string>) => {
+    const qs = params ? "?" + new URLSearchParams(params).toString() : "";
+    return request<{
+      success: boolean;
+      data: ApiTrainingCentre[];
+      pagination: ApiPagination;
+    }>(`/api/centres${qs}`, null);
+  },
+  getById: (id: string) =>
+    request<{ success: boolean; data: ApiTrainingCentre }>(`/api/centres/${id}`, null),
+  getCourses: (id: string) =>
+    request<{ success: boolean; data: ApiCourse[] }>(`/api/centres/${id}/courses`, null),
+};
+
+export const recommendationsApi = {
+  generateForAnalysis: (token: string, analysisId: string, limit = 10) =>
+    request<{ success: boolean; data: ApiCourseRecommendation }>(
+      "/api/recommendations/courses",
+      token,
+      { method: "POST", body: { analysisId, limit } }
+    ),
+  list: (token: string) =>
+    request<{ success: boolean; data: ApiCourseRecommendation[] }>(
+      "/api/recommendations/courses",
+      token
+    ),
+  getById: (token: string, id: string) =>
+    request<{ success: boolean; data: ApiCourseRecommendation }>(
+      `/api/recommendations/courses/${id}`,
+      token
+    ),
+};
+
+export const adminCoursesApi = {
+  list: (token: string, params?: Record<string, string>) => {
+    const qs = params ? "?" + new URLSearchParams(params).toString() : "";
+    return request<{ success: boolean; data: ApiCourse[]; pagination: ApiPagination }>(
+      `/api/admin/courses${qs}`,
+      token
+    );
+  },
+  create: (token: string, body: Record<string, unknown>) =>
+    request<{ success: boolean; data: ApiCourse }>("/api/admin/courses", token, {
+      method: "POST",
+      body,
+    }),
+  update: (token: string, id: string, body: Record<string, unknown>) =>
+    request<{ success: boolean; data: ApiCourse }>(`/api/admin/courses/${id}`, token, {
+      method: "PATCH",
+      body,
+    }),
+  deactivate: (token: string, id: string) =>
+    request<{ success: boolean; message: string }>(`/api/admin/courses/${id}`, token, {
+      method: "DELETE",
+    }),
+  import: async (token: string, file: File, preview = false) => {
+    const baseUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5001";
+    const formData = new FormData();
+    formData.append("file", file);
+    const res = await fetch(
+      `${baseUrl}/api/admin/courses/import${preview ? "?preview=true" : ""}`,
+      {
+        method: "POST",
+        headers: { Authorization: `Bearer ${token}` },
+        body: formData,
+      }
+    );
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new ApiError(res.status, (data as { message?: string }).message ?? res.statusText);
+    return data as { success: boolean; dryRun: boolean; data: unknown };
+  },
+};
+
+export const adminCentresApi = {
+  list: (token: string, params?: Record<string, string>) => {
+    const qs = params ? "?" + new URLSearchParams(params).toString() : "";
+    return request<{
+      success: boolean;
+      data: ApiTrainingCentre[];
+      pagination: ApiPagination;
+    }>(`/api/admin/centres${qs}`, token);
+  },
+  create: (token: string, body: Record<string, unknown>) =>
+    request<{ success: boolean; data: ApiTrainingCentre }>("/api/admin/centres", token, {
+      method: "POST",
+      body,
+    }),
+  update: (token: string, id: string, body: Record<string, unknown>) =>
+    request<{ success: boolean; data: ApiTrainingCentre }>(
+      `/api/admin/centres/${id}`,
+      token,
+      { method: "PATCH", body }
+    ),
+  deactivate: (token: string, id: string) =>
+    request<{ success: boolean; message: string }>(`/api/admin/centres/${id}`, token, {
+      method: "DELETE",
+    }),
+  import: async (token: string, file: File, preview = false) => {
+    const baseUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5001";
+    const formData = new FormData();
+    formData.append("file", file);
+    const res = await fetch(
+      `${baseUrl}/api/admin/centres/import${preview ? "?preview=true" : ""}`,
+      {
+        method: "POST",
+        headers: { Authorization: `Bearer ${token}` },
+        body: formData,
+      }
+    );
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new ApiError(res.status, (data as { message?: string }).message ?? res.statusText);
+    return data as { success: boolean; dryRun: boolean; data: unknown };
+  },
+};
+
 export const usersApi = {
   /** GET /api/users/me — fetch the signed-in user's profile */
   getMe: (token: string) =>

@@ -42,19 +42,19 @@ const ADMIN_MODULES: {
     icon: <BookOpen className="w-6 h-6" />,
     title: "Course Management",
     description:
-      "Manage PMKVY training programmes, provider details, enrolment data, and batch information.",
+      "Manage PMKVY training programmes, provider details, skill mappings, and bulk imports.",
     colorClass: "bg-[var(--sb-green)]/10 text-[var(--sb-green)] border-[var(--sb-green)]/30",
-    phase: "Phase 10",
-    href: null,
+    phase: "Phase 7 ✓",
+    href: "/admin/courses",
   },
   {
     icon: <MapPin className="w-6 h-6" />,
     title: "Centre Management",
     description:
-      "Maintain training centre records, geolocation data, approval status, and capacity information.",
+      "Maintain training centre records, location data, source verification, and bulk imports.",
     colorClass: "bg-[var(--sb-orange)]/10 text-[var(--sb-orange)] border-[var(--sb-orange)]/30",
-    phase: "Phase 10",
-    href: null,
+    phase: "Phase 7 ✓",
+    href: "/admin/centres",
   },
   {
     icon: <BarChart3 className="w-6 h-6" />,

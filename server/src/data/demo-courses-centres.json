@@ -1,0 +1,304 @@
+{
+  "_demo_notice": "DEMO DATA ONLY — Not official PMKVY, NSDC, NQR, or SIDH listings. Addresses, codes, and schedules are illustrative placeholders.",
+  "courses": [
+    {
+      "courseName": "Full Stack Web Development Bootcamp (Demo)",
+      "slug": "full-stack-web-development-demo",
+      "description": "Hands-on training covering frontend interfaces with HTML5/CSS3/React.js and backend services with Node.js, RESTful APIs, MongoDB/SQL, and Git.",
+      "sector": "IT-ITeS",
+      "nsqfLevel": 7,
+      "duration": 480,
+      "durationUnit": "hours",
+      "eligibility": "10+2 or equivalent with basic computer literacy",
+      "learningOutcomes": [
+        "Build responsive web interfaces using HTML5, CSS3, and React.js",
+        "Design and implement Node.js RESTful APIs connected to MongoDB/SQL",
+        "Manage source code using Git Version Control"
+      ],
+      "skills": [
+        { "name": "HTML5 & CSS3", "coverageLevel": "comprehensive", "outcome": "Semantic, responsive UI development" },
+        { "name": "JavaScript / TypeScript", "coverageLevel": "comprehensive", "outcome": "Modern JS/TS application logic" },
+        { "name": "React.js", "coverageLevel": "comprehensive", "outcome": "Component-based SPA development" },
+        { "name": "Node.js", "coverageLevel": "intermediate", "outcome": "Server-side runtime and Express APIs" },
+        { "name": "RESTful APIs", "coverageLevel": "intermediate", "outcome": "REST endpoint design and testing" },
+        { "name": "MongoDB / SQL Databases", "coverageLevel": "intermediate", "outcome": "Database schema design and CRUD" },
+        { "name": "Git Version Control", "coverageLevel": "intermediate", "outcome": "Branching, merging, and PR workflows" }
+      ],
+      "providerName": "SkillBridge Demo Academy",
+      "schemeAssociations": [
+        { "schemeName": "PMKVY (Demo Illustration)", "verified": false }
+      ]
+    },
+    {
+      "courseName": "Data Analytics with Python & SQL (Demo)",
+      "slug": "data-analytics-python-sql-demo",
+      "description": "Practical programme on querying relational databases with SQL, analyzing datasets in Python, and building visual dashboards.",
+      "sector": "IT-ITeS",
+      "nsqfLevel": 6,
+      "duration": 360,
+      "durationUnit": "hours",
+      "eligibility": "Graduate or diploma holder in any discipline",
+      "learningOutcomes": [
+        "Write analytical SQL queries and joins",
+        "Clean and analyze tabular data using Python pandas and NumPy",
+        "Build charts and interactive BI dashboards"
+      ],
+      "skills": [
+        { "name": "Python for Data Analysis", "coverageLevel": "comprehensive", "outcome": "Data wrangling with pandas and NumPy" },
+        { "name": "SQL", "coverageLevel": "comprehensive", "outcome": "Complex queries, aggregations, and window functions" },
+        { "name": "Data Visualization", "coverageLevel": "intermediate", "outcome": "Visual storytelling and dashboarding" },
+        { "name": "Statistics & Probability", "coverageLevel": "intermediate", "outcome": "Hypothesis testing and descriptive stats" },
+        { "name": "Excel / Google Sheets", "coverageLevel": "intermediate", "outcome": "Pivot tables and spreadsheet modeling" }
+      ],
+      "providerName": "SkillBridge Demo Analytics Institute",
+      "schemeAssociations": [
+        { "schemeName": "PMKVY (Demo Illustration)", "verified": false }
+      ]
+    },
+    {
+      "courseName": "Cloud & DevOps Foundations (Demo)",
+      "slug": "cloud-devops-foundations-demo",
+      "description": "Introduction to Linux administration, Git workflows, containerization, and cloud deployment pipelines.",
+      "sector": "IT-ITeS",
+      "nsqfLevel": 6,
+      "duration": 200,
+      "durationUnit": "hours",
+      "eligibility": "Basic programming or IT support background",
+      "learningOutcomes": [
+        "Manage Linux servers and shell environments",
+        "Deploy applications to cloud environments with Git CI/CD"
+      ],
+      "skills": [
+        { "name": "Cloud Deployment", "coverageLevel": "comprehensive", "outcome": "Deploy and monitor cloud-hosted apps" },
+        { "name": "Linux Administration", "coverageLevel": "intermediate", "outcome": "Permissions, systemd, and shell scripting" },
+        { "name": "Git Version Control", "coverageLevel": "intermediate", "outcome": "Automated CI/CD triggers" }
+      ],
+      "providerName": "SkillBridge Demo Cloud Lab",
+      "schemeAssociations": []
+    },
+    {
+      "courseName": "Cybersecurity Operations & Network Defense (Demo)",
+      "slug": "cybersecurity-operations-demo",
+      "description": "Covers network security fundamentals, SIEM log monitoring, Linux hardening, and incident response workflows.",
+      "sector": "IT-ITeS",
+      "nsqfLevel": 7,
+      "duration": 400,
+      "durationUnit": "hours",
+      "eligibility": "Graduate in CS/IT or equivalent experience",
+      "learningOutcomes": [
+        "Configure firewalls and analyze network traffic",
+        "Correlate security events using SIEM tools and execute incident response"
+      ],
+      "skills": [
+        { "name": "Network Security Fundamentals", "coverageLevel": "comprehensive", "outcome": "TCP/IP, firewalls, IDS/IPS" },
+        { "name": "SIEM & Log Analysis", "coverageLevel": "comprehensive", "outcome": "Log correlation and threat hunting" },
+        { "name": "Incident Response", "coverageLevel": "intermediate", "outcome": "Containment and recovery playbooks" },
+        { "name": "Linux Administration", "coverageLevel": "intermediate", "outcome": "OS hardening" }
+      ],
+      "providerName": "SkillBridge Demo Security Centre",
+      "schemeAssociations": []
+    },
+    {
+      "courseName": "General Duty Assistant Clinical Care (Demo)",
+      "slug": "general-duty-assistant-clinical-demo",
+      "description": "Foundational healthcare support training covering patient hygiene, vital signs monitoring, infection control, and safe mobility.",
+      "sector": "Healthcare",
+      "nsqfLevel": 4,
+      "duration": 420,
+      "durationUnit": "hours",
+      "eligibility": "Class 10 pass",
+      "learningOutcomes": [
+        "Assist patients with daily hygiene and safe transfers",
+        "Measure and record vital signs accurately",
+        "Follow hospital infection prevention and control protocols"
+      ],
+      "skills": [
+        { "name": "Patient Care & Hygiene", "coverageLevel": "comprehensive", "outcome": "Bedside care and hygiene assistance" },
+        { "name": "Vital Signs Monitoring", "coverageLevel": "comprehensive", "outcome": "BP, pulse, temperature, SpO2 recording" },
+        { "name": "Infection Prevention & Control", "coverageLevel": "comprehensive", "outcome": "Hand hygiene, PPE, biomedical waste" },
+        { "name": "Patient Mobility Support", "coverageLevel": "intermediate", "outcome": "Safe patient lifting and wheelchair transfer" }
+      ],
+      "providerName": "SkillBridge Demo Health Academy",
+      "schemeAssociations": [
+        { "schemeName": "PMKVY (Demo Illustration)", "verified": false }
+      ]
+    },
+    {
+      "courseName": "Retail Sales & POS Operations (Demo)",
+      "slug": "retail-sales-pos-demo",
+      "description": "Prepares learners for modern retail store operations including customer service, product merchandising, and POS billing.",
+      "sector": "Retail",
+      "nsqfLevel": 4,
+      "duration": 280,
+      "durationUnit": "hours",
+      "eligibility": "Class 10 pass",
+      "learningOutcomes": [
+        "Deliver attentive customer service on the retail floor",
+        "Operate POS terminals and handle billing accurately"
+      ],
+      "skills": [
+        { "name": "Customer Service", "coverageLevel": "comprehensive", "outcome": "Customer greeting, needs assessment, resolution" },
+        { "name": "Product Knowledge", "coverageLevel": "intermediate", "outcome": "Category and feature guidance" },
+        { "name": "POS Operations", "coverageLevel": "comprehensive", "outcome": "Billing, returns, and reconciliation" }
+      ],
+      "providerName": "SkillBridge Demo Retail Institute",
+      "schemeAssociations": [
+        { "schemeName": "PMKVY (Demo Illustration)", "verified": false }
+      ]
+    },
+    {
+      "courseName": "Warehouse Operations & 5S Safety (Demo)",
+      "slug": "warehouse-operations-5s-demo",
+      "description": "Covers order picking, packing and labelling, basic inventory control, and 5S workplace safety standards.",
+      "sector": "Logistics",
+      "nsqfLevel": 3,
+      "duration": 240,
+      "durationUnit": "hours",
+      "eligibility": "Class 8 pass",
+      "learningOutcomes": [
+        "Execute accurate order picking and dispatch labelling",
+        "Apply 5S workplace safety standards in warehousing"
+      ],
+      "skills": [
+        { "name": "Order Picking Accuracy", "coverageLevel": "comprehensive", "outcome": "Pick-list verification and bin accuracy" },
+        { "name": "Packing & Labelling", "coverageLevel": "comprehensive", "outcome": "Safe packaging and barcode labelling" },
+        { "name": "Inventory Management Basics", "coverageLevel": "intermediate", "outcome": "Cycle counting and discrepancy logs" },
+        { "name": "Workplace Safety (5S)", "coverageLevel": "comprehensive", "outcome": "5S implementation and hazard checks" }
+      ],
+      "providerName": "SkillBridge Demo Logistics Hub",
+      "schemeAssociations": [
+        { "schemeName": "PMKVY (Demo Illustration)", "verified": false }
+      ]
+    },
+    {
+      "courseName": "Professional Hair Styling & Salon Hygiene (Demo)",
+      "slug": "hair-styling-salon-hygiene-demo",
+      "description": "Practical salon training covering precision hair cutting, colouring, finishing, and tool sterilisation.",
+      "sector": "Beauty & Wellness",
+      "nsqfLevel": 4,
+      "duration": 350,
+      "durationUnit": "hours",
+      "eligibility": "Class 10 pass",
+      "learningOutcomes": [
+        "Perform precision hair cutting and finishing techniques",
+        "Maintain salon hygiene and chemical safety protocols"
+      ],
+      "skills": [
+        { "name": "Hair Cutting Techniques", "coverageLevel": "comprehensive", "outcome": "Layering, graduation, and precision cuts" },
+        { "name": "Hair Colouring & Chemical Treatments", "coverageLevel": "intermediate", "outcome": "Safe colour and chemical application" },
+        { "name": "Hygiene & Salon Safety", "coverageLevel": "comprehensive", "outcome": "Tool sterilisation and PPE" }
+      ],
+      "providerName": "SkillBridge Demo Wellness Studio",
+      "schemeAssociations": []
+    }
+  ],
+  "centres": [
+    {
+      "centreName": "SkillBridge Demo Tech Centre — New Delhi",
+      "description": "Demo training facility for IT-ITeS programmes.",
+      "address": "Demo Street 10, Okhla Industrial Area (Demo Address)",
+      "city": "New Delhi",
+      "district": "South Delhi",
+      "state": "Delhi",
+      "pinCode": "110020",
+      "latitude": 28.5355,
+      "longitude": 77.2732,
+      "courseSlugs": [
+        "full-stack-web-development-demo",
+        "data-analytics-python-sql-demo",
+        "cloud-devops-foundations-demo"
+      ],
+      "affiliatedSchemes": [
+        { "schemeName": "PMKVY (Demo Illustration)", "verified": false }
+      ]
+    },
+    {
+      "centreName": "SkillBridge Demo Digital Hub — Bengaluru",
+      "description": "Demo software and cybersecurity training centre.",
+      "address": "Demo Avenue 42, Electronic City (Demo Address)",
+      "city": "Bengaluru",
+      "district": "Bengaluru Urban",
+      "state": "Karnataka",
+      "pinCode": "560100",
+      "latitude": 12.8452,
+      "longitude": 77.6602,
+      "courseSlugs": [
+        "full-stack-web-development-demo",
+        "cybersecurity-operations-demo",
+        "cloud-devops-foundations-demo"
+      ],
+      "affiliatedSchemes": [
+        { "schemeName": "PMKVY (Demo Illustration)", "verified": false }
+      ]
+    },
+    {
+      "centreName": "SkillBridge Demo Healthcare Institute — Mumbai",
+      "description": "Demo clinical care and healthcare support training centre.",
+      "address": "Demo Road 7, Andheri East (Demo Address)",
+      "city": "Mumbai",
+      "district": "Mumbai Suburban",
+      "state": "Maharashtra",
+      "pinCode": "400069",
+      "latitude": 19.1136,
+      "longitude": 72.8697,
+      "courseSlugs": [
+        "general-duty-assistant-clinical-demo"
+      ],
+      "affiliatedSchemes": [
+        { "schemeName": "PMKVY (Demo Illustration)", "verified": false }
+      ]
+    },
+    {
+      "centreName": "SkillBridge Demo Retail & Wellness Centre — Pune",
+      "description": "Demo retail operations and salon training centre.",
+      "address": "Demo Lane 15, Shivajinagar (Demo Address)",
+      "city": "Pune",
+      "district": "Pune",
+      "state": "Maharashtra",
+      "pinCode": "411005",
+      "latitude": 18.5308,
+      "longitude": 73.8475,
+      "courseSlugs": [
+        "retail-sales-pos-demo",
+        "hair-styling-salon-hygiene-demo"
+      ],
+      "affiliatedSchemes": []
+    },
+    {
+      "centreName": "SkillBridge Demo Logistics Academy — Hyderabad",
+      "description": "Demo warehousing and supply chain training facility.",
+      "address": "Demo Park 3, Shamshabad (Demo Address)",
+      "city": "Hyderabad",
+      "district": "Rangareddy",
+      "state": "Telangana",
+      "pinCode": "501218",
+      "latitude": 17.2403,
+      "longitude": 78.4294,
+      "courseSlugs": [
+        "warehouse-operations-5s-demo",
+        "retail-sales-pos-demo"
+      ],
+      "affiliatedSchemes": [
+        { "schemeName": "PMKVY (Demo Illustration)", "verified": false }
+      ]
+    },
+    {
+      "centreName": "SkillBridge Demo Skill Centre — Jaipur",
+      "description": "Demo multi-sector training centre.",
+      "address": "Demo Plaza 21, Malviya Nagar (Demo Address)",
+      "city": "Jaipur",
+      "district": "Jaipur",
+      "state": "Rajasthan",
+      "pinCode": "302017",
+      "latitude": 26.8549,
+      "longitude": 75.8243,
+      "courseSlugs": [
+        "data-analytics-python-sql-demo",
+        "general-duty-assistant-clinical-demo"
+      ],
+      "affiliatedSchemes": [
+        { "schemeName": "PMKVY (Demo Illustration)", "verified": false }
+      ]
+    }
+  ]
+}

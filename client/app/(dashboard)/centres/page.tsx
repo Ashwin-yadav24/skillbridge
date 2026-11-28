@@ -1,75 +1,190 @@
 "use client";
 
-
-import { useState } from "react";
-import { mockCentres, stateOptions, sectorOptions } from "@/lib/mock-data";
+import { useState, useEffect, useCallback } from "react";
+import Link from "next/link";
+import {
+  Search,
+  MapPin,
+  Phone,
+  Mail,
+  Loader2,
+  ExternalLink,
+  ArrowRight,
+} from "lucide-react";
 import { PageHeader } from "@/components/shared/page-header";
 import { DemoBanner } from "@/components/shared/demo-banner";
 import { EmptyState } from "@/components/shared/empty-state";
 import { StatusBadge } from "@/components/shared/status-badge";
-import { Search, MapPin, ChevronDown, Phone, Mail } from "lucide-react";
-import type { TrainingCentre } from "@/types";
+import {
+  centresApi,
+  coursesApi,
+  type ApiTrainingCentre,
+  type ApiCourse,
+} from "@/services/api-client";
 
-function CentreCard({ centre }: { centre: TrainingCentre }) {
+function getDirectionsUrl(c: ApiTrainingCentre): string | null {
+  if (typeof c.latitude === "number" && typeof c.longitude === "number") {
+    return `https://www.google.com/maps/search/?api=1&query=${c.latitude},${c.longitude}`;
+  }
+  if (c.address) {
+    return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+      `${c.address}, ${c.city}, ${c.state}`
+    )}`;
+  }
+  return null;
+}
+
+function CentreCard({ centre }: { centre: ApiTrainingCentre }) {
+  const directionsUrl = getDirectionsUrl(centre);
+
   return (
-    <div className="rounded-xl border-2 border-[var(--sb-navy)] bg-white p-5 shadow-navy-sm hover:-translate-y-1 transition-transform">
-      <div className="flex items-start justify-between gap-2 mb-3">
-        <span className="rounded-full border border-[var(--sb-green)]/30 bg-[var(--sb-green)]/5 px-2.5 py-0.5 text-xs font-semibold text-[var(--sb-green)]">{centre.sector}</span>
-        <StatusBadge status="demo" label="DEMO" />
+    <div className="rounded-xl border-2 border-[var(--sb-navy)] bg-white p-5 shadow-navy-sm hover:-translate-y-1 transition-transform flex flex-col gap-3">
+      <div className="flex items-start justify-between gap-2">
+        <span className="rounded-full border border-[var(--sb-green)]/30 bg-[var(--sb-green)]/5 px-2.5 py-0.5 text-xs font-semibold text-[var(--sb-green)]">
+          {centre.state}
+        </span>
+        <StatusBadge
+          status={
+            centre.verificationStatus === "verified"
+              ? "success"
+              : centre.verificationStatus === "demo"
+              ? "demo"
+              : centre.verificationStatus === "imported"
+              ? "info"
+              : "warning"
+          }
+          label={centre.verificationStatus.toUpperCase()}
+        />
       </div>
 
-      <h3 className="font-extrabold text-[var(--sb-navy)] mb-1">{centre.name}</h3>
-      <div className="flex items-center gap-1.5 text-sm text-[var(--sb-secondary-text)] mb-3">
-        <MapPin className="h-3.5 w-3.5 shrink-0" />
-        {centre.city}, {centre.state}
+      <div>
+        <h3 className="font-extrabold text-[var(--sb-navy)]">{centre.centreName}</h3>
+        <p className="flex items-center gap-1.5 text-xs text-[var(--sb-secondary-text)] mt-1">
+          <MapPin className="h-3.5 w-3.5 shrink-0" />
+          {centre.city}
+          {centre.district ? `, ${centre.district}` : ""}, {centre.state}
+          {centre.pinCode ? ` - ${centre.pinCode}` : ""}
+        </p>
+        {centre.address && (
+          <p className="text-xs text-gray-500 mt-1">{centre.address}</p>
+        )}
       </div>
 
-      {/* Map placeholder */}
-      <div className="rounded-xl bg-gray-100 border border-gray-200 h-24 flex items-center justify-center mb-3">
-        <div className="text-center">
-          <MapPin className="h-6 w-6 text-gray-400 mx-auto mb-1" />
-          <p className="text-xs text-gray-400">Map placeholder</p>
+      {centre.availableCourses?.length > 0 && (
+        <div>
+          <p className="label-tech text-xs text-[var(--sb-navy)] mb-1">
+            Courses ({centre.availableCourses.length})
+          </p>
+          <ul className="space-y-1">
+            {centre.availableCourses.slice(0, 3).map((c, idx) => (
+              <li
+                key={typeof c === "string" ? c : c._id ?? idx}
+                className="text-xs text-[var(--sb-secondary-text)] flex items-center gap-1.5"
+              >
+                <span className="h-1.5 w-1.5 rounded-full bg-[var(--sb-blue)] shrink-0" />
+                {typeof c === "string" ? c : c.courseName}
+              </li>
+            ))}
+          </ul>
         </div>
-      </div>
+      )}
 
-      <div className="mb-3">
-        <p className="label-tech text-[var(--sb-navy)] mb-1.5">Courses Offered</p>
-        <ul className="space-y-1">
-          {centre.courses.map((c) => (
-            <li key={c} className="text-xs text-[var(--sb-secondary-text)] flex items-center gap-1.5">
-              <span className="h-1.5 w-1.5 rounded-full bg-[var(--sb-blue)] shrink-0" />{c}
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      {(centre.contactEmail || centre.contactPhone) && (
-        <div className="pt-3 border-t border-gray-100 space-y-1">
-          {centre.contactPhone && (
-            <div className="flex items-center gap-1.5 text-xs text-[var(--sb-secondary-text)]">
-              <Phone className="h-3.5 w-3.5" />{centre.contactPhone}
+      {centre.contactInformation?.verified && (
+        <div className="pt-2 border-t border-gray-100 space-y-1 text-xs text-[var(--sb-secondary-text)]">
+          {centre.contactInformation.phone && (
+            <div className="flex items-center gap-1.5">
+              <Phone className="h-3.5 w-3.5" />
+              {centre.contactInformation.phone}
             </div>
           )}
-          {centre.contactEmail && (
-            <div className="flex items-center gap-1.5 text-xs text-[var(--sb-secondary-text)]">
-              <Mail className="h-3.5 w-3.5" />{centre.contactEmail}
+          {centre.contactInformation.email && (
+            <div className="flex items-center gap-1.5">
+              <Mail className="h-3.5 w-3.5" />
+              {centre.contactInformation.email}
             </div>
           )}
         </div>
       )}
+
+      <p className="text-[10px] text-[var(--sb-secondary-text)] opacity-70">
+        Availability: {centre.availabilityStatus === "verified_open" ? "Verified Open" : "Contact centre to confirm"}
+      </p>
+
+      <div className="mt-auto flex items-center gap-2 pt-2">
+        <Link
+          href={`/centres/${centre._id}`}
+          className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl border-2 border-[var(--sb-navy)] bg-[var(--sb-blue)] px-3 py-2 text-xs font-bold text-white shadow-navy-sm hover:bg-[var(--sb-blue-hover)]"
+        >
+          Details <ArrowRight className="h-3.5 w-3.5" />
+        </Link>
+        {directionsUrl && (
+          <a
+            href={directionsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 rounded-xl border-2 border-[var(--sb-navy)] bg-[var(--sb-card)] px-3 py-2 text-xs font-bold text-[var(--sb-navy)] hover:bg-gray-100"
+          >
+            Directions <ExternalLink className="h-3 w-3" />
+          </a>
+        )}
+      </div>
     </div>
   );
 }
 
 export default function CentresPage() {
   const [search, setSearch] = useState("");
-  const [state, setState] = useState("All States");
-  const [sector, setSector] = useState("All Sectors");
+  const [debouncedSearch, setDebouncedSearch] = useState("");
+  const [stateFilter, setStateFilter] = useState("");
+  const [cityFilter, setCityFilter] = useState("");
+  const [pinCode, setPinCode] = useState("");
+  const [courseId, setCourseId] = useState("");
+  const [page, setPage] = useState(1);
 
-  const filtered = mockCentres
-    .filter((c) => c.name.toLowerCase().includes(search.toLowerCase()) || c.city.toLowerCase().includes(search.toLowerCase()))
-    .filter((c) => state === "All States" || c.state === state)
-    .filter((c) => sector === "All Sectors" || c.sector === sector);
+  const [centres, setCentres] = useState<ApiTrainingCentre[]>([]);
+  const [courses, setCourses] = useState<ApiCourse[]>([]);
+  const [pagination, setPagination] = useState({ total: 0, page: 1, limit: 12, pages: 0 });
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    const t = setTimeout(() => {
+      setDebouncedSearch(search);
+      setPage(1);
+    }, 300);
+    return () => clearTimeout(t);
+  }, [search]);
+
+  useEffect(() => {
+    coursesApi.list({ limit: "50" }).then((r) => setCourses(r.data ?? [])).catch(() => {});
+  }, []);
+
+  const fetchCentres = useCallback(async () => {
+    setLoading(true);
+    setError(null);
+    try {
+      const params: Record<string, string> = { page: String(page), limit: "12" };
+      if (debouncedSearch) params.search = debouncedSearch;
+      if (stateFilter.trim()) params.state = stateFilter.trim();
+      if (cityFilter.trim()) params.city = cityFilter.trim();
+      if (pinCode.trim()) params.pinCode = pinCode.trim();
+      if (courseId) params.courseId = courseId;
+
+      const res = await centresApi.list(params);
+      setCentres(res.data);
+      setPagination(res.pagination);
+    } catch {
+      setError("Failed to load training centres.");
+    } finally {
+      setLoading(false);
+    }
+  }, [debouncedSearch, stateFilter, cityFilter, pinCode, courseId, page]);
+
+  useEffect(() => {
+    fetchCentres();
+  }, [fetchCentres]);
+
+  const hasDemo = centres.some((c) => c.verificationStatus === "demo");
 
   return (
     <div className="max-w-7xl space-y-6">
@@ -77,43 +192,102 @@ export default function CentresPage() {
         badge="TRAINING CENTRES"
         title="Training Centre Discovery"
         highlight="Discovery"
-        description="Find training centres near you that offer courses relevant to your career goals."
+        description="Find training centres by city, state, district, PIN code, or course."
       />
-      <DemoBanner message="Centre details are demo records. Contact centres directly to verify current availability." />
 
-      <div className="rounded-xl border border-[var(--sb-orange)]/30 bg-[var(--sb-orange)]/5 px-4 py-3">
-        <p className="text-xs text-[var(--sb-orange)] font-medium">
-          Contact centres directly to verify current course availability, timings, and fees. Information is for demonstration only.
-        </p>
-      </div>
+      {hasDemo && (
+        <DemoBanner message="Some centre records are DEMO DATA. Contact centres directly or check SIDH before visiting; live seat availability is not implied." />
+      )}
 
       {/* Filters */}
-      <div className="flex flex-wrap gap-3">
-        <div className="relative flex-1 min-w-48">
+      <div className="rounded-xl border-2 border-[var(--sb-navy)] bg-white p-4 shadow-navy-sm grid sm:grid-cols-2 lg:grid-cols-5 gap-3">
+        <div className="relative lg:col-span-2">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[var(--sb-secondary-text)]" />
-          <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search by name or city…"
-            className="w-full rounded-xl border-2 border-[var(--sb-navy)] bg-white pl-9 pr-3 py-2 text-sm font-medium text-[var(--sb-navy)] placeholder:text-[var(--sb-secondary-text)] outline-none focus:border-[var(--sb-blue)]"
+          <input
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Search centre name, city, district…"
+            className="w-full rounded-xl border-2 border-[var(--sb-navy)] bg-[var(--sb-card)] pl-9 pr-3 py-2 text-sm font-medium text-[var(--sb-navy)] outline-none focus:border-[var(--sb-blue)]"
           />
         </div>
-        {[{ value: state, onChange: setState, options: stateOptions, label: "State" }, { value: sector, onChange: setSector, options: sectorOptions, label: "Sector" }].map((f) => (
-          <div key={f.label} className="relative">
-            <select value={f.value} onChange={(e) => f.onChange(e.target.value)}
-              className="rounded-xl border-2 border-[var(--sb-navy)] bg-white pl-3 pr-8 py-2 text-sm font-semibold text-[var(--sb-navy)] appearance-none cursor-pointer outline-none focus:border-[var(--sb-blue)]">
-              {f.options.map((o) => <option key={o}>{o}</option>)}
-            </select>
-            <ChevronDown className="absolute right-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 pointer-events-none text-[var(--sb-secondary-text)]" />
-          </div>
-        ))}
+        <input
+          value={stateFilter}
+          onChange={(e) => { setStateFilter(e.target.value); setPage(1); }}
+          placeholder="State (e.g. Delhi)"
+          className="rounded-xl border-2 border-[var(--sb-navy)] bg-[var(--sb-card)] px-3 py-2 text-sm font-medium text-[var(--sb-navy)] outline-none focus:border-[var(--sb-blue)]"
+        />
+        <input
+          value={cityFilter}
+          onChange={(e) => { setCityFilter(e.target.value); setPage(1); }}
+          placeholder="City (e.g. Bengaluru)"
+          className="rounded-xl border-2 border-[var(--sb-navy)] bg-[var(--sb-card)] px-3 py-2 text-sm font-medium text-[var(--sb-navy)] outline-none focus:border-[var(--sb-blue)]"
+        />
+        <input
+          value={pinCode}
+          onChange={(e) => { setPinCode(e.target.value); setPage(1); }}
+          placeholder="PIN Code (e.g. 110020)"
+          className="rounded-xl border-2 border-[var(--sb-navy)] bg-[var(--sb-card)] px-3 py-2 text-sm font-medium text-[var(--sb-navy)] outline-none focus:border-[var(--sb-blue)]"
+        />
+        <select
+          value={courseId}
+          onChange={(e) => { setCourseId(e.target.value); setPage(1); }}
+          className="lg:col-span-2 rounded-xl border-2 border-[var(--sb-navy)] bg-[var(--sb-card)] px-3 py-2 text-sm font-semibold text-[var(--sb-navy)] outline-none focus:border-[var(--sb-blue)]"
+        >
+          <option value="">All Courses</option>
+          {courses.map((c) => (
+            <option key={c._id} value={c._id}>{c.courseName}</option>
+          ))}
+        </select>
       </div>
 
-      {filtered.length === 0 ? (
-        <EmptyState icon={MapPin} title="No centres found" description="Try adjusting your search or filters." />
-      ) : (
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {filtered.map((c) => <CentreCard key={c.id} centre={c} />)}
+      <p className="label-tech text-[var(--sb-secondary-text)]">
+        {loading ? "Loading…" : `${pagination.total} centre${pagination.total !== 1 ? "s" : ""} found`}
+      </p>
+
+      {error && (
+        <div className="rounded-xl border-2 border-red-300 bg-red-50 p-4 text-sm text-red-700 flex items-center justify-between">
+          <span>{error}</span>
+          <button onClick={fetchCentres} className="text-xs font-bold underline">Retry</button>
         </div>
+      )}
+
+      {loading ? (
+        <div className="flex justify-center py-20">
+          <Loader2 className="h-8 w-8 animate-spin text-[var(--sb-blue)]" />
+        </div>
+      ) : centres.length === 0 ? (
+        <EmptyState icon={MapPin} title="No centres found" description="Try adjusting your location or course filters." />
+      ) : (
+        <>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {centres.map((c) => (
+              <CentreCard key={c._id} centre={c} />
+            ))}
+          </div>
+
+          {pagination.pages > 1 && (
+            <div className="flex items-center justify-center gap-2 pt-4">
+              <button
+                disabled={page === 1}
+                onClick={() => setPage((p) => p - 1)}
+                className="rounded-xl border-2 border-[var(--sb-navy)] px-4 py-2 text-sm font-bold disabled:opacity-40"
+              >
+                Previous
+              </button>
+              <span className="label-tech text-[var(--sb-secondary-text)]">
+                Page {page} / {pagination.pages}
+              </span>
+              <button
+                disabled={page >= pagination.pages}
+                onClick={() => setPage((p) => p + 1)}
+                className="rounded-xl border-2 border-[var(--sb-navy)] px-4 py-2 text-sm font-bold disabled:opacity-40"
+              >
+                Next
+              </button>
+            </div>
+          )}
+        </>
       )}
     </div>
   );
 }
-
