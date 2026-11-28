@@ -10,6 +10,7 @@ import usersRouter from "./routes/users";
 import resumesRouter from "./routes/resumes";
 import occupationsRouter from "./routes/occupations";
 import adminOccupationsRouter from "./routes/admin/occupations";
+import analysisRouter from "./routes/analysis";
 import { notFoundHandler, globalErrorHandler } from "./middleware/errorHandler";
 
 const app = express();
@@ -49,6 +50,7 @@ app.use("/api/users", usersRouter);
 app.use("/api/resumes", resumesRouter);
 app.use("/api/occupations", occupationsRouter);
 app.use("/api/admin/occupations", adminOccupationsRouter);
+app.use("/api/analysis", analysisRouter);
 
 // --------------- Error handling ---------------
 app.use(notFoundHandler);

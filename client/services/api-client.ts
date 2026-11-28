@@ -366,6 +366,103 @@ export const adminOccupationsApi = {
     ),
 };
 
+export interface ApiCompetencyResult {
+  skillId: string;
+  skillName: string;
+  skillCategory: string;
+  requiredCompetency: string;
+  importanceWeight: number;
+  mandatory: boolean;
+  proficiencyExpectation: string;
+  matchStatus: "MATCHED" | "PARTIAL" | "MISSING";
+  matchValue: number;
+  matchedResumeSkill: string | null;
+  resumeEvidence: string | null;
+  matchingMethod: "exact" | "synonym" | "partial_token" | "none";
+  explanation: string;
+}
+
+export interface ApiSkillGapAnalysis {
+  _id: string;
+  userId: string;
+  resumeId: string;
+  occupationId: string;
+  analysisStatus: "completed" | "failed";
+  overallMatchScore: number;
+  totalCompetencies: number;
+  matchedCount: number;
+  partialCount: number;
+  missingCount: number;
+  totalWeight: number;
+  weightedScoreSum: number;
+  competencyResults?: ApiCompetencyResult[];
+  groupedCompetencies?: {
+    matched: ApiCompetencyResult[];
+    partial: ApiCompetencyResult[];
+    missing: ApiCompetencyResult[];
+  };
+  confirmedSkillsSnapshot?: ApiSkill[];
+  occupationSnapshot: {
+    title: string;
+    slug: string;
+    sectorName: string;
+    qpCode?: string;
+    qualificationCode?: string;
+    qualificationTitle?: string;
+    nsqfLevel?: number;
+    verificationStatus: string;
+    sourceName?: string;
+  };
+  resumeSnapshot: {
+    originalFileName: string;
+    fileType: string;
+  };
+  scoringMethod: string;
+  scoringExplanation: string;
+  analyzedAt: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export const analysisApi = {
+  /** POST /api/analysis — run deterministic skill-gap analysis */
+  create: (
+    token: string,
+    payload: {
+      resumeId: string;
+      occupationId: string;
+      confirmedSkills?: ApiSkill[];
+    }
+  ) =>
+    request<{ success: boolean; data: ApiSkillGapAnalysis }>("/api/analysis", token, {
+      method: "POST",
+      body: payload,
+    }),
+
+  /** GET /api/analysis — list authenticated user's analysis history */
+  list: (token: string, params?: Record<string, string>) => {
+    const qs = params ? "?" + new URLSearchParams(params).toString() : "";
+    return request<{
+      success: boolean;
+      data: ApiSkillGapAnalysis[];
+      pagination: ApiPagination;
+    }>(`/api/analysis${qs}`, token);
+  },
+
+  /** GET /api/analysis/:id/report — fetch full historical report snapshot */
+  getReport: (token: string, id: string) =>
+    request<{ success: boolean; data: ApiSkillGapAnalysis }>(
+      `/api/analysis/${id}/report`,
+      token
+    ),
+
+  /** DELETE /api/analysis/:id — delete an analysis */
+  delete: (token: string, id: string) =>
+    request<{ success: boolean; message: string }>(`/api/analysis/${id}`, token, {
+      method: "DELETE",
+    }),
+};
+
 export const usersApi = {
   /** GET /api/users/me — fetch the signed-in user's profile */
   getMe: (token: string) =>
