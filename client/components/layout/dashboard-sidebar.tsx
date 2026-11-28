@@ -38,15 +38,19 @@ export function DashboardSidebar() {
     <aside
       className={`hidden md:flex flex-col border-r-2 border-[var(--sb-navy)] bg-white transition-all duration-200 ${collapsed ? "w-16" : "w-60"}`}
     >
-      {/* Logo */}
-      <div className={`flex items-center border-b-2 border-[var(--sb-navy)] h-16 px-4 ${collapsed ? "justify-center" : "gap-2"}`}>
+      {/* Logo — links to main landing page */}
+      <Link
+        href="/"
+        title="Go to main page"
+        className={`flex items-center border-b-2 border-[var(--sb-navy)] h-16 px-4 hover:bg-[var(--sb-cream)] transition-colors ${collapsed ? "justify-center" : "gap-2"}`}
+      >
         <BrainCircuit className="h-6 w-6 text-[var(--sb-blue)] shrink-0" />
         {!collapsed && (
           <span className="text-base font-extrabold text-[var(--sb-navy)]">
             Skill<span className="text-[var(--sb-blue)]">Bridge</span>
           </span>
         )}
-      </div>
+      </Link>
 
       {/* Nav items */}
       <nav className="flex-1 py-4 overflow-y-auto">

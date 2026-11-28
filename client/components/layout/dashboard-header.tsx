@@ -1,6 +1,6 @@
 "use client";
 
-import { Bell, Menu, LogOut, User } from "lucide-react";
+import { ArrowLeft, Bell, Menu, LogOut, User } from "lucide-react";
 import { useUser, SignOutButton } from "@clerk/nextjs";
 import { useState } from "react";
 import Link from "next/link";
@@ -32,6 +32,14 @@ export function DashboardHeader({ onMenuClick, title }: DashboardHeaderProps) {
         >
           <Menu className="h-4 w-4" />
         </button>
+        <Link
+          href="/"
+          title="Back to main page"
+          className="inline-flex items-center gap-1.5 rounded-xl border-2 border-[var(--sb-navy)] bg-[var(--sb-card)] px-3 py-1.5 text-xs font-bold text-[var(--sb-navy)] hover:bg-gray-100 transition-colors"
+        >
+          <ArrowLeft className="h-3.5 w-3.5" />
+          <span className="hidden sm:inline">Main Page</span>
+        </Link>
         {title && (
           <h2 className="text-base font-bold text-[var(--sb-navy)] hidden sm:block">{title}</h2>
         )}
