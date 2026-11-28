@@ -123,13 +123,16 @@ Return only the JSON object. No markdown. No explanation.`;
 
 // ── Main extraction function ───────────────────────────────────────────────
 
-const TIMEOUT_MS = 60_000;
-const MAX_RETRIES = 2;
+const TIMEOUT_MS = 30_000;
 const MODEL_CANDIDATES = [
   "gemini-4-hydrogen",
   "gemini-3.8-flash",
   "gemini-3.7-flash",
+  "gemini-3.6-flash",
+  "gemini-3.5-flash",
+  "gemini-3.5-flash-lite",
 ];
+const MAX_RETRIES = MODEL_CANDIDATES.length - 1;
 
 function parseJsonResponse(responseText: string): unknown {
   const cleaned = responseText
@@ -193,14 +196,16 @@ export async function extractResumeData(
       const isRetryable =
         lastError.message.includes("timed out") ||
         lastError.message.includes("503") ||
+        lastError.message.includes("429") ||
+        lastError.message.includes("RESOURCE_EXHAUSTED") ||
         lastError.message.includes("UNAVAILABLE") ||
         lastError.message.includes("overloaded") ||
         lastError.message.includes("non-JSON");
 
       if (!isRetryable || attempt === MAX_RETRIES) break;
 
-      // Exponential back-off: 2s, 4s
-      await new Promise((r) => setTimeout(r, 1000 * 2 ** (attempt + 1)));
+      // Short back-off before switching to next fallback model
+      await new Promise((r) => setTimeout(r, Math.min(3000, 1000 * (attempt + 1))));
       console.log(`[Gemini] Attempt ${attempt + 1} (${model}) failed: ${lastError.message.slice(0, 120)}. Retrying (attempt ${attempt + 2})…`);
     }
   }
