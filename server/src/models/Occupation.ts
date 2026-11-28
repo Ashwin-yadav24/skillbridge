@@ -111,7 +111,6 @@ const occupationSchema = new Schema<IOccupation>(
     qpCode: {
       type: String,
       trim: true,
-      sparse: true,
     },
     qualificationTitle: {
       type: String,
@@ -169,7 +168,6 @@ const occupationSchema = new Schema<IOccupation>(
   }
 );
 
-occupationSchema.index({ slug: 1 }, { unique: true });
 occupationSchema.index({ sector: 1 });
 occupationSchema.index({ nsqfLevel: 1 });
 occupationSchema.index({ verificationStatus: 1 });

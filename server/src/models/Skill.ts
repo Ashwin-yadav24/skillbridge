@@ -94,9 +94,7 @@ const skillSchema = new Schema<ISkill>(
   }
 );
 
-skillSchema.index({ normalizedName: 1 }, { unique: true });
 skillSchema.index({ category: 1 });
-skillSchema.index({ verificationStatus: 1 });
 
 export const Skill =
   mongoose.models.Skill ?? mongoose.model<ISkill>("Skill", skillSchema);

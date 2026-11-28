@@ -53,7 +53,6 @@ const sectorSchema = new Schema<ISector>(
   }
 );
 
-sectorSchema.index({ slug: 1 }, { unique: true });
 sectorSchema.index({ isActive: 1 });
 
 export const Sector =
