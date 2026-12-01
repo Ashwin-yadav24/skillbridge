@@ -6,6 +6,11 @@ import {
   listCourseRecommendations,
   getCourseRecommendationById,
 } from "../controllers/recommendationController";
+import {
+  createCareerRecommendation,
+  listCareerRecommendations,
+  getCareerRecommendationById,
+} from "../controllers/careerRecommendationController";
 
 const router = Router();
 
@@ -23,5 +28,9 @@ router.use(requireAuth);
 router.post("/courses", recLimiter, generateCourseRecommendations);
 router.get("/courses", listCourseRecommendations);
 router.get("/courses/:id", getCourseRecommendationById);
+
+router.post("/career", recLimiter, createCareerRecommendation);
+router.get("/career", listCareerRecommendations);
+router.get("/career/:id", getCareerRecommendationById);
 
 export default router;

@@ -20,11 +20,11 @@ import { StatusBadge } from "@/components/shared/status-badge";
 import {
   coursesApi,
   analysisApi,
-  recommendationsApi,
+  careerRecommendationsApi,
   type ApiCourse,
   type ApiSector,
   type ApiSkillGapAnalysis,
-  type ApiCourseRecommendation,
+  type ApiCareerRecommendation,
 } from "@/services/api-client";
 
 function VerificationBadge({ status }: { status: string }) {
@@ -142,10 +142,10 @@ export default function CoursesPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  // Skill-gap recommendation state
+  // Skill-gap recommendation state (Phase 8 AI + deterministic)
   const [analyses, setAnalyses] = useState<ApiSkillGapAnalysis[]>([]);
   const [selectedAnalysisId, setSelectedAnalysisId] = useState("");
-  const [recommendation, setRecommendation] = useState<ApiCourseRecommendation | null>(null);
+  const [recommendation, setRecommendation] = useState<ApiCareerRecommendation | null>(null);
   const [recLoading, setRecLoading] = useState(false);
   const [recError, setRecError] = useState<string | null>(null);
 
@@ -205,7 +205,10 @@ export default function CoursesPage() {
     try {
       const tok = await getToken();
       if (!tok) throw new Error("Please sign in to generate course recommendations.");
-      const res = await recommendationsApi.generateForAnalysis(tok, selectedAnalysisId, 6);
+      const res = await careerRecommendationsApi.generate(tok, {
+        analysisId: selectedAnalysisId,
+        limit: 6,
+      });
       setRecommendation(res.data);
     } catch (e: unknown) {
       setRecError(e instanceof Error ? e.message : "Failed to generate recommendations.");
@@ -283,9 +286,19 @@ export default function CoursesPage() {
 
         {recommendation && (
           <div className="space-y-3 pt-2 border-t border-gray-100">
-            <p className="label-tech text-xs text-[var(--sb-navy)]">
-              Top Matches for {recommendation.occupationTitle} ({recommendation.recommendedCourses.length} found)
-            </p>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="label-tech text-xs text-[var(--sb-navy)]">
+                Top Matches for {recommendation.occupationTitle} ({recommendation.recommendedCourses.length} found)
+              </p>
+              <span className="text-[10px] rounded-full bg-gray-100 px-2.5 py-0.5 font-semibold text-gray-600">
+                {recommendation.aiExplanationStatus === "generated" ? "AI Explanation + Deterministic Score" : "Deterministic Explanation"}
+              </span>
+            </div>
+            {recommendation.aiGuidanceSummary && (
+              <p className="text-xs text-[var(--sb-navy)] bg-[var(--sb-cream)] border border-gray-200 rounded-xl p-3 leading-relaxed">
+                {recommendation.aiGuidanceSummary}
+              </p>
+            )}
             {recommendation.recommendedCourses.length === 0 ? (
               <p className="text-xs text-[var(--sb-secondary-text)]">
                 No courses in the catalogue matched your missing or partial competencies yet.
@@ -298,20 +311,40 @@ export default function CoursesPage() {
                     className="rounded-xl border border-[var(--sb-blue)]/40 bg-[var(--sb-blue)]/5 p-4 flex flex-col gap-2"
                   >
                     <div className="flex items-start justify-between gap-2">
-                      <Link
-                        href={`/courses/${rc.courseId}`}
-                        className="font-bold text-sm text-[var(--sb-navy)] hover:underline"
-                      >
-                        {rc.courseName}
-                      </Link>
+                      <div>
+                        <Link
+                          href={`/courses/${rc.courseId}`}
+                          className="font-bold text-sm text-[var(--sb-navy)] hover:underline"
+                        >
+                          {rc.courseName}
+                        </Link>
+                        <div className="flex items-center gap-2 mt-1">
+                          <VerificationBadge status={rc.verificationStatus} />
+                          <span className="text-[10px] text-gray-500">{rc.sourceName}</span>
+                        </div>
+                      </div>
                       <span className="rounded-full bg-[var(--sb-blue)] px-2.5 py-0.5 text-xs font-bold text-white shrink-0">
-                        {rc.relevanceScore}% fit
+                        {rc.recommendationScore}% fit
                       </span>
                     </div>
                     <p className="text-xs text-[var(--sb-secondary-text)] flex items-start gap-1.5">
                       <CheckCircle2 className="h-3.5 w-3.5 text-[var(--sb-green)] mt-0.5 shrink-0" />
-                      {rc.explanation}
+                      {rc.reason}
                     </p>
+                    {rc.skillsCovered.length > 0 && (
+                      <div className="flex flex-wrap gap-1">
+                        {rc.skillsCovered.map((s) => (
+                          <span key={s} className="rounded-full bg-[var(--sb-green)]/10 px-2 py-0.5 text-[10px] font-semibold text-[var(--sb-green)]">
+                            ✓ {s}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                    {rc.centreReferences.length > 0 && (
+                      <p className="text-[10px] text-gray-500">
+                        Centres: {rc.centreReferences.map((cr) => `${cr.centreName} (${cr.city})`).join(", ")}
+                      </p>
+                    )}
                   </div>
                 ))}
               </div>

@@ -14,6 +14,7 @@ import analysisRouter from "./routes/analysis";
 import coursesRouter from "./routes/courses";
 import centresRouter from "./routes/centres";
 import recommendationsRouter from "./routes/recommendations";
+import roadmapsRouter from "./routes/roadmaps";
 import adminCoursesRouter from "./routes/admin/courses";
 import adminCentresRouter from "./routes/admin/centres";
 import { notFoundHandler, globalErrorHandler } from "./middleware/errorHandler";
@@ -59,6 +60,7 @@ app.use("/api/analysis", analysisRouter);
 app.use("/api/courses", coursesRouter);
 app.use("/api/centres", centresRouter);
 app.use("/api/recommendations", recommendationsRouter);
+app.use("/api/roadmaps", roadmapsRouter);
 app.use("/api/admin/courses", adminCoursesRouter);
 app.use("/api/admin/centres", adminCentresRouter);
 

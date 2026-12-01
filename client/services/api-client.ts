@@ -688,6 +688,139 @@ export const adminCentresApi = {
   },
 };
 
+// ── Phase 8: Career Recommendation & Roadmap types ─────────────────────────
+
+export interface ApiCareerRecommendedCourse {
+  courseId: string;
+  courseName: string;
+  slug: string;
+  sectorName: string;
+  verificationStatus: string;
+  sourceName: string;
+  pmkvyAssociated: boolean;
+  recommendationScore: number;
+  skillsCovered: string[];
+  skillsNotCovered: string[];
+  reason: string;
+  centreReferences: Array<{
+    centreId: string;
+    centreName: string;
+    city: string;
+    state: string;
+  }>;
+}
+
+export interface ApiCareerRecommendation {
+  _id: string;
+  userId: string;
+  analysisId: string;
+  occupationId: string;
+  occupationTitle: string;
+  recommendedCourses: ApiCareerRecommendedCourse[];
+  recommendedSkills: string[];
+  recommendationReasons: string[];
+  aiGuidanceSummary?: string;
+  aiExplanationStatus: "generated" | "fallback";
+  recommendationScore: number;
+  scoringMethod: string;
+  generatedAt: string;
+}
+
+export interface ApiRoadmapStage {
+  _id: string;
+  stageNumber: number;
+  title: string;
+  description: string;
+  skills: string[];
+  recommendedCourses: Array<{
+    courseId: string;
+    courseName: string;
+    verificationStatus: string;
+  }>;
+  practicalTasks: Array<{ title: string; completed: boolean }>;
+  milestones: string[];
+  estimatedDuration: string;
+  completionStatus: "pending" | "in_progress" | "completed";
+}
+
+export interface ApiCareerRoadmap {
+  _id: string;
+  userId: string;
+  analysisId: string;
+  occupationId: string;
+  occupationTitle: string;
+  careerGoal: string;
+  currentMatchScore: number;
+  stages: ApiRoadmapStage[];
+  estimatedDuration: string;
+  durationDisclaimer: string;
+  completionCriteria: string;
+  status: "active" | "completed" | "archived";
+  generatedBy: "gemini+deterministic" | "deterministic-fallback";
+  createdAt: string;
+  updatedAt: string;
+}
+
+export const careerRecommendationsApi = {
+  generate: (token: string, payload: { analysisId?: string; limit?: number } = {}) =>
+    request<{ success: boolean; data: ApiCareerRecommendation }>(
+      "/api/recommendations/career",
+      token,
+      { method: "POST", body: payload }
+    ),
+  list: (token: string) =>
+    request<{ success: boolean; data: ApiCareerRecommendation[] }>(
+      "/api/recommendations/career",
+      token
+    ),
+  getById: (token: string, id: string) =>
+    request<{ success: boolean; data: ApiCareerRecommendation }>(
+      `/api/recommendations/career/${id}`,
+      token
+    ),
+};
+
+export const roadmapsApi = {
+  generate: (token: string, payload: { analysisId?: string; careerGoal?: string } = {}) =>
+    request<{ success: boolean; data: ApiCareerRoadmap }>("/api/roadmaps/generate", token, {
+      method: "POST",
+      body: payload,
+    }),
+  list: (token: string) =>
+    request<{ success: boolean; data: ApiCareerRoadmap[] }>("/api/roadmaps", token),
+  getById: (token: string, id: string) =>
+    request<{ success: boolean; data: ApiCareerRoadmap }>(`/api/roadmaps/${id}`, token),
+  updateStage: (
+    token: string,
+    roadmapId: string,
+    stageId: string,
+    body: {
+      completionStatus?: "pending" | "in_progress" | "completed";
+      taskIndex?: number;
+      taskCompleted?: boolean;
+    }
+  ) =>
+    request<{ success: boolean; data: ApiCareerRoadmap }>(
+      `/api/roadmaps/${roadmapId}/stages/${stageId}`,
+      token,
+      { method: "PATCH", body }
+    ),
+  updateStatus: (
+    token: string,
+    roadmapId: string,
+    status: "active" | "completed" | "archived"
+  ) =>
+    request<{ success: boolean; data: ApiCareerRoadmap }>(
+      `/api/roadmaps/${roadmapId}/status`,
+      token,
+      { method: "PATCH", body: { status } }
+    ),
+  delete: (token: string, roadmapId: string) =>
+    request<{ success: boolean; message: string }>(`/api/roadmaps/${roadmapId}`, token, {
+      method: "DELETE",
+    }),
+};
+
 export const usersApi = {
   /** GET /api/users/me — fetch the signed-in user's profile */
   getMe: (token: string) =>
