@@ -5,9 +5,9 @@ import { PageHeader } from "@/components/shared/page-header";
 import { DemoBanner } from "@/components/shared/demo-banner";
 import { EmptyState } from "@/components/shared/empty-state";
 import { StatusBadge } from "@/components/shared/status-badge";
-import { Search, Filter, ChevronDown, Compass, ArrowRight, Loader2 } from "lucide-react";
+import { Search, Filter, ChevronDown, Compass, ArrowRight, Loader2, Sparkles } from "lucide-react";
 import Link from "next/link";
-import { occupationsApi } from "@/services/api-client";
+import { occupationsApi, semanticSearchApi, type ApiSemanticHit } from "@/services/api-client";
 import type { ApiOccupation, ApiSector } from "@/services/api-client";
 
 // ─── OccupationCard ──────────────────────────────────────────────────────────
@@ -115,6 +115,8 @@ export default function OpportunitiesPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [hasDemoRecords, setHasDemoRecords] = useState(false);
+  const [semanticMode, setSemanticMode] = useState(false);
+  const [semanticHits, setSemanticHits] = useState<ApiSemanticHit[]>([]);
 
   // Debounce search
   useEffect(() => {
@@ -130,11 +132,22 @@ export default function OpportunitiesPage() {
     occupationsApi.getSectors().then((r) => setSectors(r.data)).catch(() => {});
   }, []);
 
-  // Fetch occupations
+  // Fetch occupations (standard or semantic)
   const fetchOccupations = useCallback(async () => {
     setLoading(true);
     setError(null);
     try {
+      if (semanticMode && debouncedSearch.trim()) {
+        const sParams: Record<string, string> = { q: debouncedSearch.trim(), limit: "12" };
+        if (sector) sParams.sector = sector;
+        if (nsqfLevel && nsqfLevel !== "All Levels") sParams.nsqfLevel = nsqfLevel;
+        const sRes = await semanticSearchApi.searchOccupations(sParams);
+        setSemanticHits(sRes.data ?? []);
+        setLoading(false);
+        return;
+      }
+      setSemanticHits([]);
+
       const params: Record<string, string> = {
         page: String(page),
         limit: "12",
@@ -154,7 +167,7 @@ export default function OpportunitiesPage() {
     } finally {
       setLoading(false);
     }
-  }, [debouncedSearch, sector, nsqfLevel, pmkvy, page, sortBy]);
+  }, [debouncedSearch, sector, nsqfLevel, pmkvy, page, sortBy, semanticMode]);
 
   useEffect(() => {
     fetchOccupations();
@@ -235,6 +248,20 @@ export default function OpportunitiesPage() {
           <span className="text-sm font-semibold text-[var(--sb-navy)]">PMKVY Only</span>
         </label>
 
+        {/* Semantic Search toggle */}
+        <button
+          type="button"
+          onClick={() => setSemanticMode((v) => !v)}
+          className={`inline-flex items-center gap-1.5 rounded-xl border-2 border-[var(--sb-navy)] px-3 py-2 text-sm font-bold transition-colors ${
+            semanticMode
+              ? "bg-[var(--sb-blue)] text-white"
+              : "bg-[var(--sb-card)] text-[var(--sb-navy)] hover:bg-gray-100"
+          }`}
+        >
+          <Sparkles className="h-4 w-4" />
+          Semantic Search
+        </button>
+
         {/* Sort */}
         <div className="relative">
           <select
@@ -273,7 +300,41 @@ export default function OpportunitiesPage() {
       {/* Grid */}
       {!loading && !error && (
         <>
-          {occupations.length === 0 ? (
+          {semanticMode && debouncedSearch.trim() ? (
+            semanticHits.length === 0 ? (
+              <EmptyState
+                icon={Compass}
+                title="No semantic matches found"
+                description="Try a broader query or switch back to standard search."
+              />
+            ) : (
+              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                {semanticHits.map((hit) => (
+                  <div
+                    key={hit.chunkId}
+                    className="rounded-xl border-2 border-[var(--sb-navy)] bg-white p-5 shadow-navy-sm flex flex-col gap-3"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="rounded-full bg-[var(--sb-blue)]/10 px-2.5 py-0.5 text-xs font-bold text-[var(--sb-blue)]">
+                        {hit.relevanceScore}% match
+                      </span>
+                      <StatusBadge status="demo" label={hit.verificationStatus.toUpperCase()} />
+                    </div>
+                    <h3 className="font-extrabold text-[var(--sb-navy)]">{hit.sourceTitle}</h3>
+                    <p className="text-xs text-[var(--sb-secondary-text)] line-clamp-3">{hit.content}</p>
+                    {hit.referenceId && (
+                      <Link
+                        href={`/opportunities/${hit.referenceId}`}
+                        className="mt-auto inline-flex items-center justify-center gap-2 rounded-xl border-2 border-[var(--sb-navy)] bg-[var(--sb-blue)] px-4 py-2 text-sm font-bold text-white shadow-navy-sm"
+                      >
+                        View Details <ArrowRight className="h-3.5 w-3.5" />
+                      </Link>
+                    )}
+                  </div>
+                ))}
+              </div>
+            )
+          ) : occupations.length === 0 ? (
             <EmptyState
               icon={Compass}
               title="No occupations found"

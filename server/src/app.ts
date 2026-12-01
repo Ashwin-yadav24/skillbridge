@@ -15,8 +15,11 @@ import coursesRouter from "./routes/courses";
 import centresRouter from "./routes/centres";
 import recommendationsRouter from "./routes/recommendations";
 import roadmapsRouter from "./routes/roadmaps";
+import assistantRouter from "./routes/assistant";
+import searchRouter from "./routes/search";
 import adminCoursesRouter from "./routes/admin/courses";
 import adminCentresRouter from "./routes/admin/centres";
+import adminKnowledgeRouter from "./routes/admin/knowledge";
 import { notFoundHandler, globalErrorHandler } from "./middleware/errorHandler";
 
 const app = express();
@@ -61,8 +64,11 @@ app.use("/api/courses", coursesRouter);
 app.use("/api/centres", centresRouter);
 app.use("/api/recommendations", recommendationsRouter);
 app.use("/api/roadmaps", roadmapsRouter);
+app.use("/api/assistant", assistantRouter);
+app.use("/api/search", searchRouter);
 app.use("/api/admin/courses", adminCoursesRouter);
 app.use("/api/admin/centres", adminCentresRouter);
+app.use("/api/admin/knowledge", adminKnowledgeRouter);
 
 // --------------- Error handling ---------------
 app.use(notFoundHandler);

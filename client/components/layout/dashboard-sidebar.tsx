@@ -16,10 +16,12 @@ import {
   Settings,
   ChevronLeft,
   ChevronRight,
+  MessageSquareText,
 } from "lucide-react";
 
 const navItems = [
   { label: "Overview", href: "/dashboard", icon: LayoutDashboard },
+  { label: "AI Assistant", href: "/assistant", icon: MessageSquareText },
   { label: "Explore Opportunities", href: "/opportunities", icon: Compass },
   { label: "My Resume", href: "/resume", icon: FileText },
   { label: "Skill Analysis", href: "/skill-analysis", icon: BarChart3 },

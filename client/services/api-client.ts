@@ -821,6 +821,123 @@ export const roadmapsApi = {
     }),
 };
 
+// ── Phase 9: Semantic Search & AI Assistant types ──────────────────────────
+
+export interface ApiSourceReference {
+  title: string;
+  url?: string;
+  category: string;
+  verificationStatus: string;
+  referenceId?: string;
+}
+
+export interface ApiChatMessage {
+  role: "user" | "assistant";
+  content: string;
+  timestamp: string;
+  sourceReferences: ApiSourceReference[];
+  metadata?: {
+    retrievalMethod?: string;
+    chunksUsed?: number;
+    grounded?: boolean;
+    aiStatus?: "generated" | "fallback" | "insufficient_evidence";
+  };
+}
+
+export interface ApiChatConversation {
+  _id: string;
+  userId: string;
+  title: string;
+  messages: ApiChatMessage[];
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface ApiSemanticHit {
+  chunkId: string;
+  documentId: string;
+  sourceTitle: string;
+  sourceUrl?: string;
+  officialIdentifier?: string;
+  category: string;
+  verificationStatus: string;
+  referenceId?: string;
+  referenceModel?: string;
+  sectorName?: string;
+  nsqfLevel?: number;
+  qualificationCode?: string;
+  content: string;
+  relevanceScore: number;
+  retrievalMethod: "vector_cosine" | "keyword_fallback";
+}
+
+export const assistantApi = {
+  chat: (token: string, payload: { conversationId?: string; message: string }) =>
+    request<{
+      success: boolean;
+      data: {
+        conversationId: string;
+        title: string;
+        reply: ApiChatMessage;
+        conversation: ApiChatConversation;
+      };
+    }>("/api/assistant/chat", token, { method: "POST", body: payload }),
+
+  listConversations: (token: string) =>
+    request<{
+      success: boolean;
+      data: Array<{ _id: string; title: string; createdAt: string; updatedAt: string }>;
+      pagination: ApiPagination;
+    }>("/api/assistant/conversations", token),
+
+  getConversation: (token: string, id: string) =>
+    request<{ success: boolean; data: ApiChatConversation }>(
+      `/api/assistant/conversations/${id}`,
+      token
+    ),
+
+  renameConversation: (token: string, id: string, title: string) =>
+    request<{ success: boolean; data: ApiChatConversation }>(
+      `/api/assistant/conversations/${id}`,
+      token,
+      { method: "PATCH", body: { title } }
+    ),
+
+  deleteConversation: (token: string, id: string) =>
+    request<{ success: boolean; message: string }>(
+      `/api/assistant/conversations/${id}`,
+      token,
+      { method: "DELETE" }
+    ),
+};
+
+export const semanticSearchApi = {
+  search: (params: Record<string, string>) => {
+    const qs = new URLSearchParams(params).toString();
+    return request<{
+      success: boolean;
+      retrievalMethod: string;
+      data: ApiSemanticHit[];
+    }>(`/api/search?${qs}`, null);
+  },
+  searchOccupations: (params: Record<string, string>) => {
+    const qs = new URLSearchParams(params).toString();
+    return request<{
+      success: boolean;
+      retrievalMethod: string;
+      data: ApiSemanticHit[];
+    }>(`/api/search/occupations?${qs}`, null);
+  },
+  searchCourses: (params: Record<string, string>) => {
+    const qs = new URLSearchParams(params).toString();
+    return request<{
+      success: boolean;
+      retrievalMethod: string;
+      data: ApiSemanticHit[];
+    }>(`/api/search/courses?${qs}`, null);
+  },
+};
+
 export const usersApi = {
   /** GET /api/users/me — fetch the signed-in user's profile */
   getMe: (token: string) =>
