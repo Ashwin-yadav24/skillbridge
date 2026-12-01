@@ -26,9 +26,29 @@ const app = express();
 
 // --------------- Security middleware ---------------
 app.use(helmet());
+
+const allowedOrigins = new Set(
+  [
+    ...env.CLIENT_URL.split(",").map((s) => s.trim()).filter(Boolean),
+    "http://localhost:3000",
+    "https://skillbridge-beige-five.vercel.app",
+  ]
+);
+
 app.use(
   cors({
-    origin: env.CLIENT_URL,
+    origin(origin, callback) {
+      // Allow non-browser requests (curl, server-to-server) and allowlisted origins
+      if (
+        !origin ||
+        allowedOrigins.has(origin) ||
+        /^https:\/\/skillbridge[a-z0-9-]*\.vercel\.app$/i.test(origin)
+      ) {
+        callback(null, true);
+      } else {
+        callback(new Error(`CORS blocked for origin: ${origin}`));
+      }
+    },
     credentials: true,
   })
 );
