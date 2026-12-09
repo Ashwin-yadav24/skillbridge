@@ -5,6 +5,7 @@ import { useUser, useAuth, SignOutButton } from "@clerk/nextjs";
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { notificationsApi, type ApiNotification } from "@/services/api-client";
+import { ThemeToggle } from "@/components/shared/theme-toggle";
 
 interface DashboardHeaderProps {
   onMenuClick?: () => void;
@@ -81,6 +82,7 @@ export function DashboardHeader({ onMenuClick, title }: DashboardHeaderProps) {
       </div>
 
       <div className="flex items-center gap-3">
+        <ThemeToggle />
         {/* Notifications */}
         <div className="relative">
           <button

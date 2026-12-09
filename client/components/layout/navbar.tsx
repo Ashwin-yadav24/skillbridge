@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { BrainCircuit, Menu, X, LogOut, User, LayoutDashboard } from "lucide-react";
 import { useAuth, useUser, SignOutButton } from "@clerk/nextjs";
+import { ThemeToggle } from "@/components/shared/theme-toggle";
 
 const navLinks = [
   { label: "Features", href: "#features" },
@@ -49,6 +50,7 @@ export function Navbar() {
 
         {/* Desktop auth area */}
         <div className="hidden md:flex items-center gap-3">
+          <ThemeToggle />
           {!isLoaded ? (
             <div className="w-20 h-8 bg-gray-100 rounded-xl animate-pulse" />
           ) : isSignedIn ? (
@@ -132,13 +134,16 @@ export function Navbar() {
         </div>
 
         {/* Mobile toggle */}
-        <button
-          onClick={() => setOpen(!open)}
-          className="md:hidden p-2 rounded-lg border-2 border-[var(--sb-navy)]"
-          aria-label="Toggle menu"
-        >
-          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
+        <div className="md:hidden flex items-center gap-2">
+          <ThemeToggle />
+          <button
+            onClick={() => setOpen(!open)}
+            className="p-2 rounded-lg border-2 border-[var(--sb-navy)]"
+            aria-label="Toggle menu"
+          >
+            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
       </div>
 
       {/* Mobile menu */}
