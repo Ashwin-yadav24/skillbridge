@@ -1,11 +1,13 @@
 import Link from "next/link";
 import { ArrowRight, Play } from "lucide-react";
 import { HeroPreviewCard } from "./hero-preview-card";
+import { HeroSnow } from "./hero-snow";
 
 export function HeroSection() {
   return (
-    <section className="bg-[var(--sb-cream)]">
-      <div className="max-w-7xl mx-auto px-6 py-20 lg:py-28">
+    <section className="relative overflow-hidden bg-[var(--sb-cream)]">
+      <HeroSnow />
+      <div className="relative z-10 max-w-7xl mx-auto px-6 py-20 lg:py-28">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
 
           {/* ── Left copy ── */}
