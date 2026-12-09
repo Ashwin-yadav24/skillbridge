@@ -12,6 +12,9 @@ export const env = {
   // Clerk — read by @clerk/express automatically from process.env
   // CLERK_SECRET_KEY must be set in .env (never committed)
   CLERK_SECRET_KEY: process.env.CLERK_SECRET_KEY || "",
+  CLERK_WEBHOOK_SIGNING_SECRET: process.env.CLERK_WEBHOOK_SIGNING_SECRET || "",
   GEMINI_API_KEY: process.env.GEMINI_API_KEY || "",
   ARCJET_KEY: process.env.ARCJET_KEY || "",
+  RESEND_API_KEY: process.env.RESEND_API_KEY || "",
+  RESEND_FROM_EMAIL: process.env.RESEND_FROM_EMAIL || "",
 } as const;

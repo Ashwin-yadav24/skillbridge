@@ -14,6 +14,7 @@ test("1. All core & admin App Router pages exist", () => {
     "app/page.tsx",
     "app/sign-in/page.tsx",
     "app/sign-up/page.tsx",
+    "app/forgot-password/page.tsx",
     "app/(dashboard)/dashboard/page.tsx",
     "app/(dashboard)/resume/page.tsx",
     "app/(dashboard)/opportunities/page.tsx",

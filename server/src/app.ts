@@ -26,6 +26,7 @@ import adminKnowledgeRouter from "./routes/admin/knowledge";
 import adminOverviewRouter from "./routes/admin/overview";
 import adminStudentsRouter from "./routes/admin/students";
 import adminSkillsRouter from "./routes/admin/skills";
+import webhooksRouter from "./routes/webhooks";
 import { requestIdMiddleware, sanitizeNoSqlInput } from "./middleware/security";
 import { arcjetProtect, isArcjetConfigured } from "./middleware/arcjet";
 import { notFoundHandler, globalErrorHandler } from "./middleware/errorHandler";
@@ -80,6 +81,9 @@ const limiter = rateLimit({
   message: { success: false, message: "Too many requests, please try again later." },
 });
 app.use(limiter);
+
+// --------------- Webhooks (raw body required BEFORE express.json) ---------------
+app.use("/api/webhooks", webhooksRouter);
 
 // --------------- Body parsing & NoSQL sanitization ---------------
 app.use(express.json({ limit: "10mb" }));
