@@ -116,92 +116,92 @@
   --sb-secondary-text: #64748B;
 }
 
-/* ── Premium Dark Theme: Forest Green (#07110c) + Charcoal Black (#171717) + Crimson Red (#A31C1B) ── */
+/* ── Premium Dark Theme: Charcoal Black (#171717) Primary + Forest Green (#07110c) Secondary + Crimson Red (#A31c1b) Edge/Accents ── */
 .dark {
-  --background: #07110c;
+  --background: #171717;
   --foreground: #FAFAFA;
-  --card: #171717;
+  --card: #07110c;
   --card-foreground: #FAFAFA;
-  --popover: #171717;
+  --popover: #07110c;
   --popover-foreground: #FAFAFA;
-  --primary: #A31c1b;
+  --primary: #16A34A;
   --primary-foreground: #FFFFFF;
-  --secondary: #1E1E1E;
+  --secondary: #07110c;
   --secondary-foreground: #FAFAFA;
-  --muted: #1E1E1E;
-  --muted-foreground: #A3B3AA;
-  --accent: #1F2923;
+  --muted: #1F1F1F;
+  --muted-foreground: #A1A1AA;
+  --accent: #0D1F16;
   --accent-foreground: #FAFAFA;
-  --destructive: #EF4444;
-  --border: #262E29;
-  --input: #262E29;
+  --destructive: #A31c1b;
+  --border: #26332C;
+  --input: #26332C;
   --ring: #A31c1b;
-  --chart-1: #A31c1b;
-  --chart-2: #22C55E;
+  --chart-1: #22C55E;
+  --chart-2: #A31c1b;
   --chart-3: #F59E0B;
   --chart-4: #A78BFA;
   --chart-5: #EF4444;
-  --sidebar: #0B1610;
+  --sidebar: #07110c;
   --sidebar-foreground: #FAFAFA;
-  --sidebar-primary: #A31c1b;
+  --sidebar-primary: #16A34A;
   --sidebar-primary-foreground: #FFFFFF;
   --sidebar-accent: #171717;
   --sidebar-accent-foreground: #FAFAFA;
-  --sidebar-border: #262E29;
+  --sidebar-border: #26332C;
   --sidebar-ring: #A31c1b;
 
   /* ── SkillBridge custom tokens in Dark Mode ── */
-  --sb-blue: #A31c1b;
-  --sb-blue-hover: #871615;
+  --sb-blue: #16A34A;
+  --sb-blue-hover: #15803D;
   --sb-navy: #FAFAFA;
-  --sb-orange: #D94E41;
+  --sb-orange: #A31c1b;
   --sb-green: #22C55E;
   --sb-purple: #C084FC;
-  --sb-red: #F87171;
-  --sb-cream: #07110c;
-  --sb-card: #171717;
-  --sb-secondary-text: #A3B3AA;
+  --sb-red: #A31c1b;
+  --sb-cream: #171717;
+  --sb-card: #07110c;
+  --sb-secondary-text: #A1A1AA;
 }
 
 /* Adaptive surfaces & borders for existing cards/tables in Dark Mode */
 .dark .bg-white,
 .dark .bg-white\/95,
 .dark .bg-white\/80 {
-  background-color: #171717 !important;
+  background-color: #07110c !important;
 }
 
 .dark .bg-gray-50 {
-  background-color: #1D1D1D !important;
+  background-color: #121B16 !important;
 }
 
 .dark .bg-gray-100 {
-  background-color: #242424 !important;
+  background-color: #1E1E1E !important;
 }
 
 .dark .border-gray-100,
 .dark .border-gray-200 {
-  border-color: #262E29 !important;
+  border-color: #26332C !important;
 }
 
 .dark .text-gray-500,
 .dark .text-gray-600,
 .dark .text-gray-700 {
-  color: #A3B3AA !important;
+  color: #A1A1AA !important;
 }
 
 .dark .border-\[var\(--sb-navy\)\] {
-  border-color: #2D3832 !important;
+  border-color: #2D3E35 !important;
 }
 
 .dark .bg-\[var\(--sb-navy\)\] {
-  background-color: #171717 !important;
+  background-color: #07110c !important;
   color: #FAFAFA !important;
-  border-color: #262E29 !important;
+  border-color: #A31c1b !important;
 }
 
 .dark .hover\:bg-gray-50:hover,
 .dark .hover\:bg-gray-100:hover {
-  background-color: #222222 !important;
+  background-color: #13221A !important;
 }
 
 @layer base {
