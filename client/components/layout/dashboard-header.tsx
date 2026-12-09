@@ -62,8 +62,9 @@ export function DashboardHeader({ onMenuClick, title }: DashboardHeaderProps) {
     <header className="h-16 border-b-2 border-[var(--sb-navy)] bg-white flex items-center justify-between px-4 md:px-6 shrink-0">
       <div className="flex items-center gap-3">
         <button
+          type="button"
           onClick={onMenuClick}
-          className="md:hidden p-2 rounded-lg border-2 border-[var(--sb-navy)]"
+          className="md:hidden p-2 rounded-lg border-2 border-[var(--sb-navy)] text-[var(--sb-navy)]"
           aria-label="Open menu"
         >
           <Menu className="h-4 w-4" />

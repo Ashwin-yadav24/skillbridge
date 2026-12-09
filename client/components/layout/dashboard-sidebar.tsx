@@ -18,6 +18,7 @@ import {
   ChevronRight,
   MessageSquareText,
   FolderGit2,
+  X,
 } from "lucide-react";
 
 const navItems = [
@@ -34,14 +35,78 @@ const navItems = [
   { label: "Settings", href: "/profile", icon: Settings },
 ];
 
-export function DashboardSidebar() {
+interface DashboardSidebarProps {
+  mobileOpen?: boolean;
+  onMobileClose?: () => void;
+}
+
+export function DashboardSidebar({
+  mobileOpen = false,
+  onMobileClose,
+}: DashboardSidebarProps) {
   const pathname = usePathname();
   const [collapsed, setCollapsed] = useState(false);
 
   return (
-    <aside
-      className={`hidden md:flex flex-col border-r-2 border-[var(--sb-navy)] bg-white transition-all duration-200 ${collapsed ? "w-16" : "w-60"}`}
-    >
+    <>
+      {/* Mobile slide-over drawer */}
+      {mobileOpen && (
+        <div className="md:hidden fixed inset-0 z-50 flex">
+          <div
+            aria-hidden="true"
+            onClick={onMobileClose}
+            className="fixed inset-0 bg-black/50 backdrop-blur-xs"
+          />
+          <aside className="relative z-10 flex w-72 max-w-[85vw] flex-col border-r-2 border-[var(--sb-navy)] bg-white shadow-2xl">
+            <div className="flex h-16 items-center justify-between border-b-2 border-[var(--sb-navy)] px-4">
+              <Link
+                href="/"
+                onClick={onMobileClose}
+                className="flex items-center gap-2"
+              >
+                <BrainCircuit className="h-6 w-6 text-[var(--sb-blue)] shrink-0" />
+                <span className="text-base font-extrabold text-[var(--sb-navy)]">
+                  Skill<span className="text-[var(--sb-blue)]">Bridge</span>
+                </span>
+              </Link>
+              <button
+                type="button"
+                onClick={onMobileClose}
+                aria-label="Close navigation menu"
+                className="rounded-lg border-2 border-[var(--sb-navy)] p-1.5 text-[var(--sb-navy)]"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <nav className="flex-1 overflow-y-auto py-4">
+              {navItems.map((item) => {
+                const active = pathname === item.href;
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={onMobileClose}
+                    className={`mx-2 mb-0.5 flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition-colors ${
+                      active
+                        ? "bg-[var(--sb-blue)] text-white"
+                        : "text-[var(--sb-secondary-text)] hover:bg-[var(--sb-blue)]/5 hover:text-[var(--sb-navy)]"
+                    }`}
+                  >
+                    <item.icon className="h-4 w-4 shrink-0" />
+                    <span>{item.label}</span>
+                  </Link>
+                );
+              })}
+            </nav>
+          </aside>
+        </div>
+      )}
+
+      {/* Desktop sidebar */}
+      <aside
+        className={`hidden md:flex flex-col border-r-2 border-[var(--sb-navy)] bg-white transition-all duration-200 ${collapsed ? "w-16" : "w-60"}`}
+      >
       {/* Logo — links to main landing page */}
       <Link
         href="/"
@@ -94,7 +159,8 @@ export function DashboardSidebar() {
           )}
         </button>
       </div>
-    </aside>
+      </aside>
+    </>
   );
 }
 
