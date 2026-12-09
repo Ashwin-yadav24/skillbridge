@@ -26,6 +26,7 @@ import adminKnowledgeRouter from "./routes/admin/knowledge";
 import { notFoundHandler, globalErrorHandler } from "./middleware/errorHandler";
 
 const app = express();
+app.set("trust proxy", 1);
 
 // --------------- Security middleware ---------------
 app.use(helmet());
@@ -64,7 +65,7 @@ app.use(clerkMiddleware());
 // --------------- Rate limiting ---------------
 const limiter = rateLimit({
   windowMs: 15 * 60 * 1000, // 15 minutes
-  max: process.env.NODE_ENV === "development" ? 1000 : 100, // relaxed in dev
+  max: process.env.NODE_ENV === "development" ? 5000 : 1000,
   standardHeaders: true,
   legacyHeaders: false,
   skip: () => process.env.NODE_ENV === "development", // skip entirely in dev
