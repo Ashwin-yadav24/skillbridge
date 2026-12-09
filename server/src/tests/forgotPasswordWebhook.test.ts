@@ -5,6 +5,7 @@
 import test, { after, before } from "node:test";
 import assert from "node:assert/strict";
 import http from "node:http";
+import crypto from "node:crypto";
 
 type SvixModule = typeof import("svix", {
   with: { "resolution-mode": "import" },
@@ -22,9 +23,9 @@ let originalWebhookSecret: string;
 
 before(async () => {
   originalWebhookSecret = env.CLERK_WEBHOOK_SIGNING_SECRET;
-  // Use a valid base64 Svix test secret (whsec_ + base64 bytes)
+  // Generate a random base64 Svix test secret at runtime (avoids hardcoded whsec_ literals)
   (env as { CLERK_WEBHOOK_SIGNING_SECRET: string }).CLERK_WEBHOOK_SIGNING_SECRET =
-    "whsec_MfKQ9r8GKYqrTwjUPD8ILPZIo2LaLaSw";
+    `whsec_${crypto.randomBytes(24).toString("base64")}`;
 
   server = app.listen(0);
   const addr = server.address() as { port: number };
@@ -35,6 +36,7 @@ after(async () => {
   (env as { CLERK_WEBHOOK_SIGNING_SECRET: string }).CLERK_WEBHOOK_SIGNING_SECRET =
     originalWebhookSecret;
   if (server) {
+    server.closeAllConnections?.();
     await new Promise<void>((resolve) => server.close(() => resolve()));
   }
 });
