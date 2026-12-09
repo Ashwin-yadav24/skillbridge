@@ -6,6 +6,7 @@ import {
   CheckCircle2,
   MessageSquare,
 } from "lucide-react";
+import { TiltCard } from "@/components/shared/tilt-card";
 
 const features = [
   {
@@ -61,16 +62,16 @@ export function FeaturesSection() {
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {features.map((f) => (
-            <div
+            <TiltCard
               key={f.title}
-              className="rounded-xl border-2 border-[var(--sb-navy)] bg-white p-6 shadow-navy-sm hover:-translate-y-1 transition-transform"
+              className="rounded-xl border-2 border-[var(--sb-navy)] bg-white p-6 shadow-navy-sm"
             >
               <div className={`rounded-xl p-3 w-fit mb-4 ${f.color}`}>
                 <f.icon className="h-6 w-6" />
               </div>
               <h3 className="text-base font-bold text-[var(--sb-navy)] mb-2">{f.title}</h3>
               <p className="text-sm text-[var(--sb-secondary-text)] leading-relaxed">{f.desc}</p>
-            </div>
+            </TiltCard>
           ))}
         </div>
       </div>

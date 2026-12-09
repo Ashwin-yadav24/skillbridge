@@ -261,3 +261,30 @@
     font-weight: 500;
   }
 }
+
+@keyframes sb-spring-leaf {
+  0% {
+    transform: translate3d(0, -18px, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.85;
+  }
+  50% {
+    transform: translate3d(16px, 105px, 0) rotate(140deg);
+    opacity: 0.8;
+  }
+  88% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate3d(-12px, 230px, 0) rotate(290deg);
+    opacity: 0;
+  }
+}
+
+.sb-spring-leaf {
+  animation-name: sb-spring-leaf;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { mockCourses } from "@/lib/mock-data";
 import { Clock, GraduationCap, ArrowRight, BadgeCheck, BookmarkIcon } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { TiltCard } from "@/components/shared/tilt-card";
 
 export function PmkvySection() {
   const featured = mockCourses.slice(0, 3);
@@ -29,7 +30,10 @@ export function PmkvySection() {
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
           {featured.map((c) => (
-            <div key={c.id} className="rounded-xl border-2 border-[var(--sb-navy)] bg-white p-5 shadow-navy-sm">
+            <TiltCard
+              key={c.id}
+              className="rounded-xl border-2 border-[var(--sb-navy)] bg-white p-5 shadow-navy-sm"
+            >
               <div className="flex items-start justify-between mb-3">
                 <Badge
                   variant="outline"
@@ -56,7 +60,7 @@ export function PmkvySection() {
                   {c.scheme}
                 </Badge>
               )}
-            </div>
+            </TiltCard>
           ))}
         </div>
 

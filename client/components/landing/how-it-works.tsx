@@ -5,6 +5,7 @@ import {
   BookOpen,
   Rocket,
 } from "lucide-react";
+import { TiltCard } from "@/components/shared/tilt-card";
 
 const steps = [
   { num: "01", icon: BookOpen, title: "Explore Occupations", desc: "Browse career paths across sectors like IT, Healthcare, Renewable Energy and more." },
@@ -30,9 +31,9 @@ export function HowItWorks() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {steps.map((s) => (
-            <div
+            <TiltCard
               key={s.num}
-              className="rounded-xl border-2 border-[var(--sb-navy)] bg-[var(--sb-cream)] p-6 shadow-navy-sm hover:-translate-y-1 transition-transform"
+              className="rounded-xl border-2 border-[var(--sb-navy)] bg-[var(--sb-cream)] p-6 shadow-navy-sm"
             >
               <div className="flex items-start gap-4">
                 <span className="label-tech text-[var(--sb-blue)] text-lg font-extrabold shrink-0">
@@ -46,7 +47,7 @@ export function HowItWorks() {
                   <p className="text-sm text-[var(--sb-secondary-text)] leading-relaxed">{s.desc}</p>
                 </div>
               </div>
-            </div>
+            </TiltCard>
           ))}
         </div>
       </div>
