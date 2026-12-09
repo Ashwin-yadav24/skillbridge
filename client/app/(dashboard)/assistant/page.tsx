@@ -282,7 +282,7 @@ export default function AssistantPage() {
                   <div
                     className={`max-w-[85%] rounded-2xl p-4 space-y-2.5 ${
                       m.role === "user"
-                        ? "bg-[var(--sb-navy)] text-white"
+                        ? "bg-[var(--sb-navy)] text-white dark:bg-[var(--sb-blue)] dark:text-white"
                         : "border-2 border-gray-200 bg-[var(--sb-card)] text-[var(--sb-navy)]"
                     }`}
                   >
