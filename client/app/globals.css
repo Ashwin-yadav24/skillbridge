@@ -116,92 +116,92 @@
   --sb-secondary-text: #64748B;
 }
 
-/* ── Premium Dark Theme: Black + Orange + White + Green ── */
+/* ── Premium Dark Theme: Forest Green (#07110c) + Charcoal Black (#171717) + Crimson Red (#A31C1B) ── */
 .dark {
-  --background: #09090B;
+  --background: #07110c;
   --foreground: #FAFAFA;
-  --card: #121216;
+  --card: #171717;
   --card-foreground: #FAFAFA;
-  --popover: #121216;
+  --popover: #171717;
   --popover-foreground: #FAFAFA;
-  --primary: #F97316;
+  --primary: #A31c1b;
   --primary-foreground: #FFFFFF;
-  --secondary: #18181D;
+  --secondary: #1E1E1E;
   --secondary-foreground: #FAFAFA;
-  --muted: #1E1E24;
-  --muted-foreground: #A1A1AA;
-  --accent: #1F1F26;
+  --muted: #1E1E1E;
+  --muted-foreground: #A3B3AA;
+  --accent: #1F2923;
   --accent-foreground: #FAFAFA;
   --destructive: #EF4444;
-  --border: #27272A;
-  --input: #27272A;
-  --ring: #F97316;
-  --chart-1: #F97316;
+  --border: #262E29;
+  --input: #262E29;
+  --ring: #A31c1b;
+  --chart-1: #A31c1b;
   --chart-2: #22C55E;
-  --chart-3: #FB923C;
-  --chart-4: #A855F7;
+  --chart-3: #F59E0B;
+  --chart-4: #A78BFA;
   --chart-5: #EF4444;
-  --sidebar: #0E0E12;
+  --sidebar: #0B1610;
   --sidebar-foreground: #FAFAFA;
-  --sidebar-primary: #F97316;
+  --sidebar-primary: #A31c1b;
   --sidebar-primary-foreground: #FFFFFF;
-  --sidebar-accent: #18181D;
+  --sidebar-accent: #171717;
   --sidebar-accent-foreground: #FAFAFA;
-  --sidebar-border: #27272A;
-  --sidebar-ring: #F97316;
+  --sidebar-border: #262E29;
+  --sidebar-ring: #A31c1b;
 
   /* ── SkillBridge custom tokens in Dark Mode ── */
-  --sb-blue: #F97316;
-  --sb-blue-hover: #EA580C;
+  --sb-blue: #A31c1b;
+  --sb-blue-hover: #871615;
   --sb-navy: #FAFAFA;
-  --sb-orange: #FB923C;
+  --sb-orange: #D94E41;
   --sb-green: #22C55E;
-  --sb-purple: #A78BFA;
+  --sb-purple: #C084FC;
   --sb-red: #F87171;
-  --sb-cream: #09090B;
-  --sb-card: #141419;
-  --sb-secondary-text: #A1A1AA;
+  --sb-cream: #07110c;
+  --sb-card: #171717;
+  --sb-secondary-text: #A3B3AA;
 }
 
 /* Adaptive surfaces & borders for existing cards/tables in Dark Mode */
 .dark .bg-white,
 .dark .bg-white\/95,
 .dark .bg-white\/80 {
-  background-color: #121216 !important;
+  background-color: #171717 !important;
 }
 
 .dark .bg-gray-50 {
-  background-color: #18181D !important;
+  background-color: #1D1D1D !important;
 }
 
 .dark .bg-gray-100 {
-  background-color: #1E1E24 !important;
+  background-color: #242424 !important;
 }
 
 .dark .border-gray-100,
 .dark .border-gray-200 {
-  border-color: #27272A !important;
+  border-color: #262E29 !important;
 }
 
 .dark .text-gray-500,
 .dark .text-gray-600,
 .dark .text-gray-700 {
-  color: #A1A1AA !important;
+  color: #A3B3AA !important;
 }
 
 .dark .border-\[var\(--sb-navy\)\] {
-  border-color: #2E2E36 !important;
+  border-color: #2D3832 !important;
 }
 
 .dark .bg-\[var\(--sb-navy\)\] {
-  background-color: #121216 !important;
+  background-color: #171717 !important;
   color: #FAFAFA !important;
-  border-color: #27272A !important;
+  border-color: #262E29 !important;
 }
 
 .dark .hover\:bg-gray-50:hover,
 .dark .hover\:bg-gray-100:hover {
-  background-color: #1F1F27 !important;
+  background-color: #222222 !important;
 }
 
 @layer base {
@@ -226,10 +226,10 @@
     box-shadow: 3px 3px 0px #1E293B;
   }
   .dark .shadow-navy {
-    box-shadow: 5px 5px 0px rgba(249, 115, 22, 0.7);
+    box-shadow: 5px 5px 0px #A31c1b;
   }
   .dark .shadow-navy-sm {
-    box-shadow: 3px 3px 0px rgba(249, 115, 22, 0.55);
+    box-shadow: 3px 3px 0px #A31c1b;
   }
 
   /* Orange underline accent for headings */
