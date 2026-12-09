@@ -8,6 +8,7 @@ import { StatusBadge } from "@/components/shared/status-badge";
 import { Search, Filter, ChevronDown, Compass, ArrowRight, Loader2, Sparkles, BadgeCheck, BookmarkIcon } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import Link from "next/link";
+import { VerifiedOpportunitiesSection } from "@/components/opportunities/verified-opportunities-section";
 import { occupationsApi, semanticSearchApi, type ApiSemanticHit } from "@/services/api-client";
 import type { ApiOccupation, ApiSector } from "@/services/api-client";
 
@@ -107,6 +108,7 @@ function OccupationCard({ occ }: { occ: ApiOccupation }) {
 const NSQF_OPTIONS = ["All Levels", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10"];
 
 export default function OpportunitiesPage() {
+  const [activeTab, setActiveTab] = useState<"opportunities" | "occupations">("opportunities");
   const [search, setSearch] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
   const [sector, setSector] = useState("");
@@ -188,15 +190,44 @@ export default function OpportunitiesPage() {
   return (
     <div className="max-w-7xl space-y-6">
       <PageHeader
-        badge="CAREER EXPLORATION"
-        title="Explore Career Opportunities"
-        highlight="Career"
-        description="Discover occupational pathways, understand required competencies, and find training opportunities that match your career goals."
+        badge="OFFICIAL SKILLING & CAREER DISCOVERY"
+        title="Explore Skill Opportunities"
+        highlight="Skill"
+        description="Discover skill-development programmes, PMKVY-associated pathways, and verified official portal destinations alongside occupational competency frameworks."
       />
 
-      {hasDemoRecords && (
-        <DemoBanner message="Some occupation records are labelled DEMO DATA for illustration. No official NSQF/PMKVY records are shown unless sourced and verified." />
-      )}
+      <div className="flex flex-wrap gap-2">
+        <button
+          type="button"
+          onClick={() => setActiveTab("opportunities")}
+          className={`rounded-xl border-2 border-[var(--sb-navy)] px-4 py-2 text-xs font-bold transition-colors ${
+            activeTab === "opportunities"
+              ? "bg-[var(--sb-blue)] text-white shadow-navy-sm"
+              : "bg-white text-[var(--sb-navy)] hover:bg-gray-50"
+          }`}
+        >
+          Verified Official Opportunities
+        </button>
+        <button
+          type="button"
+          onClick={() => setActiveTab("occupations")}
+          className={`rounded-xl border-2 border-[var(--sb-navy)] px-4 py-2 text-xs font-bold transition-colors ${
+            activeTab === "occupations"
+              ? "bg-[var(--sb-blue)] text-white shadow-navy-sm"
+              : "bg-white text-[var(--sb-navy)] hover:bg-gray-50"
+          }`}
+        >
+          Occupation Pathways
+        </button>
+      </div>
+
+      {activeTab === "opportunities" ? (
+        <VerifiedOpportunitiesSection />
+      ) : (
+        <>
+          {hasDemoRecords && (
+            <DemoBanner message="Some occupation records are labelled DEMO DATA for illustration. No official NSQF/PMKVY records are shown unless sourced and verified." />
+          )}
 
       {/* Filters */}
       <div className="rounded-xl border-2 border-[var(--sb-navy)] bg-white p-4 shadow-navy-sm flex flex-wrap gap-3">
@@ -376,6 +407,8 @@ export default function OpportunitiesPage() {
               </button>
             </div>
           )}
+        </>
+      )}
         </>
       )}
     </div>

@@ -1409,3 +1409,76 @@ export const adminKnowledgeApi = {
       method: "DELETE",
     }),
 };
+
+// ── Verified Official Opportunities ─────────────────────────────────────────
+
+export interface ApiOfficialOpportunity {
+  _id: string;
+  title: string;
+  slug: string;
+  description?: string;
+  occupationId?: { _id: string; title: string; qpCode?: string; nsqfLevel?: number } | string;
+  occupationTitle?: string;
+  sector: string;
+  qualificationId?: string;
+  requiredSkills: string[];
+  nsqfLevel?: number;
+  duration?: string;
+  eligibility?: string;
+  enrolmentStatus: "open" | "closed" | "upcoming" | "unknown";
+  applicationDeadline?: string;
+  trainingProvider?: string;
+  officialSource: string;
+  officialUrl: string;
+  sourceType: "direct_opportunity" | "portal_discovery";
+  pmkvyAssociated: boolean;
+  verificationStatus: "verified" | "pending" | "expired" | "unverified";
+  lastVerifiedAt: string;
+  isActive: boolean;
+}
+
+export const officialOpportunitiesApi = {
+  list: (params?: Record<string, string>) => {
+    const qs = params ? "?" + new URLSearchParams(params).toString() : "";
+    return request<{
+      success: boolean;
+      data: ApiOfficialOpportunity[];
+      sectors: string[];
+      pagination: ApiPagination;
+    }>(`/api/opportunities${qs}`, null);
+  },
+  listOpen: (params?: Record<string, string>) => {
+    const qs = params ? "?" + new URLSearchParams(params).toString() : "";
+    return request<{
+      success: boolean;
+      data: ApiOfficialOpportunity[];
+      pagination: ApiPagination;
+    }>(`/api/opportunities/open${qs}`, null);
+  },
+  getById: (id: string) =>
+    request<{ success: boolean; data: ApiOfficialOpportunity }>(
+      `/api/opportunities/${id}`,
+      null
+    ),
+};
+
+export const adminOpportunitiesApi = {
+  create: (token: string, body: Record<string, unknown>) =>
+    request<{ success: boolean; data: ApiOfficialOpportunity }>(
+      "/api/admin/opportunities",
+      token,
+      { method: "POST", body }
+    ),
+  update: (token: string, id: string, body: Record<string, unknown>) =>
+    request<{ success: boolean; data: ApiOfficialOpportunity }>(
+      `/api/admin/opportunities/${id}`,
+      token,
+      { method: "PATCH", body }
+    ),
+  deactivate: (token: string, id: string) =>
+    request<{ success: boolean; message: string }>(
+      `/api/admin/opportunities/${id}`,
+      token,
+      { method: "DELETE" }
+    ),
+};
