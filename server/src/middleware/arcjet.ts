@@ -96,6 +96,17 @@ export function arcjetProtect(policy: ArcjetPolicy) {
       return next();
     }
 
+    const clientIp =
+      req.ip ||
+      (typeof req.headers["x-forwarded-for"] === "string"
+        ? req.headers["x-forwarded-for"].split(",")[0]?.trim()
+        : "") ||
+      req.socket?.remoteAddress ||
+      "";
+    if (!clientIp) {
+      return next();
+    }
+
     try {
       const client = await clientPromise;
       const decision = await client.protect(req);

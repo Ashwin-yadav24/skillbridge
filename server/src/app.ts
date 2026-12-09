@@ -73,6 +73,9 @@ app.use(
 // enforce authentication via the requireAuth guard.
 app.use(clerkMiddleware());
 
+// --------------- Health check (exempt from Arcjet internal probe noise) ---------------
+app.use("/api/health", healthRouter);
+
 // --------------- Arcjet WAF & Rate limiting ---------------
 app.use(arcjetProtect("global"));
 
@@ -95,7 +98,6 @@ app.use(express.urlencoded({ extended: true }));
 app.use(sanitizeNoSqlInput);
 
 // --------------- Routes ---------------
-app.use("/api/health", healthRouter);
 app.use("/api/users", usersRouter);
 app.use("/api/resumes", resumesRouter);
 app.use("/api/occupations", occupationsRouter);
