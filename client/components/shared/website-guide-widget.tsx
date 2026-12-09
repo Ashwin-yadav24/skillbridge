@@ -397,7 +397,12 @@ export function WebsiteGuideWidget() {
         } else if (event.error === "no-speech") {
           setVoiceError("No speech detected. Please try speaking again.");
         } else if (event.error === "network") {
-          setVoiceError("Network error during speech recognition. Please try again.");
+          const isBrave = Boolean((navigator as { brave?: unknown }).brave);
+          setVoiceError(
+            isBrave
+              ? "Brave blocks Google's cloud speech-to-text service by default. Please type your question or use Chrome/Edge/Safari for voice input."
+              : "Speech recognition service could not be reached (browser privacy shields or firewall may block it). Please type your question or try Chrome/Edge/Safari."
+          );
         } else if (event.error !== "aborted") {
           setVoiceError("Voice input stopped unexpectedly. Please try again.");
         }
