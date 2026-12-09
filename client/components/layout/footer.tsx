@@ -65,6 +65,7 @@ const FOOTER_COLUMNS: Array<{ heading: string; links: FooterLink[] }> = [
         external: true,
       },
       { label: "FAQs & Guide", href: "/#faq" },
+      { label: "Send Feedback", href: "/#feedback" },
       { label: "Account Settings", href: "/profile" },
     ],
   },
@@ -108,7 +109,7 @@ const SOCIAL_LINKS: Array<{
   },
   {
     label: "Instagram",
-    href: "https://www.instagram.com/",
+    href: "https://www.instagram.com/_ashwinn20_/",
     bg: "bg-gradient-to-tr from-[#F58529] via-[#DD2A7B] to-[#8134AF] text-white",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4">

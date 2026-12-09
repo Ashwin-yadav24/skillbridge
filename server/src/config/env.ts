@@ -17,4 +17,6 @@ export const env = {
   ARCJET_KEY: process.env.ARCJET_KEY || "",
   RESEND_API_KEY: process.env.RESEND_API_KEY || "",
   RESEND_FROM_EMAIL: process.env.RESEND_FROM_EMAIL || "",
+  FEEDBACK_TO_EMAIL: process.env.FEEDBACK_TO_EMAIL || "",
+  FEEDBACK_FROM_EMAIL: process.env.FEEDBACK_FROM_EMAIL || "",
 } as const;

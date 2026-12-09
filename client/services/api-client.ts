@@ -1520,3 +1520,30 @@ export const websiteAssistantApi = {
       { method: "POST", body: payload }
     ),
 };
+
+// ── Feedback Submission (Resend Direct Email Notification) ─────────────────
+
+export type FeedbackCategory =
+  | "General Feedback"
+  | "Bug Report"
+  | "Feature Request"
+  | "Career Guidance"
+  | "UI / UX";
+
+export interface FeedbackSubmitPayload {
+  name: string;
+  email: string;
+  category: FeedbackCategory;
+  rating: number;
+  message: string;
+  website?: string;
+}
+
+export const feedbackApi = {
+  submit: (payload: FeedbackSubmitPayload, token?: string | null) =>
+    request<{
+      success: boolean;
+      message: string;
+      data?: { id: string; emailStatus: "sent" | "failed" };
+    }>("/api/feedback", token ?? null, { method: "POST", body: payload }),
+};

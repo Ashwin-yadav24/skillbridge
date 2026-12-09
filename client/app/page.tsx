@@ -9,6 +9,7 @@ import { FeaturesSection } from "@/components/landing/features-section";
 import { AiSection } from "@/components/landing/ai-section";
 import { PmkvySection } from "@/components/landing/pmkvy-section";
 import { FaqSection } from "@/components/landing/faq-section";
+import { FeedbackSection } from "@/components/landing/feedback-section";
 
 export default function HomePage() {
   return (
@@ -22,6 +23,7 @@ export default function HomePage() {
         <AiSection />
         <PmkvySection />
         <FaqSection />
+        <FeedbackSection />
       </main>
       <Footer />
       <Suspense fallback={null}>
