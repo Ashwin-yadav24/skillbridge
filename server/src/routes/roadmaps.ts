@@ -1,6 +1,7 @@
 import { Router } from "express";
 import rateLimit from "express-rate-limit";
 import { requireAuth } from "../middleware/clerkAuth";
+import { arcjetProtect } from "../middleware/arcjet";
 import {
   generateRoadmap,
   listRoadmaps,
@@ -23,7 +24,7 @@ const roadmapGenLimiter = rateLimit({
 
 router.use(requireAuth);
 
-router.post("/generate", roadmapGenLimiter, generateRoadmap);
+router.post("/generate", arcjetProtect("ai-generation"), roadmapGenLimiter, generateRoadmap);
 router.get("/", listRoadmaps);
 router.get("/:id", getRoadmapById);
 router.patch("/:id/stages/:stageId", updateRoadmapStage);

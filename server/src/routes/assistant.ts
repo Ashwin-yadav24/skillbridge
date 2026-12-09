@@ -1,6 +1,7 @@
 import { Router } from "express";
 import rateLimit from "express-rate-limit";
 import { requireAuth } from "../middleware/clerkAuth";
+import { arcjetProtect } from "../middleware/arcjet";
 import {
   postAssistantChat,
   listConversations,
@@ -22,7 +23,7 @@ const chatLimiter = rateLimit({
 
 router.use(requireAuth);
 
-router.post("/chat", chatLimiter, postAssistantChat);
+router.post("/chat", arcjetProtect("rag-chat"), chatLimiter, postAssistantChat);
 router.get("/conversations", listConversations);
 router.get("/conversations/:id", getConversationById);
 router.patch("/conversations/:id", renameConversation);

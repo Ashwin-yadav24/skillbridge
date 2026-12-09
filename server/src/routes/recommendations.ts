@@ -1,6 +1,7 @@
 import { Router } from "express";
 import rateLimit from "express-rate-limit";
 import { requireAuth } from "../middleware/clerkAuth";
+import { arcjetProtect } from "../middleware/arcjet";
 import {
   generateCourseRecommendations,
   listCourseRecommendations,
@@ -25,11 +26,11 @@ const recLimiter = rateLimit({
 
 router.use(requireAuth);
 
-router.post("/courses", recLimiter, generateCourseRecommendations);
+router.post("/courses", arcjetProtect("analysis"), recLimiter, generateCourseRecommendations);
 router.get("/courses", listCourseRecommendations);
 router.get("/courses/:id", getCourseRecommendationById);
 
-router.post("/career", recLimiter, createCareerRecommendation);
+router.post("/career", arcjetProtect("ai-generation"), recLimiter, createCareerRecommendation);
 router.get("/career", listCareerRecommendations);
 router.get("/career/:id", getCareerRecommendationById);
 

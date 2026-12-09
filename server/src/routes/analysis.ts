@@ -13,6 +13,7 @@
 import { Router } from "express";
 import rateLimit from "express-rate-limit";
 import { requireAuth } from "../middleware/clerkAuth";
+import { arcjetProtect } from "../middleware/arcjet";
 import {
   createAnalysis,
   listAnalyses,
@@ -37,7 +38,7 @@ const analysisRateLimit = rateLimit({
 
 router.use(requireAuth);
 
-router.post("/", analysisRateLimit, createAnalysis);
+router.post("/", arcjetProtect("analysis"), analysisRateLimit, createAnalysis);
 router.get("/", listAnalyses);
 router.get("/:id/report", getAnalysisReport);
 router.get("/:id", getAnalysisById);

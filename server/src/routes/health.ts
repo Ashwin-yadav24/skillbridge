@@ -1,6 +1,7 @@
 import { Router, Request, Response } from "express";
 import { env } from "../config/env";
 import { isDBConnected } from "../config/db";
+import { isArcjetConfigured } from "../middleware/arcjet";
 
 const router = Router();
 
@@ -16,6 +17,7 @@ router.get("/", (_req: Request, res: Response) => {
     message: "SkillBridge AI API is running",
     environment: env.NODE_ENV,
     database: isDBConnected() ? "connected" : "disconnected",
+    arcjet: isArcjetConfigured() ? "configured" : "fallback",
     timestamp: new Date().toISOString(),
   });
 });

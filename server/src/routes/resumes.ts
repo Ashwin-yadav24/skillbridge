@@ -13,6 +13,7 @@ import multer from "multer";
 import rateLimit from "express-rate-limit";
 import { requireAuth } from "../middleware/clerkAuth";
 import { verifyUploadedFileSignature } from "../middleware/security";
+import { arcjetProtect } from "../middleware/arcjet";
 import {
   uploadResume,
   getResumes,
@@ -78,6 +79,7 @@ const reprocessLimiter = rateLimit({
 router.post(
   "/",
   requireAuth,
+  arcjetProtect("upload"),
   uploadLimiter,
   upload.single("resume"),
   verifyUploadedFileSignature,
@@ -90,6 +92,12 @@ router.get("/:id", requireAuth, getResumeById);
 
 router.delete("/:id", requireAuth, deleteResume);
 
-router.post("/:id/reprocess", requireAuth, reprocessLimiter, reprocessResume);
+router.post(
+  "/:id/reprocess",
+  requireAuth,
+  arcjetProtect("ai-generation"),
+  reprocessLimiter,
+  reprocessResume
+);
 
 export default router;

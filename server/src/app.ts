@@ -27,6 +27,7 @@ import adminOverviewRouter from "./routes/admin/overview";
 import adminStudentsRouter from "./routes/admin/students";
 import adminSkillsRouter from "./routes/admin/skills";
 import { requestIdMiddleware, sanitizeNoSqlInput } from "./middleware/security";
+import { arcjetProtect, isArcjetConfigured } from "./middleware/arcjet";
 import { notFoundHandler, globalErrorHandler } from "./middleware/errorHandler";
 
 const app = express();
@@ -67,13 +68,15 @@ app.use(
 // enforce authentication via the requireAuth guard.
 app.use(clerkMiddleware());
 
-// --------------- Rate limiting ---------------
+// --------------- Arcjet WAF & Rate limiting ---------------
+app.use(arcjetProtect("global"));
+
 const limiter = rateLimit({
   windowMs: 15 * 60 * 1000, // 15 minutes
   max: process.env.NODE_ENV === "development" ? 5000 : 1000,
   standardHeaders: true,
   legacyHeaders: false,
-  skip: () => process.env.NODE_ENV === "development", // skip entirely in dev
+  skip: () => process.env.NODE_ENV === "development" || isArcjetConfigured(),
   message: { success: false, message: "Too many requests, please try again later." },
 });
 app.use(limiter);

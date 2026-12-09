@@ -1,17 +1,20 @@
 /**
- * SkillBridge AI — Arcjet Protection Adapter
+ * SkillBridge AI — Arcjet Runtime Security Middleware
  *
- * Provides a centralized hook for Arcjet Shield + Rate Limit + Bot protection
- * on sensitive endpoints (auth, uploads, Gemini generation, RAG chat, admin).
+ * Uses @arcjet/node (loaded via native ESM import) for:
+ * - Shield WAF (protects against common web attacks / L7 abuse patterns)
+ * - Bot detection (blocks automated scrapers while allowing search engines)
+ * - Sliding-window rate limiting per endpoint policy
  *
- * NOTE: If ARCJET_KEY is not configured or @arcjet/node is not installed,
- * this middleware passes through to Express's built-in helmet/rate-limit
- * protections without claiming Arcjet WAF is active.
+ * Gracefully degrades to Express's built-in helmet + express-rate-limit
+ * when ARCJET_KEY is unset or NODE_ENV === "test".
  */
 
 import type { Request, Response, NextFunction } from "express";
+import { env } from "../config/env";
 
 export type ArcjetPolicy =
+  | "global"
   | "auth"
   | "upload"
   | "ai-generation"
@@ -21,14 +24,116 @@ export type ArcjetPolicy =
   | "admin";
 
 export function isArcjetConfigured(): boolean {
-  return Boolean(process.env.ARCJET_KEY && process.env.ARCJET_KEY.trim().length > 0);
+  return Boolean(env.ARCJET_KEY && env.ARCJET_KEY.trim().length > 0);
 }
 
-export function arcjetProtect(_policy: ArcjetPolicy) {
-  return (_req: Request, _res: Response, next: NextFunction): void => {
-    // When ARCJET_KEY and @arcjet/node are provisioned in production,
-    // Arcjet decision evaluation runs here before route handlers.
-    // Built-in express-rate-limit + helmet + Zod remain active regardless.
-    next();
+type ArcjetModule = typeof import("@arcjet/node", {
+  with: { "resolution-mode": "import" },
+});
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const clients = new Map<ArcjetPolicy, Promise<any>>();
+
+// Preserve native ESM import() even when TypeScript compiles to CommonJS
+const loadArcjetModule = new Function(
+  "return import('@arcjet/node')"
+) as () => Promise<ArcjetModule>;
+
+function getMode(): "LIVE" | "DRY_RUN" {
+  return env.NODE_ENV === "production" ? "LIVE" : "DRY_RUN";
+}
+
+function getPolicyLimit(policy: ArcjetPolicy): { interval: string; max: number } {
+  switch (policy) {
+    case "upload":
+      return { interval: "15m", max: 15 };
+    case "ai-generation":
+    case "rag-chat":
+    case "analysis":
+      return { interval: "1m", max: 20 };
+    case "admin":
+      return { interval: "1m", max: 60 };
+    case "auth":
+    case "public-search":
+      return { interval: "1m", max: 80 };
+    case "global":
+    default:
+      return { interval: "1m", max: 120 };
+  }
+}
+
+function getArcjetClient(policy: ArcjetPolicy) {
+  if (!isArcjetConfigured() || env.NODE_ENV === "test") {
+    return null;
+  }
+
+  let clientPromise = clients.get(policy);
+  if (!clientPromise) {
+    clientPromise = loadArcjetModule().then((mod) => {
+      const arcjet = mod.default;
+      const mode = getMode();
+      const { interval, max } = getPolicyLimit(policy);
+      return arcjet({
+        key: env.ARCJET_KEY,
+        rules: [
+          mod.shield({ mode }),
+          mod.detectBot({
+            mode,
+            allow: ["CATEGORY:SEARCH_ENGINE", "CATEGORY:MONITOR"],
+          }),
+          mod.slidingWindow({ mode, interval, max }),
+        ],
+      });
+    });
+    clients.set(policy, clientPromise);
+  }
+  return clientPromise;
+}
+
+export function arcjetProtect(policy: ArcjetPolicy) {
+  return async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+    const clientPromise = getArcjetClient(policy);
+    if (!clientPromise) {
+      return next();
+    }
+
+    try {
+      const client = await clientPromise;
+      const decision = await client.protect(req);
+
+      if (decision.isDenied()) {
+        if (decision.reason.isRateLimit()) {
+          res.status(429).json({
+            success: false,
+            message: "Too many requests. Please slow down and try again.",
+          });
+          return;
+        }
+        if (decision.reason.isBot()) {
+          res.status(403).json({
+            success: false,
+            message: "Automated bot traffic is not permitted.",
+          });
+          return;
+        }
+        res.status(403).json({
+          success: false,
+          message: "Request blocked by Arcjet security policy.",
+        });
+        return;
+      }
+
+      if (decision.isErrored()) {
+        console.warn(`[Arcjet:${policy}] decision error:`, decision.reason.message);
+      }
+
+      next();
+    } catch (err) {
+      // Fail open on transient Arcjet connectivity errors so API remains available
+      console.warn(
+        `[Arcjet:${policy}] fallback due to error:`,
+        err instanceof Error ? err.message : "unknown"
+      );
+      next();
+    }
   };
 }
