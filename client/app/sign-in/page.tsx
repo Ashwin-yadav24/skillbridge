@@ -32,7 +32,7 @@ export default function SignInPage() {
       await signIn.sso({
         strategy,
         redirectUrl: "/sso-callback",
-        redirectCallbackUrl: "/sso-callback",
+        redirectCallbackUrl: "/dashboard",
       });
     } catch (err: unknown) {
       const ce = err as { errors?: Array<{ message: string }> };
