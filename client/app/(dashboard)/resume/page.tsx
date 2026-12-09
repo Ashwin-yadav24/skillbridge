@@ -112,42 +112,48 @@ export default function ResumePage() {
       if (!token) return;
       const res = await resumesApi.list(token);
       setResumes(res.data);
-      // Auto-select most recent if none selected
-      if (!selected && res.data.length > 0) {
-        setSelected(res.data[0]);
-      }
-      // Update selected if it changed on server
-      if (selected) {
-        const updated = res.data.find((r) => r._id === selected._id);
-        if (updated) setSelected(updated);
-      }
+      setSelected((prev) => {
+        if (!prev) return res.data[0] ?? null;
+        return res.data.find((r) => r._id === prev._id) ?? res.data[0] ?? null;
+      });
     } catch {
       setListError("Failed to load resumes.");
     } finally {
       setListLoading(false);
     }
-  }, [getToken, selected]);
+  }, [getToken]);
 
   useEffect(() => {
     fetchResumes();
   }, [fetchResumes]);
 
+  const hasInProgress = resumes.some(
+    (r) => r.status === "processing" || r.status === "uploaded"
+  );
+
   // Poll while any resume is processing/uploaded
   useEffect(() => {
-    const hasInProgress = resumes.some(
-      (r) => r.status === "processing" || r.status === "uploaded"
-    );
-    if (hasInProgress && !pollRef.current) {
-      pollRef.current = setInterval(() => { fetchResumes(); }, 3000);
+    if (!hasInProgress) {
+      if (pollRef.current) {
+        clearInterval(pollRef.current);
+        pollRef.current = null;
+      }
+      return;
     }
-    if (!hasInProgress && pollRef.current) {
-      clearInterval(pollRef.current);
-      pollRef.current = null;
+
+    if (!pollRef.current) {
+      pollRef.current = setInterval(() => {
+        fetchResumes();
+      }, 3000);
     }
+
     return () => {
-      if (pollRef.current) clearInterval(pollRef.current);
+      if (pollRef.current) {
+        clearInterval(pollRef.current);
+        pollRef.current = null;
+      }
     };
-  }, [resumes, fetchResumes]);
+  }, [hasInProgress, fetchResumes]);
 
   // ── File validation ─────────────────────────────────────────────────────
 
