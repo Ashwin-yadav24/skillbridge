@@ -14,7 +14,10 @@ import {
   CheckCircle2,
   ExternalLink,
   Info,
+  BadgeCheck,
+  BookmarkIcon,
 } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
 import { resolveCoursePortalFallback } from "@/lib/official-portals";
 import { PageHeader } from "@/components/shared/page-header";
 import { DemoBanner } from "@/components/shared/demo-banner";
@@ -51,9 +54,13 @@ function CourseCard({ course }: { course: ApiCourse }) {
   return (
     <div className="rounded-xl border-2 border-[var(--sb-navy)] bg-white p-5 shadow-navy-sm hover:-translate-y-1 transition-transform flex flex-col gap-3">
       <div className="flex items-start justify-between gap-2">
-        <span className="rounded-full border border-[var(--sb-blue)]/30 bg-[var(--sb-blue)]/5 px-2.5 py-0.5 text-xs font-semibold text-[var(--sb-blue)]">
+        <Badge
+          variant="outline"
+          className="border-[var(--sb-blue)]/30 bg-[var(--sb-blue)]/5 px-2.5 py-0.5 text-xs font-semibold text-[var(--sb-blue)]"
+        >
           {sectorName}
-        </span>
+          <BookmarkIcon data-icon="inline-end" />
+        </Badge>
         <VerificationBadge status={course.verificationStatus} />
       </div>
 
@@ -111,9 +118,10 @@ function CourseCard({ course }: { course: ApiCourse }) {
           </span>
         )}
         {pmkvyVerified && (
-          <span className="rounded-full bg-[var(--sb-purple)]/10 px-2 py-0.5 font-semibold text-[var(--sb-purple)]">
+          <Badge variant="secondary" className="bg-[var(--sb-purple)]/10 px-2 py-0.5 font-semibold text-[var(--sb-purple)]">
+            <BadgeCheck data-icon="inline-start" />
             PMKVY Verified
-          </span>
+          </Badge>
         )}
       </div>
 

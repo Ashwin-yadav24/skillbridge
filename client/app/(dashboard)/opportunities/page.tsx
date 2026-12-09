@@ -5,7 +5,8 @@ import { PageHeader } from "@/components/shared/page-header";
 import { DemoBanner } from "@/components/shared/demo-banner";
 import { EmptyState } from "@/components/shared/empty-state";
 import { StatusBadge } from "@/components/shared/status-badge";
-import { Search, Filter, ChevronDown, Compass, ArrowRight, Loader2, Sparkles } from "lucide-react";
+import { Search, Filter, ChevronDown, Compass, ArrowRight, Loader2, Sparkles, BadgeCheck, BookmarkIcon } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
 import Link from "next/link";
 import { occupationsApi, semanticSearchApi, type ApiSemanticHit } from "@/services/api-client";
 import type { ApiOccupation, ApiSector } from "@/services/api-client";
@@ -41,9 +42,13 @@ function OccupationCard({ occ }: { occ: ApiOccupation }) {
   return (
     <div className="rounded-xl border-2 border-[var(--sb-navy)] bg-white p-5 shadow-navy-sm hover:-translate-y-1 transition-transform flex flex-col gap-3">
       <div className="flex items-start justify-between gap-2">
-        <span className="rounded-full border border-[var(--sb-blue)]/30 bg-[var(--sb-blue)]/5 px-2.5 py-0.5 text-xs font-semibold text-[var(--sb-blue)]">
+        <Badge
+          variant="outline"
+          className="border-[var(--sb-blue)]/30 bg-[var(--sb-blue)]/5 px-2.5 py-0.5 text-xs font-semibold text-[var(--sb-blue)]"
+        >
           {sectorName}
-        </span>
+          <BookmarkIcon data-icon="inline-end" />
+        </Badge>
         <StatusBadge status={statusColor} label={statusLabel} />
       </div>
 
@@ -56,27 +61,28 @@ function OccupationCard({ occ }: { occ: ApiOccupation }) {
 
       <div className="flex flex-wrap gap-2 text-xs text-[var(--sb-secondary-text)]">
         {occ.nsqfLevel && (
-          <span className="rounded-full bg-[var(--sb-green)]/10 px-2.5 py-0.5 font-semibold text-[var(--sb-green)]">
+          <Badge variant="secondary" className="bg-[var(--sb-green)]/10 px-2.5 py-0.5 font-semibold text-[var(--sb-green)]">
             NSQF Level {occ.nsqfLevel}
-          </span>
+          </Badge>
         )}
         {occ.qpCode && (
-          <span className="label-tech rounded-full bg-gray-100 px-2.5 py-0.5">{occ.qpCode}</span>
+          <Badge variant="outline" className="label-tech bg-gray-100 px-2.5 py-0.5 text-gray-700">{occ.qpCode}</Badge>
         )}
         {occ.competencyCount !== undefined && (
-          <span className="rounded-full bg-[var(--sb-orange)]/10 px-2.5 py-0.5 font-semibold text-[var(--sb-orange)]">
+          <Badge variant="secondary" className="bg-[var(--sb-orange)]/10 px-2.5 py-0.5 font-semibold text-[var(--sb-orange)]">
             {occ.competencyCount} Competencies
-          </span>
+          </Badge>
         )}
         {hasPmkvy && (
-          <span className="rounded-full bg-[var(--sb-purple)]/10 px-2.5 py-0.5 font-semibold text-[var(--sb-purple)]">
+          <Badge variant="secondary" className="bg-[var(--sb-purple)]/10 px-2.5 py-0.5 font-semibold text-[var(--sb-purple)]">
+            <BadgeCheck data-icon="inline-start" />
             PMKVY
-          </span>
+          </Badge>
         )}
         {!occ.isActive && (
-          <span className="rounded-full bg-red-100 px-2.5 py-0.5 font-semibold text-red-600">
+          <Badge variant="destructive" className="px-2.5 py-0.5 font-semibold">
             Inactive
-          </span>
+          </Badge>
         )}
       </div>
 

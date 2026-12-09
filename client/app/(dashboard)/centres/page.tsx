@@ -15,6 +15,7 @@ import { PageHeader } from "@/components/shared/page-header";
 import { DemoBanner } from "@/components/shared/demo-banner";
 import { EmptyState } from "@/components/shared/empty-state";
 import { StatusBadge } from "@/components/shared/status-badge";
+import { Badge } from "@/components/ui/badge";
 import { OFFICIAL_PORTALS } from "@/lib/official-portals";
 import {
   centresApi,
@@ -41,9 +42,12 @@ function CentreCard({ centre }: { centre: ApiTrainingCentre }) {
   return (
     <div className="rounded-xl border-2 border-[var(--sb-navy)] bg-white p-5 shadow-navy-sm hover:-translate-y-1 transition-transform flex flex-col gap-3">
       <div className="flex items-start justify-between gap-2">
-        <span className="rounded-full border border-[var(--sb-green)]/30 bg-[var(--sb-green)]/5 px-2.5 py-0.5 text-xs font-semibold text-[var(--sb-green)]">
+        <Badge
+          variant="outline"
+          className="border-[var(--sb-green)]/30 bg-[var(--sb-green)]/5 px-2.5 py-0.5 text-xs font-semibold text-[var(--sb-green)]"
+        >
           {centre.state}
-        </span>
+        </Badge>
         <StatusBadge
           status={
             centre.verificationStatus === "verified"
