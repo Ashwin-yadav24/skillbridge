@@ -1,3 +1,6 @@
+import { BadgeCheck } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+
 interface StatusBadgeProps {
   status: "success" | "warning" | "error" | "info" | "demo";
   label: string;
@@ -13,9 +16,12 @@ const styles: Record<StatusBadgeProps["status"], string> = {
 
 export function StatusBadge({ status, label }: StatusBadgeProps) {
   return (
-    <span className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold ${styles[status]}`}>
+    <Badge
+      variant={status === "error" ? "destructive" : "outline"}
+      className={`px-2.5 py-0.5 text-xs font-semibold ${styles[status]}`}
+    >
+      {status === "success" && <BadgeCheck data-icon="inline-start" />}
       {label}
-    </span>
+    </Badge>
   );
 }
-

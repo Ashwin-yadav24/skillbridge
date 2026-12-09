@@ -1,4 +1,5 @@
-import { Cpu, Layers, Route } from "lucide-react";
+import { Cpu, Layers, Route, Sparkles } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
 
 const capabilities = [
   {
@@ -25,9 +26,13 @@ export function AiSection() {
         <div className="grid lg:grid-cols-2 gap-14 items-center">
           {/* Left text */}
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full border-2 border-[var(--sb-purple)]/30 bg-[var(--sb-purple)]/5 px-4 py-1.5 text-xs font-bold text-[var(--sb-purple)] mb-5">
+            <Badge
+              variant="secondary"
+              className="border-2 border-[var(--sb-purple)]/30 bg-[var(--sb-purple)]/5 px-4 py-1 text-xs font-bold text-[var(--sb-purple)] mb-5"
+            >
+              <Sparkles data-icon="inline-start" />
               Powered by Gemini
-            </div>
+            </Badge>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-[var(--sb-navy)] mb-5">
               Powered by{" "}
               <span className="text-[var(--sb-blue)]">Advanced AI</span>

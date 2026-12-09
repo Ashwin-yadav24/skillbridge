@@ -1,3 +1,5 @@
+import { Badge } from "@/components/ui/badge";
+
 interface PageHeaderProps {
   badge?: string;
   title: string;
@@ -14,10 +16,13 @@ export function PageHeader({ badge, title, highlight, description, actions }: Pa
       <div className="flex items-start justify-between gap-4 flex-wrap">
         <div>
           {badge && (
-            <div className="inline-flex items-center gap-2 rounded-full border-2 border-[var(--sb-navy)] bg-white px-4 py-1.5 text-xs font-semibold shadow-navy-sm mb-4">
+            <Badge
+              variant="outline"
+              className="border-2 border-[var(--sb-navy)] bg-white px-4 py-1.5 text-xs font-semibold text-[var(--sb-navy)] shadow-navy-sm mb-4"
+            >
               <span className="inline-block h-2 w-2 rounded-full bg-[var(--sb-green)] animate-pulse" />
               {badge}
-            </div>
+            </Badge>
           )}
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[var(--sb-navy)] mb-3">
             {highlight && parts.length > 1 ? (

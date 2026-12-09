@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { mockCourses } from "@/lib/mock-data";
-import { Clock, GraduationCap, ArrowRight } from "lucide-react";
+import { Clock, GraduationCap, ArrowRight, BadgeCheck, BookmarkIcon } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
 
 export function PmkvySection() {
   const featured = mockCourses.slice(0, 3);
@@ -17,17 +18,26 @@ export function PmkvySection() {
           </p>
         </div>
 
-        <div className="inline-flex items-center gap-2 rounded-full border border-[var(--sb-purple)]/30 bg-[var(--sb-purple)]/5 px-4 py-1.5 text-xs font-semibold text-[var(--sb-purple)] mb-8 mx-auto block w-fit">
-          ⚡ DEMO DATA — Not official PMKVY listings
+        <div className="mb-8 flex justify-center">
+          <Badge
+            variant="outline"
+            className="border-[var(--sb-purple)]/30 bg-[var(--sb-purple)]/5 px-4 py-1 text-xs font-semibold text-[var(--sb-purple)]"
+          >
+            ⚡ DEMO DATA — Not official PMKVY listings
+          </Badge>
         </div>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
           {featured.map((c) => (
             <div key={c.id} className="rounded-xl border-2 border-[var(--sb-navy)] bg-white p-5 shadow-navy-sm">
               <div className="flex items-start justify-between mb-3">
-                <span className="rounded-full border border-[var(--sb-blue)]/30 bg-[var(--sb-blue)]/5 px-2.5 py-0.5 text-xs font-semibold text-[var(--sb-blue)]">
+                <Badge
+                  variant="outline"
+                  className="border-[var(--sb-blue)]/30 bg-[var(--sb-blue)]/5 px-2.5 py-0.5 text-xs font-semibold text-[var(--sb-blue)]"
+                >
                   {c.sector}
-                </span>
+                  <BookmarkIcon data-icon="inline-end" />
+                </Badge>
                 {c.nsqfLevel && (
                   <span className="label-tech text-[var(--sb-secondary-text)]">NSQF {c.nsqfLevel}</span>
                 )}
@@ -38,9 +48,13 @@ export function PmkvySection() {
                 <span className="flex items-center gap-1"><GraduationCap className="h-3 w-3" />{c.provider}</span>
               </div>
               {c.scheme && (
-                <span className="inline-block rounded-full bg-[var(--sb-green)]/10 px-2.5 py-0.5 text-xs font-semibold text-[var(--sb-green)]">
+                <Badge
+                  variant="secondary"
+                  className="bg-[var(--sb-green)]/10 px-2.5 py-0.5 text-xs font-semibold text-[var(--sb-green)]"
+                >
+                  <BadgeCheck data-icon="inline-start" />
                   {c.scheme}
-                </span>
+                </Badge>
               )}
             </div>
           ))}
