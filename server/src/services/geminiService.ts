@@ -133,12 +133,13 @@ Return only the JSON object. No markdown. No explanation.`;
 
 const TIMEOUT_MS = 30_000;
 const MODEL_CANDIDATES = [
-  "gemini-4-hydrogen",
-  "gemini-3.8-flash",
-  "gemini-3.7-flash",
-  "gemini-3.6-flash",
-  "gemini-3.5-flash",
+  "gemini-3.1-flash-lite",
   "gemini-3.5-flash-lite",
+  "gemini-3.5-flash",
+  "gemini-3.6-flash",
+  "gemini-3.7-flash",
+  "gemini-3.8-flash",
+  "gemini-4-hydrogen",
 ];
 const MAX_RETRIES = MODEL_CANDIDATES.length - 1;
 
@@ -204,10 +205,15 @@ export async function extractResumeData(
       const isRetryable =
         lastError.message.includes("timed out") ||
         lastError.message.includes("503") ||
+        lastError.message.includes("500") ||
         lastError.message.includes("429") ||
+        lastError.message.includes("404") ||
+        lastError.message.includes("NOT_FOUND") ||
+        lastError.message.includes("INTERNAL") ||
         lastError.message.includes("RESOURCE_EXHAUSTED") ||
         lastError.message.includes("UNAVAILABLE") ||
         lastError.message.includes("overloaded") ||
+        lastError.message.includes("empty response") ||
         lastError.message.includes("non-JSON");
 
       if (!isRetryable || attempt === MAX_RETRIES) break;

@@ -21,11 +21,13 @@ import type { ISourceReference } from "../models/ChatConversation";
 import type { EmbeddingFn } from "./knowledgeIngestionService";
 
 const MODEL_CANDIDATES = [
-  "gemini-4-hydrogen",
-  "gemini-3.8-flash",
-  "gemini-3.7-flash",
-  "gemini-3.6-flash",
+  "gemini-3.1-flash-lite",
+  "gemini-3.5-flash-lite",
   "gemini-3.5-flash",
+  "gemini-3.6-flash",
+  "gemini-3.7-flash",
+  "gemini-3.8-flash",
+  "gemini-4-hydrogen",
 ];
 
 const AssistantOutputSchema = z.object({
