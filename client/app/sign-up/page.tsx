@@ -35,7 +35,7 @@ export default function SignUpPage() {
       await signUp.sso({
         strategy,
         redirectUrl: "/sso-callback",
-        redirectCallbackUrl: "/dashboard",
+        redirectCallbackUrl: "/",
       });
     } catch (err: unknown) {
       const ce = err as { errors?: Array<{ message: string }> };

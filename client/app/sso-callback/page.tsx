@@ -17,8 +17,8 @@ export default function SSOCallbackPage() {
       <AuthenticateWithRedirectCallback
         signInUrl="/sign-in"
         signUpUrl="/sign-up"
-        signInFallbackRedirectUrl="/dashboard"
-        signUpFallbackRedirectUrl="/dashboard"
+        signInFallbackRedirectUrl="/"
+        signUpFallbackRedirectUrl="/"
         continueSignUpUrl="/sign-up"
       />
     </div>
