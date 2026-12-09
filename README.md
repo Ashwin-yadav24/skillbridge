@@ -1,180 +1,89 @@
 # SkillBridge AI
 
-> AI-powered career guidance and skill gap analysis platform.
+AI-powered career guidance, deterministic PMKVY skill-gap analysis, personalized career roadmap, RAG career assistant, and official government portal redirection platform.
 
-![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?logo=typescript&logoColor=white)
-![Next.js](https://img.shields.io/badge/Next.js-000000?logo=nextdotjs&logoColor=white)
-![Express](https://img.shields.io/badge/Express-000000?logo=express&logoColor=white)
-![MongoDB](https://img.shields.io/badge/MongoDB-47A248?logo=mongodb&logoColor=white)
+## 1. Architecture Overview
 
----
+- **Frontend (`client/`)**: Next.js 16 (App Router, Turbopack), TypeScript, Tailwind CSS, Clerk (`@clerk/nextjs`), Recharts.
+- **Backend (`server/`)**: Express 5, TypeScript, Mongoose (MongoDB Atlas), Clerk (`@clerk/express`), Google Gemini (`@google/genai`), Zod v4, Helmet, CORS, `express-rate-limit`, Multer (`memoryStorage`).
+- **Core Modules**:
+  - **Phases 1–4**: Foundation, Clerk auth, private resume upload (PDF/DOCX with magic-byte validation) & Gemini structured extraction.
+  - **Phase 5**: Occupation, Skill, Sector & `OccupationSkill` database + CSV/JSON/Excel importer with dry-run preview & import history.
+  - **Phase 6**: Deterministic weighted skill-gap analysis engine (`SkillGapAnalysis`) with historical snapshots.
+  - **Phase 7**: Course & Training Centre catalogue, deterministic skill-to-course recommendations, and geospatial centre lookup.
+  - **Phase 8**: Career recommendations (`CareerRecommendation`) & personalized multi-stage career roadmaps (`CareerRoadmap`) with Gemini explanations.
+  - **Phase 9**: RAG-based Career Assistant (`/assistant`), `KnowledgeDocument` / `KnowledgeChunk` ingestion, and `ChatConversation` history.
+  - **Phase 10**: Student progress tracking (`StudentSkillProgress`, `CourseProgress`, `StudentProject`, `ProgressActivity`, `Notification`) & skill-gap reassessment comparison.
+  - **Official Portal Redirection**: Direct navigation from courses, occupations, and centres to Skill India Digital Hub (`SIDH`), KaushalVerse (`NQR`), and `NSDC`.
+  - **Phase 11**: Admin dashboard (`/admin`), student/skills/knowledge management, security hardening, and full-suite automated tests.
 
-## Overview
+## 2. Environment Variables
 
-SkillBridge AI helps students:
+### Backend (`server/.env`)
+| Variable | Required | Purpose |
+|---|---|---|
+| `PORT` | Yes | API port (default `5001`) |
+| `NODE_ENV` | Yes | `development` or `production` |
+| `MONGODB_URI` | Yes | MongoDB Atlas connection string |
+| `CLIENT_URL` | Yes | Comma-separated allowed frontend origin(s) for CORS |
+| `CLERK_SECRET_KEY` | Yes | Clerk backend secret key |
+| `CLERK_PUBLISHABLE_KEY` | Yes | Clerk publishable key |
+| `GEMINI_API_KEY` | Yes | Google Gemini API key (server-side only) |
+| `ARCJET_KEY` | Optional | Arcjet WAF/rate-limit key when `@arcjet/node` is enabled |
 
-1. **Upload resumes** — PDF or DOCX.
-2. **AI-extract skills** — powered by Google Gemini.
-3. **Identify skill gaps** — against desired occupations.
-4. **Discover training** — verified PMKVY courses and training centres.
-5. **Generate career roadmaps** — personalised, actionable plans.
+### Frontend (`client/.env.local`)
+| Variable | Required | Purpose |
+|---|---|---|
+| `NEXT_PUBLIC_API_URL` | Yes | Backend API base URL |
+| `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` | Yes | Clerk frontend publishable key |
+| `CLERK_SECRET_KEY` | Yes | Clerk secret key for Next.js middleware |
 
----
+## 3. Data Provenance, Gemini & Official Portal Limitations
 
-## Tech Stack
+- **No Unrestricted Live Government API**: Currently, there is no confirmed unrestricted public government API for the full PMKVY course and training-centre catalogue. SkillBridge AI therefore uses curated/imported records plus **Official Portal Redirection** to:
+  - Skill India Digital Hub: `https://www.skillindiadigital.gov.in/`
+  - KaushalVerse NQR Repository: `https://kaushalverse.ncvet.gov.in/homepage/repository`
+  - NSDC: `https://nsdcindia.org/`
+- **Demo vs Verified Records**: Demo records are explicitly badged `DEMO`. Unverified courses do not display unverified NSQF levels/durations, and unverified training centres do not fabricate addresses, contact details, or seat availability.
+- **Gemini Usage**: Used strictly on the backend for resume extraction, career explanations, roadmap prose, embeddings, and RAG responses. Deterministic skill-gap scoring and course ranking never depend on Gemini.
+- **MongoDB Vector Search**: If a MongoDB Atlas Vector Search index is not configured in your cluster, RAG retrieval automatically uses the documented keyword/text fallback without claiming live vector search.
 
-| Layer        | Technology                                        |
-| ------------ | ------------------------------------------------- |
-| Frontend     | Next.js · React · TypeScript · Tailwind · Shadcn  |
-| Backend      | Express.js · TypeScript · Mongoose                |
-| Database     | MongoDB Atlas                                     |
-| AI           | Google Gemini API · RAG · Embeddings              |
-| Auth         | Clerk                                             |
-| DevOps       | Vercel · Render · GitHub Actions                  |
+## 4. Role-Based Access Control & Admin Provisioning
 
----
+- Roles (`student` | `admin`) and `accountStatus` (`active` | `suspended`) are stored in MongoDB (`User` model) and enforced server-side in `requireRole("admin")`.
+- Client-provided role fields are never trusted, and there is **no public admin registration endpoint**.
+- **Provisioning the First Administrator**:
+  1. Sign up normally via Clerk on `/sign-up` so the `User` document is created in MongoDB (`role: "student"`).
+  2. In MongoDB Atlas (or `mongosh`), promote that specific user record:
+     ```js
+     db.users.updateOne({ email: "admin@example.com" }, { $set: { role: "admin" } })
+     ```
 
-## Repository Structure
+## 5. Security & DDoS Protection Notes
 
-```
-skillbridge-ai/
-├── client/                 # Next.js frontend
-│   ├── app/                # App Router pages
-│   ├── components/         # React components
-│   │   ├── ui/             # Shadcn UI primitives
-│   │   ├── layout/         # Layout components (navbar, footer, hero)
-│   │   └── shared/         # Shared components (api-status, etc.)
-│   ├── hooks/              # Custom React hooks
-│   ├── lib/                # Utilities (cn, etc.)
-│   ├── services/           # API client
-│   ├── types/              # TypeScript type definitions
-│   └── public/             # Static assets
-│
-├── server/                 # Express.js backend
-│   └── src/
-│       ├── config/         # DB & environment configuration
-│       ├── controllers/    # Route controllers
-│       ├── middleware/      # Error handling, auth, rate limiting
-│       ├── models/         # Mongoose models
-│       ├── routes/         # API routes
-│       ├── services/       # Business logic & AI services
-│       ├── utils/          # Helper utilities
-│       ├── validators/     # Zod validation schemas
-│       ├── types/          # TypeScript type definitions
-│       ├── app.ts          # Express app setup
-│       └── server.ts       # Server entry point
-│
-├── docs/                   # Documentation
-├── dataset/                # Data files
-├── .github/workflows/      # CI/CD pipelines
-├── .gitignore
-├── package.json            # Root workspace scripts
-└── README.md
-```
+- **API Hardening**: `X-Request-Id` correlation headers, `helmet()`, strict CORS allowlist, `express.json({ limit: "10mb" })`, recursive NoSQL `$`/`.` operator sanitization (`sanitizeNoSqlInput`), Zod v4 validation, `app.set("trust proxy", 1)` for Render/reverse proxies, and safe production error responses (no stack traces).
+- **File Upload Security**: Multer `memoryStorage` (5 MB limit), MIME + extension allowlist (`.pdf`, `.docx`), and magic-byte signature verification (`%PDF-` / `PK\x03\x04`) stored in private directories.
+- **Arcjet & Network DDoS**: `server/src/middleware/arcjet.ts` provides a centralized policy hook alongside `express-rate-limit`. Application-layer rate limiting alone does **not** mitigate volumetric L3/L4/L7 DDoS floods — deploy behind a CDN/WAF (e.g., Cloudflare, Vercel Edge, or Render DDoS protection).
 
----
+## 6. Running & Testing
 
-## Getting Started
-
-### Prerequisites
-
-- **Node.js** ≥ 20
-- **npm** ≥ 10
-- **MongoDB Atlas** account (optional for Phase 1)
-- **Git**
-
-### Installation
-
+### Start Development Servers
 ```bash
-# 1. Clone the repository
-git clone <repo-url>
-cd skillbridge-ai
+# Backend
+cd server && npm install && npm run dev
 
-# 2. Install root dependencies
-npm install
-
-# 3. Install frontend dependencies
-cd client && npm install && cd ..
-
-# 4. Install backend dependencies
-cd server && npm install && cd ..
+# Frontend
+cd client && npm install && npm run dev
 ```
 
-### Environment Configuration
-
-Create the following environment files:
-
-**`server/.env`** (copy from `server/.env.example`):
-
-```env
-MONGODB_URI=
-PORT=5001
-NODE_ENV=development
-CLIENT_URL=http://localhost:3000
-```
-
-**`client/.env.local`** (copy from `client/.env.example`):
-
-```env
-NEXT_PUBLIC_API_URL=http://localhost:5001
-```
-
-> **Note:** Leave `MONGODB_URI` empty to run in database-disconnected mode.
-
-### Development Commands
-
+### Automated Tests & Builds
 ```bash
-# Run both frontend and backend concurrently
-npm run dev
+# Backend TypeScript build
+cd server && npm run build
 
-# Run frontend only
-npm run dev:client
+# Backend tests (all phases + Phase 11 security/admin)
+cd server && npx tsx --test src/tests/*.test.ts
 
-# Run backend only
-npm run dev:server
-
-# Build frontend
-npm run build:client
-
-# Build backend
-npm run build:server
-
-# Lint frontend
-npm run lint
+# Frontend TypeScript, ESLint, unit tests & production build
+cd client && npx tsc --noEmit && npm run lint && node --test tests/*.test.mjs && npm run build
 ```
-
-### Verification
-
-After running `npm run dev`:
-
-| Check                    | Expected Result                           |
-| ------------------------ | ----------------------------------------- |
-| Frontend                 | http://localhost:3000 — landing page loads |
-| Backend health           | http://localhost:5001/api/health — JSON    |
-| Frontend ↔ Backend       | Status card shows "connected"             |
-| TypeScript               | No compilation errors                     |
-
----
-
-## Development Phases
-
-| Phase | Description                                | Status     |
-| ----- | ------------------------------------------ | ---------- |
-| 1     | Project foundation & architecture          | ✅ Complete |
-| 2     | UI/UX & frontend development               | ✅ Complete |
-| 3     | Authentication & user management           | ✅ Complete |
-| 4     | Resume upload & AI parsing                 | ✅ Complete |
-| 5     | Occupation & skills database               | ✅ Complete |
-| 6     | Skill gap analysis engine                  | ✅ Complete |
-| 7     | PMKVY course & training-centre integration | ⬜ Pending  |
-| 8     | AI recommendation engine & career roadmap  | ⬜ Pending  |
-| 9     | Semantic search & RAG career assistant     | ⬜ Pending  |
-| 10    | Progress tracking & advanced features      | ⬜ Pending  |
-| 11    | Admin panel, testing & security            | ⬜ Pending  |
-| 12    | Deployment, CI/CD & documentation          | ⬜ Pending  |
-
----
-
-## License
-
-ISC

@@ -1267,3 +1267,145 @@ export const usersApi = {
       body: payload,
     }),
 };
+
+// ── Phase 11: Admin Management Types & APIs ───────────────────────────────
+
+export interface ApiAdminOverview {
+  counts: {
+    totalStudents: number;
+    suspendedStudents: number;
+    totalOccupations: number;
+    totalSkills: number;
+    totalCourses: number;
+    totalCentres: number;
+    totalAnalyses: number;
+    totalRoadmaps: number;
+    totalKnowledgeDocs: number;
+    totalKnowledgeChunks: number;
+  };
+  recentImports: Array<{
+    _id: string;
+    targetType: string;
+    fileName?: string;
+    sourceName?: string;
+    totalRecords: number;
+    insertedCount: number;
+    updatedCount: number;
+    failedCount: number;
+    dryRun: boolean;
+    createdAt: string;
+  }>;
+  recentActivities: Array<{
+    _id: string;
+    activityType: string;
+    title: string;
+    description?: string;
+    createdAt: string;
+  }>;
+}
+
+export interface ApiAdminStudent {
+  _id: string;
+  name: string;
+  email: string;
+  accountStatus: "active" | "suspended";
+  education?: { qualification?: string; institution?: string; graduationYear?: number };
+  createdAt: string;
+  activitySummary: { analysesCount: number; roadmapsCount: number };
+}
+
+export interface ApiAdminSkill {
+  _id: string;
+  name: string;
+  normalizedName: string;
+  category: string;
+  description?: string;
+  synonyms: string[];
+  verificationStatus: "demo" | "imported" | "verified" | "pending";
+  sourceInformation?: { name?: string };
+}
+
+export interface ApiKnowledgeDocument {
+  _id: string;
+  title: string;
+  sourceUrl?: string;
+  officialIdentifier?: string;
+  category: string;
+  verificationStatus: string;
+  ingestionStatus: string;
+  chunkCount: number;
+  errorMessage?: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export const adminOverviewApi = {
+  getOverview: (token: string) =>
+    request<{ success: boolean; data: ApiAdminOverview }>("/api/admin/overview", token),
+};
+
+export const adminStudentsApi = {
+  list: (token: string, params?: Record<string, string>) => {
+    const qs = params ? "?" + new URLSearchParams(params).toString() : "";
+    return request<{ success: boolean; data: ApiAdminStudent[]; pagination: ApiPagination }>(
+      `/api/admin/students${qs}`,
+      token
+    );
+  },
+  updateStatus: (token: string, id: string, accountStatus: "active" | "suspended") =>
+    request<{ success: boolean; data: { _id: string; accountStatus: string } }>(
+      `/api/admin/students/${id}/status`,
+      token,
+      { method: "PATCH", body: { accountStatus } }
+    ),
+};
+
+export const adminSkillsApi = {
+  list: (token: string, params?: Record<string, string>) => {
+    const qs = params ? "?" + new URLSearchParams(params).toString() : "";
+    return request<{ success: boolean; data: ApiAdminSkill[]; pagination: ApiPagination }>(
+      `/api/admin/skills${qs}`,
+      token
+    );
+  },
+  create: (token: string, body: Record<string, unknown>) =>
+    request<{ success: boolean; data: ApiAdminSkill }>("/api/admin/skills", token, {
+      method: "POST",
+      body,
+    }),
+  update: (token: string, id: string, body: Record<string, unknown>) =>
+    request<{ success: boolean; data: ApiAdminSkill }>(`/api/admin/skills/${id}`, token, {
+      method: "PATCH",
+      body,
+    }),
+  delete: (token: string, id: string) =>
+    request<{ success: boolean; message: string }>(`/api/admin/skills/${id}`, token, {
+      method: "DELETE",
+    }),
+};
+
+export const adminKnowledgeApi = {
+  list: (token: string) =>
+    request<{ success: boolean; data: ApiKnowledgeDocument[] }>("/api/admin/knowledge", token),
+  ingest: async (token: string, formData: FormData) => {
+    const baseUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5001";
+    const res = await fetch(`${baseUrl}/api/admin/knowledge/ingest`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${token}` },
+      body: formData,
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new ApiError(res.status, (data as { message?: string }).message ?? res.statusText);
+    return data as { success: boolean; data: ApiKnowledgeDocument };
+  },
+  reindex: (token: string, id: string) =>
+    request<{ success: boolean; data: ApiKnowledgeDocument }>(
+      `/api/admin/knowledge/${id}/reindex`,
+      token,
+      { method: "POST" }
+    ),
+  delete: (token: string, id: string) =>
+    request<{ success: boolean; message: string }>(`/api/admin/knowledge/${id}`, token, {
+      method: "DELETE",
+    }),
+};

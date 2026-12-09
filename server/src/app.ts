@@ -23,12 +23,17 @@ import notificationsRouter from "./routes/notifications";
 import adminCoursesRouter from "./routes/admin/courses";
 import adminCentresRouter from "./routes/admin/centres";
 import adminKnowledgeRouter from "./routes/admin/knowledge";
+import adminOverviewRouter from "./routes/admin/overview";
+import adminStudentsRouter from "./routes/admin/students";
+import adminSkillsRouter from "./routes/admin/skills";
+import { requestIdMiddleware, sanitizeNoSqlInput } from "./middleware/security";
 import { notFoundHandler, globalErrorHandler } from "./middleware/errorHandler";
 
 const app = express();
 app.set("trust proxy", 1);
 
 // --------------- Security middleware ---------------
+app.use(requestIdMiddleware);
 app.use(helmet());
 
 const allowedOrigins = new Set(
@@ -73,9 +78,10 @@ const limiter = rateLimit({
 });
 app.use(limiter);
 
-// --------------- Body parsing ---------------
+// --------------- Body parsing & NoSQL sanitization ---------------
 app.use(express.json({ limit: "10mb" }));
 app.use(express.urlencoded({ extended: true }));
+app.use(sanitizeNoSqlInput);
 
 // --------------- Routes ---------------
 app.use("/api/health", healthRouter);
@@ -96,6 +102,9 @@ app.use("/api/notifications", notificationsRouter);
 app.use("/api/admin/courses", adminCoursesRouter);
 app.use("/api/admin/centres", adminCentresRouter);
 app.use("/api/admin/knowledge", adminKnowledgeRouter);
+app.use("/api/admin/overview", adminOverviewRouter);
+app.use("/api/admin/students", adminStudentsRouter);
+app.use("/api/admin/skills", adminSkillsRouter);
 
 // --------------- Error handling ---------------
 app.use(notFoundHandler);

@@ -22,10 +22,21 @@ export function requireRole(role: "admin" | "student") {
         return next(new AppError("Authentication required.", 401));
       }
 
-      const user = await User.findOne({ clerkId }).select("role").lean();
+      const user = await User.findOne({ clerkId })
+        .select("role accountStatus")
+        .lean();
 
       if (!user) {
         return next(new AppError("User not found.", 404));
+      }
+
+      if (user.accountStatus === "suspended") {
+        return next(
+          new AppError(
+            "Your account has been suspended. Please contact an administrator.",
+            403
+          )
+        );
       }
 
       if (user.role !== role) {

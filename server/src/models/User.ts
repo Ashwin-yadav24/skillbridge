@@ -13,6 +13,7 @@ export interface IUser extends Document {
   email: string;
   profileImage?: string;
   role: "student" | "admin";
+  accountStatus: "active" | "suspended";
   education: {
     qualification?: string;
     institution?: string;
@@ -62,6 +63,11 @@ const userSchema = new Schema<IUser>(
       type: String,
       enum: ["student", "admin"],
       default: "student",
+    },
+    accountStatus: {
+      type: String,
+      enum: ["active", "suspended"],
+      default: "active",
     },
     education: {
       type: educationSchema,

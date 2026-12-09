@@ -12,6 +12,7 @@ import { Router } from "express";
 import multer from "multer";
 import rateLimit from "express-rate-limit";
 import { requireAuth } from "../middleware/clerkAuth";
+import { verifyUploadedFileSignature } from "../middleware/security";
 import {
   uploadResume,
   getResumes,
@@ -79,6 +80,7 @@ router.post(
   requireAuth,
   uploadLimiter,
   upload.single("resume"),
+  verifyUploadedFileSignature,
   uploadResume
 );
 

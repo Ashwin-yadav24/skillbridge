@@ -35,7 +35,7 @@ export function notFoundHandler(
  */
 export function globalErrorHandler(
   err: Error | AppError,
-  _req: Request,
+  req: Request,
   res: Response,
   _next: NextFunction
 ): void {
@@ -48,15 +48,16 @@ export function globalErrorHandler(
   res.status(statusCode).json({
     success: false,
     message,
+    ...(req.requestId && { requestId: req.requestId }),
     ...(env.NODE_ENV === "development" && {
       error: err.message,
       stack: err.stack,
     }),
   });
 
-  // Log unexpected (non-operational) errors
+  // Log unexpected (non-operational) errors without sensitive request bodies
   if (!(err instanceof AppError) || !err.isOperational) {
-    console.error("❌ Unexpected error:", err);
+    console.error(`❌ Unexpected error [${req.requestId ?? "no-id"}]:`, err.message);
   }
 }
 
