@@ -116,92 +116,97 @@
   --sb-secondary-text: #64748B;
 }
 
-/* ── Premium Dark Theme: Charcoal Black (#171717) Primary + Forest Green (#07110c) Secondary + Forest-to-Cyan Accents + Crimson Red (#A31c1b) Edge Cases ── */
+/* ── MultiversX-Inspired Dark Theme: Deep Obsidian (#141A21) + Slate (#1C252E / #28323D) + Electric Mint-Cyan (#23F7DD) ── */
 .dark {
-  --background: #171717;
-  --foreground: #FAFAFA;
-  --card: #07110c;
-  --card-foreground: #FAFAFA;
-  --popover: #07110c;
-  --popover-foreground: #FAFAFA;
-  --primary: #06B6D4;
-  --primary-foreground: #07110c;
-  --secondary: #07110c;
-  --secondary-foreground: #FAFAFA;
-  --muted: #1F1F1F;
-  --muted-foreground: #9FB5AA;
-  --accent: #0D231B;
-  --accent-foreground: #FAFAFA;
-  --destructive: #A31c1b;
-  --border: #1E332A;
-  --input: #1E332A;
-  --ring: #22D3EE;
-  --chart-1: #06B6D4;
+  --background: #141A21;
+  --foreground: #F9FAFB;
+  --card: #1C252E;
+  --card-foreground: #F9FAFB;
+  --popover: #1C252E;
+  --popover-foreground: #F9FAFB;
+  --primary: #23F7DD;
+  --primary-foreground: #141A21;
+  --secondary: #28323D;
+  --secondary-foreground: #F9FAFB;
+  --muted: #28323D;
+  --muted-foreground: #919EAB;
+  --accent: #28323D;
+  --accent-foreground: #F9FAFB;
+  --destructive: #EF4444;
+  --border: rgba(35, 247, 221, 0.2);
+  --input: #28323D;
+  --ring: #23F7DD;
+  --chart-1: #23F7DD;
   --chart-2: #10B981;
-  --chart-3: #2DD4BF;
-  --chart-4: #38BDF8;
-  --chart-5: #A31c1b;
-  --sidebar: #07110c;
-  --sidebar-foreground: #FAFAFA;
-  --sidebar-primary: #14B8A6;
-  --sidebar-primary-foreground: #07110c;
-  --sidebar-accent: #171717;
-  --sidebar-accent-foreground: #FAFAFA;
-  --sidebar-border: #1E332A;
-  --sidebar-ring: #22D3EE;
+  --chart-3: #38BDF8;
+  --chart-4: #A78BFA;
+  --chart-5: #EF4444;
+  --sidebar: #11161C;
+  --sidebar-foreground: #F9FAFB;
+  --sidebar-primary: #23F7DD;
+  --sidebar-primary-foreground: #141A21;
+  --sidebar-accent: #1C252E;
+  --sidebar-accent-foreground: #F9FAFB;
+  --sidebar-border: #28323D;
+  --sidebar-ring: #23F7DD;
 
-  /* ── SkillBridge custom tokens in Dark Mode ── */
-  --sb-blue: #06B6D4;
-  --sb-blue-hover: #22D3EE;
-  --sb-navy: #FAFAFA;
-  --sb-orange: #2DD4BF;
-  --sb-green: #10B981;
-  --sb-purple: #38BDF8;
-  --sb-red: #A31c1b;
-  --sb-cream: #171717;
-  --sb-card: #07110c;
-  --sb-secondary-text: #9FB5AA;
+  /* ── SkillBridge custom tokens in Dark Mode (MultiversX Palette) ── */
+  --sb-blue: #23F7DD;
+  --sb-blue-hover: #1AD9C1;
+  --sb-navy: #F9FAFB;
+  --sb-orange: #38BDF8;
+  --sb-green: #23F7DD;
+  --sb-purple: #A78BFA;
+  --sb-red: #F87171;
+  --sb-cream: #141A21;
+  --sb-card: #1C252E;
+  --sb-secondary-text: #919EAB;
 }
 
-/* Adaptive surfaces & borders for existing cards/tables in Dark Mode */
+/* Adaptive surfaces, borders & readable button contrast in Dark Mode */
 .dark .bg-white,
 .dark .bg-white\/95,
 .dark .bg-white\/80 {
-  background-color: #07110c !important;
+  background-color: #1C252E !important;
 }
 
 .dark .bg-gray-50 {
-  background-color: #0E1A14 !important;
+  background-color: #202A34 !important;
 }
 
 .dark .bg-gray-100 {
-  background-color: #1E1E1E !important;
+  background-color: #28323D !important;
 }
 
 .dark .border-gray-100,
 .dark .border-gray-200 {
-  border-color: #1E332A !important;
+  border-color: rgba(35, 247, 221, 0.16) !important;
 }
 
 .dark .text-gray-500,
 .dark .text-gray-600,
 .dark .text-gray-700 {
-  color: #9FB5AA !important;
+  color: #919EAB !important;
 }
 
 .dark .border-\[var\(--sb-navy\)\] {
-  border-color: #1F3A2F !important;
+  border-color: rgba(35, 247, 221, 0.25) !important;
 }
 
 .dark .bg-\[var\(--sb-navy\)\] {
-  background-color: #07110c !important;
-  color: #FAFAFA !important;
-  border-color: #14B8A6 !important;
+  background-color: #1C252E !important;
+  color: #F9FAFB !important;
+  border-color: rgba(35, 247, 221, 0.3) !important;
+}
+
+.dark .bg-\[var\(--sb-blue\)\].text-white,
+.dark .bg-\[var\(--sb-blue\)\] .text-white {
+  color: #141A21 !important;
 }
 
 .dark .hover\:bg-gray-50:hover,
 .dark .hover\:bg-gray-100:hover {
-  background-color: #10261D !important;
+  background-color: #28323D !important;
 }
 
 @layer base {
@@ -226,10 +231,10 @@
     box-shadow: 3px 3px 0px #1E293B;
   }
   .dark .shadow-navy {
-    box-shadow: 5px 5px 0px #14B8A6;
+    box-shadow: 5px 5px 0px rgba(35, 247, 221, 0.7);
   }
   .dark .shadow-navy-sm {
-    box-shadow: 3px 3px 0px #06B6D4;
+    box-shadow: 3px 3px 0px rgba(35, 247, 221, 0.55);
   }
 
   /* Orange underline accent for headings */
