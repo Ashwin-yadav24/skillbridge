@@ -5,10 +5,12 @@ import {
   getCourseSkillsList,
   getCourseById,
   getCourseCentres,
+  getOfficialPortals,
 } from "../controllers/courseController";
 
 const router = Router();
 
+router.get("/portals", getOfficialPortals);
 router.get("/sectors", getCourseSectors);
 router.get("/skills", getCourseSkillsList);
 router.get("/search", getCourses);

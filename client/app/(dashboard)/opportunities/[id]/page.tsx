@@ -16,7 +16,10 @@ import {
   ShieldCheck,
   BookOpen,
   Link2,
+  ExternalLink,
+  Globe,
 } from "lucide-react";
+import { OFFICIAL_PORTALS } from "@/lib/official-portals";
 import { occupationsApi } from "@/services/api-client";
 import type { ApiOccupation, ApiOccupationSkill } from "@/services/api-client";
 
@@ -362,6 +365,77 @@ export default function OccupationDetailPage() {
             ⚠ This record has not been independently verified against an official government source.
           </p>
         )}
+      </div>
+
+      {/* Explore This Qualification on Official Portals */}
+      <div className="rounded-xl border-2 border-[var(--sb-navy)] bg-white p-6 shadow-navy-sm space-y-4">
+        <div className="flex items-center gap-2">
+          <Globe className="h-5 w-5 text-[var(--sb-blue)]" />
+          <h2 className="text-lg font-extrabold text-[var(--sb-navy)]">
+            Explore This Qualification on Official Portals
+          </h2>
+        </div>
+        <p className="text-xs text-[var(--sb-secondary-text)]">
+          External government portals are independent from SkillBridge AI&apos;s internal skill-gap analysis. Use these official links to verify live qualification records, training centres, and enrolment options.
+        </p>
+        <div className="grid sm:grid-cols-3 gap-3">
+          <a
+            href={OFFICIAL_PORTALS.SIDH.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-xl border-2 border-[var(--sb-navy)]/20 bg-[var(--sb-blue)]/5 p-3.5 hover:border-[var(--sb-blue)] transition-colors flex flex-col justify-between gap-2"
+          >
+            <div>
+              <p className="font-bold text-sm text-[var(--sb-navy)]">
+                Search on Skill India Digital Hub
+              </p>
+              <p className="text-xs text-[var(--sb-secondary-text)] mt-1">
+                Explore skill courses, centres, and PMKVY-related opportunities.
+              </p>
+            </div>
+            <span className="inline-flex items-center gap-1 text-xs font-bold text-[var(--sb-blue)]">
+              Visit Official Portal <ExternalLink className="h-3.5 w-3.5" />
+            </span>
+          </a>
+
+          <a
+            href={OFFICIAL_PORTALS.NQR.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-xl border-2 border-[var(--sb-navy)]/20 bg-emerald-50/60 p-3.5 hover:border-emerald-600 transition-colors flex flex-col justify-between gap-2"
+          >
+            <div>
+              <p className="font-bold text-sm text-[var(--sb-navy)]">
+                View qualification on KaushalVerse
+              </p>
+              <p className="text-xs text-[var(--sb-secondary-text)] mt-1">
+                Review official NQR qualification records and NSQF levels.
+              </p>
+            </div>
+            <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-700">
+              Visit Official Portal <ExternalLink className="h-3.5 w-3.5" />
+            </span>
+          </a>
+
+          <a
+            href={OFFICIAL_PORTALS.NSDC.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-xl border-2 border-[var(--sb-navy)]/20 bg-purple-50/60 p-3.5 hover:border-purple-600 transition-colors flex flex-col justify-between gap-2"
+          >
+            <div>
+              <p className="font-bold text-sm text-[var(--sb-navy)]">
+                Explore related NSDC resources
+              </p>
+              <p className="text-xs text-[var(--sb-secondary-text)] mt-1">
+                Review training partner and skilling ecosystem resources.
+              </p>
+            </div>
+            <span className="inline-flex items-center gap-1 text-xs font-bold text-purple-700">
+              Visit Official Portal <ExternalLink className="h-3.5 w-3.5" />
+            </span>
+          </a>
+        </div>
       </div>
 
       {/* CTA */}

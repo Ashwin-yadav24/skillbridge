@@ -10,6 +10,7 @@ import {
   adminMapCourseSkill,
   adminImportCourses,
   adminCourseImportHistory,
+  adminUpdateCoursePortalLink,
 } from "../../controllers/adminCourseCentreController";
 
 const router = Router();
@@ -19,6 +20,8 @@ router.get("/import-history", adminCourseImportHistory);
 router.post("/import", importUpload.single("file"), adminImportCourses);
 router.get("/", adminListCourses);
 router.post("/", adminCreateCourse);
+router.patch("/:id/portal", adminUpdateCoursePortalLink);
+router.patch("/:id", adminUpdateCourse);
 router.patch("/:id", adminUpdateCourse);
 router.delete("/:id", adminDeactivateCourse);
 router.post("/:id/skills", adminMapCourseSkill);

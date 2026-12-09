@@ -11,6 +11,8 @@ import { Sector } from "../models/Sector";
 import { Skill } from "../models/Skill";
 import { TrainingCentre } from "../models/TrainingCentre";
 import { AppError } from "../middleware/errorHandler";
+import { OFFICIAL_PORTALS } from "../config/officialPortals";
+import { selectOfficialPortalForCourse } from "../services/portalSelectionService";
 
 const listQuerySchema = z.object({
   search: z.string().max(200).optional(),
@@ -159,9 +161,14 @@ export async function getCourses(
       .limit(limit)
       .lean();
 
+    const enriched = courses.map((c) => ({
+      ...c,
+      resolvedPortal: selectOfficialPortalForCourse(c),
+    }));
+
     res.json({
       success: true,
-      data: courses,
+      data: enriched,
       pagination: {
         total,
         page,
@@ -239,11 +246,22 @@ export async function getCourseById(
       data: {
         ...course,
         mappedSkills: courseSkills,
+        resolvedPortal: selectOfficialPortalForCourse(course),
       },
     });
   } catch (err) {
     next(err);
   }
+}
+
+export async function getOfficialPortals(
+  _req: Request,
+  res: Response
+): Promise<void> {
+  res.json({
+    success: true,
+    data: Object.values(OFFICIAL_PORTALS),
+  });
 }
 
 export async function getCourseCentres(

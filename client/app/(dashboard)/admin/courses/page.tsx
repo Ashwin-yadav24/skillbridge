@@ -14,7 +14,10 @@ import {
   CheckCircle2,
   XCircle,
   AlertTriangle,
+  Link2,
+  ExternalLink,
 } from "lucide-react";
+import { OFFICIAL_PORTALS, type ExternalPortalType } from "@/lib/official-portals";
 import { PageHeader } from "@/components/shared/page-header";
 import { StatusBadge } from "@/components/shared/status-badge";
 import { EmptyState } from "@/components/shared/empty-state";
@@ -43,6 +46,53 @@ export default function AdminCoursesPage() {
   // Import state
   const [file, setFile] = useState<File | null>(null);
   const [previewData, setPreviewData] = useState<Record<string, unknown> | null>(null);
+
+  // Portal Link Management state
+  const [editingPortalCourse, setEditingPortalCourse] = useState<ApiCourse | null>(null);
+  const [portalType, setPortalType] = useState<ExternalPortalType>("SIDH");
+  const [portalName, setPortalName] = useState("");
+  const [portalUrl, setPortalUrl] = useState("");
+  const [portalVerified, setPortalVerified] = useState(false);
+  const [savingPortal, setSavingPortal] = useState(false);
+
+  function openPortalEditor(course: ApiCourse) {
+    setEditingPortalCourse(course);
+    const defaultType = course.externalPortalType ?? "SIDH";
+    setPortalType(defaultType);
+    setPortalName(
+      course.externalPortalName ??
+        (defaultType !== "OTHER" ? OFFICIAL_PORTALS[defaultType].name : "")
+    );
+    setPortalUrl(
+      course.externalPortalUrl ??
+        (defaultType !== "OTHER" ? OFFICIAL_PORTALS[defaultType].url : "")
+    );
+    setPortalVerified(Boolean(course.externalLinkVerified));
+    setErr(null);
+  }
+
+  async function handleSavePortal(e: React.FormEvent) {
+    e.preventDefault();
+    if (!editingPortalCourse) return;
+    setSavingPortal(true);
+    setErr(null);
+    try {
+      const tok = await getToken();
+      if (!tok) throw new Error("Authentication required");
+      await adminCoursesApi.updatePortalLink(tok, editingPortalCourse._id, {
+        externalPortalType: portalType,
+        externalPortalName: portalName.trim() || undefined,
+        externalPortalUrl: portalUrl.trim() || undefined,
+        externalLinkVerified: portalVerified,
+      });
+      setEditingPortalCourse(null);
+      await loadCourses();
+    } catch (e) {
+      setErr(e instanceof Error ? e.message : "Failed to update portal link");
+    } finally {
+      setSavingPortal(false);
+    }
+  }
   const [importing, setImporting] = useState(false);
   const [history, setHistory] = useState<unknown[]>([]);
 
@@ -256,6 +306,7 @@ export default function AdminCoursesPage() {
                     <th className="text-left px-4 py-3 font-bold">Sector</th>
                     <th className="text-left px-4 py-3 font-bold">NSQF</th>
                     <th className="text-left px-4 py-3 font-bold">Status</th>
+                    <th className="text-left px-4 py-3 font-bold">Portal</th>
                     <th className="text-left px-4 py-3 font-bold">Active</th>
                     <th className="text-right px-4 py-3 font-bold">Actions</th>
                   </tr>
@@ -272,25 +323,143 @@ export default function AdminCoursesPage() {
                           label={c.verificationStatus}
                         />
                       </td>
+                      <td className="px-4 py-3 text-xs">
+                        <div className="font-semibold text-[var(--sb-navy)]">
+                          {c.externalPortalType ?? "SIDH"}
+                        </div>
+                        <div className="text-[10px] text-[var(--sb-secondary-text)]">
+                          {c.externalLinkVerified ? "Verified link" : "General / Unverified"}
+                        </div>
+                        {c.externalLinkLastVerifiedAt && (
+                          <div className="text-[10px] text-gray-400">
+                            {new Date(c.externalLinkLastVerifiedAt).toLocaleDateString("en-IN")}
+                          </div>
+                        )}
+                      </td>
                       <td className="px-4 py-3">
                         {c.isActive ? <CheckCircle2 className="h-4 w-4 text-[var(--sb-green)]" /> : <XCircle className="h-4 w-4 text-gray-400" />}
                       </td>
                       <td className="px-4 py-3 text-right">
-                        {c.isActive && (
+                        <div className="inline-flex items-center gap-1.5">
                           <button
-                            onClick={() => handleDeactivate(c._id)}
-                            className="p-1.5 rounded-lg border border-red-200 text-red-500 hover:bg-red-50"
-                            title="Deactivate"
+                            onClick={() => openPortalEditor(c)}
+                            className="p-1.5 rounded-lg border border-blue-200 text-[var(--sb-blue)] hover:bg-blue-50"
+                            title="Manage Official Portal Link"
                           >
-                            <Trash2 className="h-3.5 w-3.5" />
+                            <Link2 className="h-3.5 w-3.5" />
                           </button>
-                        )}
+                          {c.isActive && (
+                            <button
+                              onClick={() => handleDeactivate(c._id)}
+                              className="p-1.5 rounded-lg border border-red-200 text-red-500 hover:bg-red-50"
+                              title="Deactivate"
+                            >
+                              <Trash2 className="h-3.5 w-3.5" />
+                            </button>
+                          )}
+                        </div>
                       </td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
+          )}
+
+          {editingPortalCourse && (
+            <form
+              onSubmit={handleSavePortal}
+              className="rounded-xl border-2 border-[var(--sb-navy)] bg-white p-5 shadow-navy-sm space-y-4"
+            >
+              <div className="flex items-center justify-between">
+                <div>
+                  <h3 className="font-extrabold text-[var(--sb-navy)]">
+                    Configure Official Portal Link
+                  </h3>
+                  <p className="text-xs text-[var(--sb-secondary-text)]">
+                    {editingPortalCourse.courseName} — Only HTTPS links from approved official domains (skillindiadigital.gov.in, kaushalverse.ncvet.gov.in, nsdcindia.org) are allowed.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setEditingPortalCourse(null)}
+                  className="text-xs font-bold text-gray-500 hover:text-[var(--sb-navy)]"
+                >
+                  Cancel
+                </button>
+              </div>
+
+              <div className="grid sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-bold text-[var(--sb-navy)] mb-1">
+                    Portal Type
+                  </label>
+                  <select
+                    value={portalType}
+                    onChange={(e) => {
+                      const next = e.target.value as ExternalPortalType;
+                      setPortalType(next);
+                      if (next !== "OTHER") {
+                        setPortalName(OFFICIAL_PORTALS[next].name);
+                        setPortalUrl(OFFICIAL_PORTALS[next].url);
+                      }
+                    }}
+                    className="w-full rounded-lg border-2 border-[var(--sb-navy)]/30 px-3 py-2 text-sm"
+                  >
+                    <option value="SIDH">SIDH (Skill India Digital Hub)</option>
+                    <option value="NQR">NQR (KaushalVerse)</option>
+                    <option value="NSDC">NSDC</option>
+                    <option value="OTHER">OTHER</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-[var(--sb-navy)] mb-1">
+                    Portal Display Name
+                  </label>
+                  <input
+                    type="text"
+                    value={portalName}
+                    onChange={(e) => setPortalName(e.target.value)}
+                    placeholder="Skill India Digital Hub"
+                    className="w-full rounded-lg border-2 border-[var(--sb-navy)]/30 px-3 py-2 text-sm"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-[var(--sb-navy)] mb-1">
+                  Official Portal URL (HTTPS)
+                </label>
+                <input
+                  type="url"
+                  value={portalUrl}
+                  onChange={(e) => setPortalUrl(e.target.value)}
+                  placeholder="https://www.skillindiadigital.gov.in/..."
+                  className="w-full rounded-lg border-2 border-[var(--sb-navy)]/30 px-3 py-2 text-sm"
+                />
+              </div>
+
+              <label className="flex items-center gap-2 text-xs font-semibold text-[var(--sb-navy)]">
+                <input
+                  type="checkbox"
+                  checked={portalVerified}
+                  onChange={(e) => setPortalVerified(e.target.checked)}
+                />
+                Mark this direct link as verified (records current verification timestamp)
+              </label>
+
+              <div className="flex items-center gap-3">
+                <button
+                  type="submit"
+                  disabled={savingPortal}
+                  className="inline-flex items-center gap-2 rounded-xl border-2 border-[var(--sb-navy)] bg-[var(--sb-blue)] px-4 py-2 text-xs font-bold text-white shadow-navy-sm hover:bg-[var(--sb-blue-hover)] disabled:opacity-50"
+                >
+                  {savingPortal ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <ExternalLink className="h-3.5 w-3.5" />}
+                  Save Portal Link
+                </button>
+              </div>
+            </form>
           )}
         </div>
       )}

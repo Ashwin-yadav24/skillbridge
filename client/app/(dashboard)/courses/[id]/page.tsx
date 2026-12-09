@@ -13,7 +13,9 @@ import {
   ShieldCheck,
   Loader2,
   FileSearch,
+  ExternalLink,
 } from "lucide-react";
+import { resolveCoursePortalFallback } from "@/lib/official-portals";
 import { DemoBanner } from "@/components/shared/demo-banner";
 import { StatusBadge } from "@/components/shared/status-badge";
 import { EmptyState } from "@/components/shared/empty-state";
@@ -108,7 +110,7 @@ export default function CourseDetailPage() {
           </div>
 
           <div className="flex flex-col items-end gap-1">
-            {course.nsqfLevel && (
+            {course.verificationStatus === "verified" && course.nsqfLevel && (
               <span className="rounded-full bg-[var(--sb-green)]/10 px-3 py-1 text-xs font-bold text-[var(--sb-green)]">
                 NSQF Level {course.nsqfLevel}
               </span>
@@ -133,7 +135,7 @@ export default function CourseDetailPage() {
         )}
 
         <div className="flex flex-wrap gap-4 pt-2 border-t border-gray-100 text-xs text-[var(--sb-secondary-text)]">
-          {course.duration !== undefined && (
+          {course.verificationStatus === "verified" && course.duration !== undefined && (
             <span className="flex items-center gap-1.5 font-semibold">
               <Clock className="h-4 w-4 text-[var(--sb-blue)]" />
               Duration: {course.duration} {course.durationUnit}
@@ -146,6 +148,53 @@ export default function CourseDetailPage() {
             </span>
           )}
         </div>
+
+        {/* Official Portal Redirection */}
+        {(() => {
+          const portal = resolveCoursePortalFallback(course);
+          return (
+            <div className="rounded-xl border-2 border-[var(--sb-navy)]/15 bg-[var(--sb-blue)]/5 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="space-y-1">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="label-tech text-xs text-[var(--sb-navy)]">
+                    Official Portal: {portal.portalName}
+                  </span>
+                  <span
+                    className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                      portal.isDirectVerifiedLink
+                        ? "bg-[var(--sb-green)]/10 text-[var(--sb-green)]"
+                        : "bg-amber-100 text-amber-800"
+                    }`}
+                  >
+                    {portal.isDirectVerifiedLink ? "Verified Direct Link" : "General Search Link"}
+                  </span>
+                </div>
+                <p className="text-xs text-[var(--sb-secondary-text)]">
+                  {course.verificationStatus === "demo"
+                    ? "Demo course — Visit the official portal to check current availability."
+                    : !portal.isDirectVerifiedLink
+                    ? "Search for this course on the official portal."
+                    : "Check live enrollment, batch dates, and seat availability on the official government portal."}
+                </p>
+                {course.externalLinkLastVerifiedAt && (
+                  <p className="text-[10px] text-[var(--sb-secondary-text)]">
+                    Link verified: {new Date(course.externalLinkLastVerifiedAt).toLocaleDateString()}
+                  </p>
+                )}
+              </div>
+
+              <a
+                href={portal.portalUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Enrollment and availability are checked on the official government portal."
+                className="shrink-0 inline-flex items-center justify-center gap-2 rounded-xl border-2 border-[var(--sb-navy)] bg-[var(--sb-blue)] px-4 py-2.5 text-sm font-bold text-white shadow-navy-sm hover:bg-[var(--sb-blue-hover)] transition-colors"
+              >
+                Visit Official Portal <ExternalLink className="h-4 w-4" />
+              </a>
+            </div>
+          );
+        })()}
       </div>
 
       {/* Eligibility & Certification */}

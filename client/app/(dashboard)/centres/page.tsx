@@ -15,6 +15,7 @@ import { PageHeader } from "@/components/shared/page-header";
 import { DemoBanner } from "@/components/shared/demo-banner";
 import { EmptyState } from "@/components/shared/empty-state";
 import { StatusBadge } from "@/components/shared/status-badge";
+import { OFFICIAL_PORTALS } from "@/lib/official-portals";
 import {
   centresApi,
   coursesApi,
@@ -65,9 +66,13 @@ function CentreCard({ centre }: { centre: ApiTrainingCentre }) {
           {centre.district ? `, ${centre.district}` : ""}, {centre.state}
           {centre.pinCode ? ` - ${centre.pinCode}` : ""}
         </p>
-        {centre.address && (
+        {centre.address && centre.verificationStatus === "verified" ? (
           <p className="text-xs text-gray-500 mt-1">{centre.address}</p>
-        )}
+        ) : centre.verificationStatus !== "verified" ? (
+          <p className="text-xs text-amber-700 mt-1 italic">
+            Verified street address unavailable in SkillBridge AI.
+          </p>
+        ) : null}
       </div>
 
       {centre.availableCourses?.length > 0 && (
@@ -89,7 +94,7 @@ function CentreCard({ centre }: { centre: ApiTrainingCentre }) {
         </div>
       )}
 
-      {centre.contactInformation?.verified && (
+      {centre.contactInformation?.verified ? (
         <div className="pt-2 border-t border-gray-100 space-y-1 text-xs text-[var(--sb-secondary-text)]">
           {centre.contactInformation.phone && (
             <div className="flex items-center gap-1.5">
@@ -104,19 +109,32 @@ function CentreCard({ centre }: { centre: ApiTrainingCentre }) {
             </div>
           )}
         </div>
+      ) : (
+        <p className="text-[11px] text-gray-500 italic pt-2 border-t border-gray-100">
+          Verified contact details unavailable in SkillBridge AI.
+        </p>
       )}
 
-      <p className="text-[10px] text-[var(--sb-secondary-text)] opacity-70">
-        Availability: {centre.availabilityStatus === "verified_open" ? "Verified Open" : "Contact centre to confirm"}
+      <p className="text-[10px] text-[var(--sb-secondary-text)] opacity-80">
+        Availability: {centre.availabilityStatus === "verified_open" ? "Verified Open" : "Unavailable in SkillBridge AI — check official portal"}
       </p>
 
-      <div className="mt-auto flex items-center gap-2 pt-2">
+      <div className="mt-auto flex flex-wrap items-center gap-2 pt-2">
         <Link
           href={`/centres/${centre._id}`}
-          className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl border-2 border-[var(--sb-navy)] bg-[var(--sb-blue)] px-3 py-2 text-xs font-bold text-white shadow-navy-sm hover:bg-[var(--sb-blue-hover)]"
+          className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl border-2 border-[var(--sb-navy)] bg-white px-3 py-2 text-xs font-bold text-[var(--sb-navy)] hover:bg-gray-50"
         >
           Details <ArrowRight className="h-3.5 w-3.5" />
         </Link>
+        <a
+          href={OFFICIAL_PORTALS.SIDH.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Check verified centre details and batch availability on Skill India Digital Hub."
+          className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl border-2 border-[var(--sb-navy)] bg-[var(--sb-blue)] px-3 py-2 text-xs font-bold text-white shadow-navy-sm hover:bg-[var(--sb-blue-hover)]"
+        >
+          Official Portal <ExternalLink className="h-3 w-3" />
+        </a>
         {directionsUrl && (
           <a
             href={directionsUrl}

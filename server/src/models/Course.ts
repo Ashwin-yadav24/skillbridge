@@ -1,5 +1,6 @@
 import mongoose, { Document, Schema, Types } from "mongoose";
 import type { VerificationStatus } from "./Skill";
+import type { ExternalPortalType } from "../config/officialPortals";
 
 /**
  * SkillBridge AI — Course Model
@@ -49,6 +50,12 @@ export interface ICourse extends Document {
   providerInformation: ICourseProviderInfo;
   sourceInformation: ICourseSourceInfo;
   verificationStatus: VerificationStatus;
+  externalPortalName?: string;
+  externalPortalUrl?: string;
+  externalPortalType?: ExternalPortalType;
+  externalSearchUrl?: string;
+  externalLinkVerified: boolean;
+  externalLinkLastVerifiedAt?: Date;
   lastVerifiedAt?: Date;
   lastUpdatedAt: Date;
   isActive: boolean;
@@ -141,6 +148,15 @@ const courseSchema = new Schema<ICourse>(
       enum: ["demo", "imported", "verified", "pending"],
       default: "pending",
     },
+    externalPortalName: { type: String, trim: true, maxlength: 200 },
+    externalPortalUrl: { type: String, trim: true, maxlength: 500 },
+    externalPortalType: {
+      type: String,
+      enum: ["SIDH", "NQR", "NSDC", "OTHER"],
+    },
+    externalSearchUrl: { type: String, trim: true, maxlength: 500 },
+    externalLinkVerified: { type: Boolean, default: false },
+    externalLinkLastVerifiedAt: { type: Date },
     lastVerifiedAt: { type: Date },
     lastUpdatedAt: { type: Date, default: Date.now },
     isActive: { type: Boolean, default: true },

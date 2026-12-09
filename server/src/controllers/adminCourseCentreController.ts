@@ -18,6 +18,7 @@ import {
   importCoursesFromFile,
   importCentresFromFile,
 } from "../services/courseImportService";
+import { isApprovedOfficialPortalUrl } from "../config/officialPortals";
 import { AppError } from "../middleware/errorHandler";
 
 function slugify(str: string): string {
@@ -447,6 +448,71 @@ export async function adminImportCentres(
     const dryRun = req.query.preview === "true" || req.query.dryRun === "true";
     const result = await importCentresFromFile(req.file, dryRun, req);
     res.json({ success: true, dryRun, data: result });
+  } catch (err) {
+    next(err);
+  }
+}
+
+export async function adminUpdateCoursePortalLink(
+  req: Request,
+  res: Response,
+  next: NextFunction
+): Promise<void> {
+  try {
+    const id = Array.isArray(req.params.id) ? req.params.id[0] : req.params.id;
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      return next(new AppError("Invalid course ID.", 400));
+    }
+
+    const portalSchema = z.object({
+      externalPortalType: z.enum(["SIDH", "NQR", "NSDC", "OTHER"]),
+      externalPortalName: z.string().trim().min(2).max(200).optional(),
+      externalPortalUrl: z.string().trim().url().optional().or(z.literal("")),
+      externalSearchUrl: z.string().trim().url().optional().or(z.literal("")),
+      externalLinkVerified: z.boolean().default(false),
+    });
+
+    const parsed = portalSchema.safeParse(req.body);
+    if (!parsed.success) {
+      return next(new AppError(parsed.error.issues.map((i) => i.message).join("; "), 400));
+    }
+
+    const d = parsed.data;
+    if (d.externalPortalUrl && !isApprovedOfficialPortalUrl(d.externalPortalUrl)) {
+      return next(
+        new AppError(
+          "Official portal URL must use HTTPS and belong to an approved government/NSDC domain (skillindiadigital.gov.in, kaushalverse.ncvet.gov.in, nsdcindia.org).",
+          400
+        )
+      );
+    }
+    if (d.externalSearchUrl && !isApprovedOfficialPortalUrl(d.externalSearchUrl)) {
+      return next(
+        new AppError(
+          "External search URL must use HTTPS and belong to an approved official domain.",
+          400
+        )
+      );
+    }
+
+    const course = await Course.findByIdAndUpdate(
+      id,
+      {
+        $set: {
+          externalPortalType: d.externalPortalType,
+          externalPortalName: d.externalPortalName,
+          externalPortalUrl: d.externalPortalUrl || undefined,
+          externalSearchUrl: d.externalSearchUrl || undefined,
+          externalLinkVerified: d.externalLinkVerified,
+          externalLinkLastVerifiedAt: d.externalLinkVerified ? new Date() : undefined,
+          lastUpdatedAt: new Date(),
+        },
+      },
+      { returnDocument: "after" }
+    );
+
+    if (!course) return next(new AppError("Course not found.", 404));
+    res.json({ success: true, data: course });
   } catch (err) {
     next(err);
   }

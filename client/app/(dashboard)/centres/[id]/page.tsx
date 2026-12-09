@@ -17,6 +17,7 @@ import {
 import { DemoBanner } from "@/components/shared/demo-banner";
 import { StatusBadge } from "@/components/shared/status-badge";
 import { EmptyState } from "@/components/shared/empty-state";
+import { OFFICIAL_PORTALS } from "@/lib/official-portals";
 import {
   centresApi,
   type ApiTrainingCentre,
@@ -163,15 +164,33 @@ export default function CentreDetailPage() {
               </>
             ) : (
               <p className="text-xs text-gray-500 italic">
-                Verified contact details not available in source.
+                Verified contact details unavailable in SkillBridge AI.
               </p>
             )}
             <p className="text-xs text-gray-500">
               Batch/Seat Availability:{" "}
               {centre.availabilityStatus === "verified_open"
                 ? "Verified Open"
-                : "Not verified — contact centre directly"}
+                : "Unavailable in SkillBridge AI — check official portal"}
             </p>
+            <div className="pt-2 flex flex-wrap gap-2">
+              <a
+                href={OFFICIAL_PORTALS.SIDH.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-lg border-2 border-[var(--sb-navy)] bg-[var(--sb-blue)] px-3 py-1.5 text-xs font-bold text-white hover:bg-[var(--sb-blue-hover)]"
+              >
+                Find Official Centres on SIDH <ExternalLink className="h-3.5 w-3.5" />
+              </a>
+              <a
+                href={OFFICIAL_PORTALS.NSDC.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-gray-300 bg-white px-3 py-1.5 text-xs font-semibold text-[var(--sb-navy)] hover:bg-gray-50"
+              >
+                NSDC Resources <ExternalLink className="h-3.5 w-3.5" />
+              </a>
+            </div>
           </div>
         </div>
       </div>

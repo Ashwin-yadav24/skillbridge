@@ -218,6 +218,13 @@ export interface ApiOccupation {
   schemeAssociations: ApiSchemeAssociation[];
   sourceInformation: ApiOccupationSource;
   verificationStatus: "demo" | "imported" | "verified" | "pending";
+  externalPortalName?: string;
+  externalPortalUrl?: string;
+  externalPortalType?: ExternalPortalType;
+  externalSearchUrl?: string;
+  externalLinkVerified?: boolean;
+  externalLinkLastVerifiedAt?: string;
+  resolvedPortal?: ResolvedOfficialPortal;
   lastVerifiedAt?: string;
   isActive: boolean;
   competencyCount?: number;
@@ -465,6 +472,12 @@ export const analysisApi = {
 
 // ── Phase 7: Course, Centre & Recommendation types ─────────────────────────
 
+import type {
+  ExternalPortalType,
+  OfficialPortalConfig,
+  ResolvedOfficialPortal,
+} from "@/lib/official-portals";
+
 export interface ApiCourse {
   _id: string;
   courseName: string;
@@ -485,6 +498,13 @@ export interface ApiCourse {
   providerInformation?: { name: string; website?: string; accreditationId?: string };
   sourceInformation: ApiOccupationSource & { lastSyncedAt?: string };
   verificationStatus: "demo" | "imported" | "verified" | "pending";
+  externalPortalName?: string;
+  externalPortalUrl?: string;
+  externalPortalType?: ExternalPortalType;
+  externalSearchUrl?: string;
+  externalLinkVerified?: boolean;
+  externalLinkLastVerifiedAt?: string;
+  resolvedPortal?: ResolvedOfficialPortal;
   lastVerifiedAt?: string;
   lastUpdatedAt?: string;
   isActive: boolean;
@@ -519,6 +539,13 @@ export interface ApiTrainingCentre {
   availabilityStatus: "unknown" | "verified_open" | "verified_closed" | "demo";
   sourceInformation: ApiOccupationSource & { lastSyncedAt?: string };
   verificationStatus: "demo" | "imported" | "verified" | "pending";
+  externalPortalName?: string;
+  externalPortalUrl?: string;
+  externalPortalType?: ExternalPortalType;
+  externalSearchUrl?: string;
+  externalLinkVerified?: boolean;
+  externalLinkLastVerifiedAt?: string;
+  resolvedPortal?: ResolvedOfficialPortal;
   lastVerifiedAt?: string;
   lastUpdatedAt?: string;
   isActive: boolean;
@@ -563,6 +590,8 @@ export const coursesApi = {
   },
   getSectors: () =>
     request<{ success: boolean; data: ApiSector[] }>("/api/courses/sectors", null),
+  getPortals: () =>
+    request<{ success: boolean; data: OfficialPortalConfig[] }>("/api/courses/portals", null),
   getById: (id: string) =>
     request<{ success: boolean; data: ApiCourse }>(`/api/courses/${id}`, null),
   getCentres: (id: string) =>
@@ -621,6 +650,21 @@ export const adminCoursesApi = {
     }),
   update: (token: string, id: string, body: Record<string, unknown>) =>
     request<{ success: boolean; data: ApiCourse }>(`/api/admin/courses/${id}`, token, {
+      method: "PATCH",
+      body,
+    }),
+  updatePortalLink: (
+    token: string,
+    id: string,
+    body: {
+      externalPortalType: ExternalPortalType;
+      externalPortalName?: string;
+      externalPortalUrl?: string;
+      externalSearchUrl?: string;
+      externalLinkVerified: boolean;
+    }
+  ) =>
+    request<{ success: boolean; data: ApiCourse }>(`/api/admin/courses/${id}/portal`, token, {
       method: "PATCH",
       body,
     }),

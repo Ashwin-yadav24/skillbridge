@@ -12,7 +12,10 @@ import {
   ArrowRight,
   Sparkles,
   CheckCircle2,
+  ExternalLink,
+  Info,
 } from "lucide-react";
+import { resolveCoursePortalFallback } from "@/lib/official-portals";
 import { PageHeader } from "@/components/shared/page-header";
 import { DemoBanner } from "@/components/shared/demo-banner";
 import { EmptyState } from "@/components/shared/empty-state";
@@ -38,6 +41,9 @@ function CourseCard({ course }: { course: ApiCourse }) {
   const sectorName =
     typeof course.sector === "object" ? course.sector.name : course.sector;
 
+  const isVerified = course.verificationStatus === "verified";
+  const portal = resolveCoursePortalFallback(course);
+
   const pmkvyVerified = course.schemeAssociations?.some(
     (s) => s.schemeName.toLowerCase().includes("pmkvy") && s.verified
   );
@@ -61,7 +67,7 @@ function CourseCard({ course }: { course: ApiCourse }) {
       </div>
 
       <div className="flex flex-wrap gap-3 text-xs text-[var(--sb-secondary-text)]">
-        {course.duration !== undefined && (
+        {isVerified && course.duration !== undefined && (
           <span className="flex items-center gap-1">
             <Clock className="h-3 w-3" />
             {course.duration} {course.durationUnit}
@@ -94,7 +100,7 @@ function CourseCard({ course }: { course: ApiCourse }) {
       )}
 
       <div className="flex flex-wrap items-center gap-2 text-xs">
-        {course.nsqfLevel && (
+        {isVerified && course.nsqfLevel && (
           <span className="label-tech text-[var(--sb-secondary-text)]">
             NSQF {course.nsqfLevel}
           </span>
@@ -115,12 +121,42 @@ function CourseCard({ course }: { course: ApiCourse }) {
         Source: {course.sourceInformation?.name ?? "Unknown"}
       </p>
 
-      <Link
-        href={`/courses/${course._id}`}
-        className="mt-auto inline-flex items-center justify-center gap-2 rounded-xl border-2 border-[var(--sb-navy)] bg-[var(--sb-blue)] px-4 py-2 text-sm font-bold text-white shadow-navy-sm hover:bg-[var(--sb-blue-hover)] transition-colors"
-      >
-        View Course <ArrowRight className="h-3.5 w-3.5" />
-      </Link>
+      <div className="rounded-lg border border-gray-200 bg-gray-50 p-2.5 space-y-1.5">
+        <div className="flex items-center justify-between gap-1 text-[11px] font-semibold text-[var(--sb-navy)]">
+          <span className="truncate">{portal.portalName}</span>
+          <span
+            title="Enrollment and availability are checked directly on the official government portal."
+            className="text-[var(--sb-secondary-text)] cursor-help shrink-0"
+          >
+            <Info className="h-3.5 w-3.5" />
+          </span>
+        </div>
+        <p className="text-[10px] text-[var(--sb-secondary-text)] leading-snug">
+          {course.verificationStatus === "demo"
+            ? "Demo course — Visit the official portal to check current availability."
+            : !portal.isDirectVerifiedLink
+            ? "Search for this course on the official portal."
+            : "Verified official portal destination."}
+        </p>
+      </div>
+
+      <div className="mt-auto flex flex-col sm:flex-row gap-2">
+        <Link
+          href={`/courses/${course._id}`}
+          className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl border-2 border-[var(--sb-navy)] bg-white px-3 py-2 text-xs font-bold text-[var(--sb-navy)] hover:bg-gray-50 transition-colors"
+        >
+          View Details <ArrowRight className="h-3.5 w-3.5" />
+        </Link>
+        <a
+          href={portal.portalUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Enrollment and availability are checked directly on the official government portal."
+          className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl border-2 border-[var(--sb-navy)] bg-[var(--sb-blue)] px-3 py-2 text-xs font-bold text-white shadow-navy-sm hover:bg-[var(--sb-blue-hover)] transition-colors"
+        >
+          Visit Official Portal <ExternalLink className="h-3.5 w-3.5" />
+        </a>
+      </div>
     </div>
   );
 }
