@@ -1,9 +1,10 @@
 "use client";
 
-import { ArrowLeft, Bell, Menu, LogOut, User } from "lucide-react";
-import { useUser, SignOutButton } from "@clerk/nextjs";
-import { useState } from "react";
+import { ArrowLeft, Bell, Menu, LogOut, User, Check } from "lucide-react";
+import { useUser, useAuth, SignOutButton } from "@clerk/nextjs";
+import { useState, useEffect } from "react";
 import Link from "next/link";
+import { notificationsApi, type ApiNotification } from "@/services/api-client";
 
 interface DashboardHeaderProps {
   onMenuClick?: () => void;
@@ -12,7 +13,41 @@ interface DashboardHeaderProps {
 
 export function DashboardHeader({ onMenuClick, title }: DashboardHeaderProps) {
   const { user, isLoaded } = useUser();
+  const { getToken } = useAuth();
   const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [notifOpen, setNotifOpen] = useState(false);
+  const [notifications, setNotifications] = useState<ApiNotification[]>([]);
+  const [unreadCount, setUnreadCount] = useState(0);
+
+  useEffect(() => {
+    getToken()
+      .then((tok) => {
+        if (!tok) return;
+        return notificationsApi.list(tok).then((r) => {
+          setNotifications(r.data ?? []);
+          setUnreadCount(r.unreadCount ?? 0);
+        });
+      })
+      .catch(() => {});
+  }, [getToken]);
+
+  async function handleMarkRead(id: string) {
+    const tok = await getToken();
+    if (!tok) return;
+    await notificationsApi.markRead(tok, id);
+    setNotifications((prev) =>
+      prev.map((n) => (n._id === id ? { ...n, isRead: true } : n))
+    );
+    setUnreadCount((c) => Math.max(0, c - 1));
+  }
+
+  async function handleMarkAllRead() {
+    const tok = await getToken();
+    if (!tok) return;
+    await notificationsApi.markAllRead(tok);
+    setNotifications((prev) => prev.map((n) => ({ ...n, isRead: true })));
+    setUnreadCount(0);
+  }
 
   const initials = user?.fullName
     ? user.fullName.split(" ").map((n) => n[0]).join("").toUpperCase().slice(0, 2)
@@ -47,10 +82,72 @@ export function DashboardHeader({ onMenuClick, title }: DashboardHeaderProps) {
 
       <div className="flex items-center gap-3">
         {/* Notifications */}
-        <button className="relative p-2 rounded-xl border-2 border-[var(--sb-navy)] bg-[var(--sb-card)] hover:bg-gray-100 transition-colors">
-          <Bell className="h-4 w-4 text-[var(--sb-navy)]" />
-          <span className="absolute top-1 right-1 h-2 w-2 rounded-full bg-[var(--sb-orange)]" />
-        </button>
+        <div className="relative">
+          <button
+            onClick={() => setNotifOpen((v) => !v)}
+            className="relative p-2 rounded-xl border-2 border-[var(--sb-navy)] bg-[var(--sb-card)] hover:bg-gray-100 transition-colors"
+            aria-label="Notifications"
+          >
+            <Bell className="h-4 w-4 text-[var(--sb-navy)]" />
+            {unreadCount > 0 && (
+              <span className="absolute -top-1 -right-1 h-4 min-w-4 px-1 rounded-full bg-[var(--sb-orange)] text-[10px] font-bold text-white flex items-center justify-center">
+                {unreadCount}
+              </span>
+            )}
+          </button>
+
+          {notifOpen && (
+            <div className="absolute right-0 top-full mt-2 w-80 bg-white border-2 border-[var(--sb-navy)] rounded-xl shadow-navy-sm z-50 overflow-hidden">
+              <div className="px-4 py-2.5 border-b border-gray-100 flex items-center justify-between">
+                <span className="text-xs font-extrabold text-[var(--sb-navy)]">
+                  Notifications ({unreadCount} unread)
+                </span>
+                {unreadCount > 0 && (
+                  <button
+                    onClick={handleMarkAllRead}
+                    className="text-[11px] font-bold text-[var(--sb-blue)] hover:underline"
+                  >
+                    Mark all read
+                  </button>
+                )}
+              </div>
+              <div className="max-h-72 overflow-y-auto divide-y divide-gray-100">
+                {notifications.length === 0 ? (
+                  <p className="p-4 text-xs text-gray-500 text-center">
+                    No notifications yet.
+                  </p>
+                ) : (
+                  notifications.map((n) => (
+                    <div
+                      key={n._id}
+                      className={`p-3 text-xs space-y-1 ${n.isRead ? "bg-white" : "bg-[var(--sb-blue)]/5"}`}
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <Link
+                          href={n.link ?? "/progress"}
+                          onClick={() => setNotifOpen(false)}
+                          className="font-bold text-[var(--sb-navy)] hover:underline"
+                        >
+                          {n.title}
+                        </Link>
+                        {!n.isRead && (
+                          <button
+                            onClick={() => handleMarkRead(n._id)}
+                            title="Mark as read"
+                            className="p-0.5 text-[var(--sb-blue)] hover:bg-blue-100 rounded"
+                          >
+                            <Check className="h-3.5 w-3.5" />
+                          </button>
+                        )}
+                      </div>
+                      <p className="text-[var(--sb-secondary-text)]">{n.message}</p>
+                    </div>
+                  ))
+                )}
+              </div>
+            </div>
+          )}
+        </div>
 
         {/* User avatar + dropdown */}
         <div className="relative">

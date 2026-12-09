@@ -938,6 +938,279 @@ export const semanticSearchApi = {
   },
 };
 
+// ── Phase 10: Progress, Projects & Notifications types ─────────────────────
+
+export interface ApiStudentSkillProgress {
+  _id: string;
+  userId: string;
+  skillName: string;
+  normalizedSkillName: string;
+  occupationId?: { _id: string; title: string; slug: string } | string | null;
+  proficiencyLevel: "Beginner" | "Intermediate" | "Advanced";
+  previousProficiencyLevel?: "Beginner" | "Intermediate" | "Advanced";
+  learningStatus: "Not Started" | "Learning" | "Practiced" | "Completed";
+  evidenceReferences: string[];
+  verificationStatus: "student_reported" | "verified";
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface ApiCourseProgress {
+  _id: string;
+  userId: string;
+  courseId: {
+    _id: string;
+    courseName: string;
+    slug: string;
+    skillsCovered: string[];
+    duration?: number;
+    durationUnit?: string;
+    verificationStatus: string;
+  };
+  status: "saved" | "in_progress" | "completed";
+  progressPercentage: number;
+  startedAt?: string;
+  completedAt?: string;
+  completionEvidence?: { note?: string; certificateUrl?: string };
+  verificationStatus: "student_reported" | "verified";
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface ApiStudentProject {
+  _id: string;
+  userId: string;
+  title: string;
+  description?: string;
+  technologies: string[];
+  relatedSkills: string[];
+  githubUrl?: string;
+  liveUrl?: string;
+  status: "planned" | "in_progress" | "completed";
+  startDate?: string;
+  completionDate?: string;
+  evidence?: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface ApiProgressActivity {
+  _id: string;
+  activityType: string;
+  title: string;
+  description?: string;
+  createdAt: string;
+}
+
+export interface ApiAnalysisComparison {
+  occupationId: string;
+  occupationTitle: string;
+  previousAnalysisId: string | null;
+  currentAnalysisId: string;
+  previousScore: number | null;
+  currentScore: number;
+  scoreDifference: number | null;
+  newlyMatchedSkills: string[];
+  improvedSkills: string[];
+  unchangedSkills: string[];
+  stillMissingSkills: string[];
+  scoringMethodChanged: boolean;
+  catalogueCompetenciesChanged: boolean;
+  history: Array<{
+    analysisId: string;
+    score: number;
+    matchedCount: number;
+    partialCount: number;
+    missingCount: number;
+    analyzedAt: string;
+  }>;
+}
+
+export interface ApiProgressOverview {
+  summary: {
+    overallLearningProgressPct: number;
+    totalSkillsTracked: number;
+    skillsCompletedOrPracticed: number;
+    totalCoursesTracked: number;
+    coursesCompleted: number;
+    totalProjects: number;
+    projectsCompleted: number;
+    roadmapCompletionPct: number;
+    currentSkillMatchScore: number | null;
+    previousSkillMatchScore: number | null;
+    latestOccupationId: string | null;
+    latestOccupationTitle: string | null;
+  };
+  analytics: {
+    scoreHistory: Array<{ date: string; score: number; occupation: string }>;
+    skillStatusBreakdown: Array<{ status: string; count: number }>;
+  };
+  upcomingMilestones: Array<{
+    roadmapId: string;
+    occupationTitle: string;
+    stageTitle: string;
+    milestone: string;
+    status: string;
+  }>;
+  recentActivities: ApiProgressActivity[];
+}
+
+export interface ApiNotification {
+  _id: string;
+  type: string;
+  title: string;
+  message: string;
+  link?: string;
+  isRead: boolean;
+  createdAt: string;
+}
+
+export const progressApi = {
+  getOverview: (token: string) =>
+    request<{ success: boolean; data: ApiProgressOverview }>(
+      "/api/progress/overview",
+      token
+    ),
+  getActivity: (token: string) =>
+    request<{ success: boolean; data: ApiProgressActivity[] }>(
+      "/api/progress/activity",
+      token
+    ),
+
+  listSkills: (token: string) =>
+    request<{ success: boolean; data: ApiStudentSkillProgress[] }>(
+      "/api/progress/skills",
+      token
+    ),
+  createSkill: (
+    token: string,
+    body: {
+      skillName: string;
+      occupationId?: string;
+      proficiencyLevel?: string;
+      learningStatus?: string;
+      evidenceReferences?: string[];
+    }
+  ) =>
+    request<{ success: boolean; data: ApiStudentSkillProgress }>(
+      "/api/progress/skills",
+      token,
+      { method: "POST", body }
+    ),
+  updateSkill: (
+    token: string,
+    id: string,
+    body: {
+      proficiencyLevel?: string;
+      learningStatus?: string;
+      evidenceReferences?: string[];
+    }
+  ) =>
+    request<{ success: boolean; data: ApiStudentSkillProgress }>(
+      `/api/progress/skills/${id}`,
+      token,
+      { method: "PATCH", body }
+    ),
+  deleteSkill: (token: string, id: string) =>
+    request<{ success: boolean; message: string }>(
+      `/api/progress/skills/${id}`,
+      token,
+      { method: "DELETE" }
+    ),
+
+  listCourses: (token: string) =>
+    request<{ success: boolean; data: ApiCourseProgress[] }>(
+      "/api/progress/courses",
+      token
+    ),
+  createCourse: (
+    token: string,
+    body: {
+      courseId: string;
+      status?: string;
+      progressPercentage?: number;
+      completionEvidence?: { note?: string; certificateUrl?: string };
+    }
+  ) =>
+    request<{ success: boolean; data: ApiCourseProgress }>(
+      "/api/progress/courses",
+      token,
+      { method: "POST", body }
+    ),
+  updateCourse: (
+    token: string,
+    id: string,
+    body: {
+      status?: string;
+      progressPercentage?: number;
+      completionEvidence?: { note?: string; certificateUrl?: string };
+    }
+  ) =>
+    request<{ success: boolean; data: ApiCourseProgress }>(
+      `/api/progress/courses/${id}`,
+      token,
+      { method: "PATCH", body }
+    ),
+
+  reassess: (token: string, occupationId: string) =>
+    request<{
+      success: boolean;
+      data: {
+        analysis: ApiSkillGapAnalysis;
+        comparison: ApiAnalysisComparison | null;
+      };
+    }>("/api/progress/reassess", token, {
+      method: "POST",
+      body: { occupationId },
+    }),
+
+  getComparison: (token: string, occupationId: string) =>
+    request<{ success: boolean; data: ApiAnalysisComparison | null }>(
+      `/api/progress/comparison/${occupationId}`,
+      token
+    ),
+};
+
+export const projectsApi = {
+  list: (token: string) =>
+    request<{ success: boolean; data: ApiStudentProject[] }>("/api/projects", token),
+  create: (token: string, body: Record<string, unknown>) =>
+    request<{ success: boolean; data: ApiStudentProject }>("/api/projects", token, {
+      method: "POST",
+      body,
+    }),
+  update: (token: string, id: string, body: Record<string, unknown>) =>
+    request<{ success: boolean; data: ApiStudentProject }>(
+      `/api/projects/${id}`,
+      token,
+      { method: "PATCH", body }
+    ),
+  delete: (token: string, id: string) =>
+    request<{ success: boolean; message: string }>(`/api/projects/${id}`, token, {
+      method: "DELETE",
+    }),
+};
+
+export const notificationsApi = {
+  list: (token: string) =>
+    request<{ success: boolean; unreadCount: number; data: ApiNotification[] }>(
+      "/api/notifications",
+      token
+    ),
+  markRead: (token: string, id: string) =>
+    request<{ success: boolean; data: ApiNotification }>(
+      `/api/notifications/${id}/read`,
+      token,
+      { method: "PATCH" }
+    ),
+  markAllRead: (token: string) =>
+    request<{ success: boolean; message: string }>(
+      "/api/notifications/read-all",
+      token,
+      { method: "PATCH" }
+    ),
+};
+
 export const usersApi = {
   /** GET /api/users/me — fetch the signed-in user's profile */
   getMe: (token: string) =>

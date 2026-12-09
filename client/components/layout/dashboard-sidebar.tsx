@@ -17,6 +17,7 @@ import {
   ChevronLeft,
   ChevronRight,
   MessageSquareText,
+  FolderGit2,
 } from "lucide-react";
 
 const navItems = [
@@ -29,6 +30,7 @@ const navItems = [
   { label: "Training Centres", href: "/centres", icon: MapPin },
   { label: "Career Roadmap", href: "/roadmap", icon: Route },
   { label: "My Progress", href: "/progress", icon: TrendingUp },
+  { label: "My Projects", href: "/projects", icon: FolderGit2 },
   { label: "Settings", href: "/profile", icon: Settings },
 ];
 

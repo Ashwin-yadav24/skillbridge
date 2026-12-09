@@ -44,7 +44,7 @@ const cols = [
   },
 ];
 
-export function Footer() {
+export function Footer(){
   return (
     <footer className="border-t-2 border-[var(--sb-navy)] bg-white">
       <div className="max-w-7xl mx-auto px-6 py-14">
