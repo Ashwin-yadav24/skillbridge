@@ -128,13 +128,13 @@ const SOCIAL_LINKS: Array<{
 
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden border-t border-white/10 bg-[#0B0D12] text-zinc-200">
+    <footer className="relative overflow-hidden border-t-2 border-[#1E293B] bg-[#F8F5EC] text-[#1E293B] dark:border-white/10 dark:bg-[#0B0D12] dark:text-zinc-200">
       <div className="relative z-10 max-w-7xl mx-auto px-6 pt-16 pb-10">
         {/* Top 5-column layout */}
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-10">
           {FOOTER_COLUMNS.map((col) => (
             <div key={col.heading}>
-              <p className="text-xs font-medium tracking-wide text-zinc-400 mb-4">
+              <p className="text-xs font-semibold tracking-wide text-slate-500 dark:text-zinc-400 mb-4">
                 {col.heading}
               </p>
               <ul className="space-y-2.5">
@@ -145,15 +145,15 @@ export function Footer() {
                         href={link.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-sm font-medium text-zinc-200 hover:text-white transition-colors"
+                        className="inline-flex items-center gap-1.5 text-sm font-medium text-[#1E293B]/85 hover:text-[#0878F9] dark:text-zinc-200 dark:hover:text-white transition-colors"
                       >
                         {link.label}
-                        <ExternalLink className="h-3 w-3 text-zinc-500" />
+                        <ExternalLink className="h-3 w-3 text-slate-400 dark:text-zinc-500" />
                       </a>
                     ) : (
                       <Link
                         href={link.href}
-                        className="text-sm font-medium text-zinc-200 hover:text-white transition-colors"
+                        className="text-sm font-medium text-[#1E293B]/85 hover:text-[#0878F9] dark:text-zinc-200 dark:hover:text-white transition-colors"
                       >
                         {link.label}
                       </Link>
@@ -166,35 +166,35 @@ export function Footer() {
 
           {/* Right column: App Badges + Copyright */}
           <div className="col-span-2 sm:col-span-1 flex flex-col gap-3">
-            <div className="inline-flex items-center gap-3 rounded-xl border border-white/15 bg-white/[0.04] px-4 py-2.5">
+            <div className="inline-flex items-center gap-3 rounded-xl border border-[#1E293B]/20 bg-white px-4 py-2.5 shadow-sm dark:border-white/15 dark:bg-white/[0.04] dark:shadow-none">
               <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-emerald-400 via-sky-400 to-amber-400 text-[#0B0D12]">
                 <Play className="h-4 w-4 fill-current" />
               </div>
               <div className="leading-tight">
-                <p className="text-[10px] text-zinc-400">Coming soon on</p>
-                <p className="text-sm font-bold text-white">Google Play</p>
+                <p className="text-[10px] text-slate-500 dark:text-zinc-400">Coming soon on</p>
+                <p className="text-sm font-bold text-[#1E293B] dark:text-white">Google Play</p>
               </div>
             </div>
 
-            <div className="inline-flex items-center gap-3 rounded-xl border border-white/15 bg-white/[0.04] px-4 py-2.5">
-              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white text-[#0B0D12]">
+            <div className="inline-flex items-center gap-3 rounded-xl border border-[#1E293B]/20 bg-white px-4 py-2.5 shadow-sm dark:border-white/15 dark:bg-white/[0.04] dark:shadow-none">
+              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#1E293B] text-white dark:bg-white dark:text-[#0B0D12]">
                 <Smartphone className="h-4 w-4" />
               </div>
               <div className="leading-tight">
-                <p className="text-[10px] text-zinc-400">Coming soon on</p>
-                <p className="text-sm font-bold text-white">App Store</p>
+                <p className="text-[10px] text-slate-500 dark:text-zinc-400">Coming soon on</p>
+                <p className="text-sm font-bold text-[#1E293B] dark:text-white">App Store</p>
               </div>
             </div>
 
             <div className="pt-2 space-y-1">
-              <div className="flex items-center gap-1.5 text-xs font-semibold text-zinc-300">
-                <BrainCircuit className="h-3.5 w-3.5 text-[#23F7DD]" />
+              <div className="flex items-center gap-1.5 text-xs font-semibold text-[#1E293B] dark:text-zinc-300">
+                <BrainCircuit className="h-3.5 w-3.5 text-[#0878F9] dark:text-[#23F7DD]" />
                 <span>SkillBridge AI</span>
               </div>
-              <p className="text-[11px] text-zinc-500 leading-relaxed">
+              <p className="text-[11px] text-slate-500 dark:text-zinc-500 leading-relaxed">
                 Copyright &copy; {YEAR} SkillBridge AI. All rights reserved.
               </p>
-              <p className="text-[10px] text-zinc-500 leading-relaxed">
+              <p className="text-[10px] text-slate-500 dark:text-zinc-500 leading-relaxed">
                 Demo &amp; guidance platform — verify official schemes on government portals.
               </p>
             </div>
@@ -219,20 +219,20 @@ export function Footer() {
             ))}
           </div>
 
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-zinc-500">
-            <Link href="/#faq" className="hover:text-zinc-300 transition-colors">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500 dark:text-zinc-500">
+            <Link href="/#faq" className="hover:text-[#1E293B] dark:hover:text-zinc-300 transition-colors">
               Privacy Policy
             </Link>
             <span>&middot;</span>
-            <Link href="/#faq" className="hover:text-zinc-300 transition-colors">
+            <Link href="/#faq" className="hover:text-[#1E293B] dark:hover:text-zinc-300 transition-colors">
               Terms &amp; Conditions
             </Link>
             <span>&middot;</span>
-            <Link href="/#faq" className="hover:text-zinc-300 transition-colors">
+            <Link href="/#faq" className="hover:text-[#1E293B] dark:hover:text-zinc-300 transition-colors">
               Data Protection
             </Link>
             <span>&middot;</span>
-            <Link href="/opportunities" className="hover:text-zinc-300 transition-colors">
+            <Link href="/opportunities" className="hover:text-[#1E293B] dark:hover:text-zinc-300 transition-colors">
               Official Portal Disclaimer
             </Link>
           </div>
@@ -244,7 +244,7 @@ export function Footer() {
         aria-hidden="true"
         className="pointer-events-none select-none overflow-hidden px-4 pt-2"
       >
-        <p className="text-center font-extrabold tracking-tight leading-[0.78] text-[clamp(3.2rem,13.5vw,11.5rem)] text-white/[0.04] whitespace-nowrap">
+        <p className="text-center font-extrabold tracking-tight leading-[0.78] text-[clamp(3.2rem,13.5vw,11.5rem)] text-[#1E293B]/[0.05] dark:text-white/[0.04] whitespace-nowrap">
           SkillBridge AI
         </p>
       </div>
