@@ -3,6 +3,7 @@ import { ArrowRight, Play, BadgeCheck, BookmarkIcon } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { HeroPreviewCard } from "./hero-preview-card";
 import { HeroSnow } from "./hero-snow";
+import { HeroTypewriterHeading } from "./hero-typewriter-heading";
 
 export function HeroSection() {
   return (
@@ -37,13 +38,7 @@ export function HeroSection() {
               </Badge>
             </div>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-[3.4rem] font-extrabold leading-[1.1] tracking-tight text-[var(--sb-navy)]">
-              Bridge Your{" "}
-              <span className="text-[var(--sb-blue)]">Skills Gap.</span>
-              <br />
-              Build Your{" "}
-              <span className="underline-accent">Future.</span>
-            </h1>
+            <HeroTypewriterHeading />
 
             <p className="max-w-lg text-lg leading-relaxed text-[var(--sb-secondary-text)]">
               Discover your career potential with AI-powered resume analysis, occupational skill mapping
