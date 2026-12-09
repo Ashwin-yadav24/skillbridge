@@ -116,16 +116,16 @@
   --sb-secondary-text: #64748B;
 }
 
-/* ── MultiversX-Inspired Dark Theme: Deep Obsidian (#141A21) + Slate (#1C252E / #28323D) + Electric Mint-Cyan (#23F7DD) ── */
+/* ── MultiversX-Inspired Dark Theme: Charcoal Black (#171717) Background + Slate (#1C252E / #28323D) + Electric Mint-Cyan (#23F7DD) ── */
 .dark {
-  --background: #141A21;
+  --background: #171717;
   --foreground: #F9FAFB;
   --card: #1C252E;
   --card-foreground: #F9FAFB;
   --popover: #1C252E;
   --popover-foreground: #F9FAFB;
   --primary: #23F7DD;
-  --primary-foreground: #141A21;
+  --primary-foreground: #171717;
   --secondary: #28323D;
   --secondary-foreground: #F9FAFB;
   --muted: #28323D;
@@ -158,7 +158,7 @@
   --sb-green: #23F7DD;
   --sb-purple: #A78BFA;
   --sb-red: #F87171;
-  --sb-cream: #141A21;
+  --sb-cream: #171717;
   --sb-card: #1C252E;
   --sb-secondary-text: #919EAB;
 }
@@ -201,7 +201,7 @@
 
 .dark .bg-\[var\(--sb-blue\)\].text-white,
 .dark .bg-\[var\(--sb-blue\)\] .text-white {
-  color: #141A21 !important;
+  color: #171717 !important;
 }
 
 .dark .hover\:bg-gray-50:hover,
