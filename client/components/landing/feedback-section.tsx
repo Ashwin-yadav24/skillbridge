@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useAuth, useUser } from "@clerk/nextjs";
 import { CheckCircle2, Loader2, MessageSquareHeart, Send, Star, AlertCircle } from "lucide-react";
 import { feedbackApi, type FeedbackCategory } from "@/services/api-client";
@@ -27,14 +27,16 @@ export function FeedbackSection() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const hasPrefilledRef = useRef(false);
 
   useEffect(() => {
-    if (user) {
-      if (!name && user.fullName) setName(user.fullName);
+    if (user && !hasPrefilledRef.current) {
+      hasPrefilledRef.current = true;
+      if (user.fullName) setName(user.fullName);
       const primaryEmail = user.emailAddresses?.[0]?.emailAddress;
-      if (!email && primaryEmail) setEmail(primaryEmail);
+      if (primaryEmail) setEmail(primaryEmail);
     }
-  }, [user, name, email]);
+  }, [user]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
