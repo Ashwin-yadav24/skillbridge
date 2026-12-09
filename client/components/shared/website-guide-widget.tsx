@@ -50,8 +50,12 @@ const WELCOME_MESSAGE =
 
 const SUGGESTED_QUESTIONS = [
   "What is SkillBridge AI?",
-  "How do I upload my resume?",
+  "Is SkillBridge AI affiliated with PMKVY?",
   "How does skill gap analysis work?",
+  "Is my resume data secure?",
+  "Can I use SkillBridge AI for free?",
+  "What file formats are supported for resume upload?",
+  "How do I upload my resume?",
   "How can I explore PMKVY opportunities?",
   "How do I find recommended courses?",
   "How do I track my progress?",

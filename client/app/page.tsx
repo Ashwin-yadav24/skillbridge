@@ -8,7 +8,6 @@ import { HowItWorks } from "@/components/landing/how-it-works";
 import { FeaturesSection } from "@/components/landing/features-section";
 import { AiSection } from "@/components/landing/ai-section";
 import { PmkvySection } from "@/components/landing/pmkvy-section";
-import { FaqSection } from "@/components/landing/faq-section";
 import { FeedbackSection } from "@/components/landing/feedback-section";
 
 export default function HomePage() {
@@ -22,7 +21,6 @@ export default function HomePage() {
         <FeaturesSection />
         <AiSection />
         <PmkvySection />
-        <FaqSection />
         <FeedbackSection />
       </main>
       <Footer />

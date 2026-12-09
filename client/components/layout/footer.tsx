@@ -64,7 +64,6 @@ const FOOTER_COLUMNS: Array<{ heading: string; links: FooterLink[] }> = [
         href: "https://nsdcindia.org/",
         external: true,
       },
-      { label: "FAQs & Guide", href: "/#faq" },
       { label: "Send Feedback", href: "/#feedback" },
       { label: "Account Settings", href: "/profile" },
     ],
@@ -223,15 +222,15 @@ export function Footer() {
           </div>
 
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500 dark:text-zinc-500">
-            <Link href="/#faq" className="hover:text-[#1E293B] dark:hover:text-zinc-300 transition-colors">
+            <Link href="/profile" className="hover:text-[#1E293B] dark:hover:text-zinc-300 transition-colors">
               Privacy Policy
             </Link>
             <span>&middot;</span>
-            <Link href="/#faq" className="hover:text-[#1E293B] dark:hover:text-zinc-300 transition-colors">
+            <Link href="/#feedback" className="hover:text-[#1E293B] dark:hover:text-zinc-300 transition-colors">
               Terms &amp; Conditions
             </Link>
             <span>&middot;</span>
-            <Link href="/#faq" className="hover:text-[#1E293B] dark:hover:text-zinc-300 transition-colors">
+            <Link href="/resume" className="hover:text-[#1E293B] dark:hover:text-zinc-300 transition-colors">
               Data Protection
             </Link>
             <span>&middot;</span>
