@@ -60,9 +60,9 @@ function StatCard3D({ value, label, color }: StatCardProps) {
 export function StatsSection() {
   return (
     <section className="bg-[var(--sb-navy)]">
-      <div className="max-w-7xl mx-auto px-6 py-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
         <p className="label-tech text-center text-[var(--sb-orange)] mb-8">Platform at a Glance</p>
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+        <div className="grid grid-cols-1 min-[420px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
           {landingStats.map((s) => (
             <StatCard3D key={s.label} value={s.value} label={s.label} color={s.color} />
           ))}

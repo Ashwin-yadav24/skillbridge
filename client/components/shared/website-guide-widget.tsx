@@ -470,13 +470,15 @@ export function WebsiteGuideWidget() {
   );
 
   // Offset slightly higher on /assistant so it never covers the page's Send button
-  const buttonBottomClass = pathname.startsWith("/assistant") ? "bottom-20" : "bottom-5";
+  const buttonBottomClass = pathname.startsWith("/assistant")
+    ? "bottom-20 right-3 sm:right-5"
+    : "bottom-3 right-3 sm:bottom-5 sm:right-5";
 
   return (
     <>
       {/* Floating Launcher Button */}
       {!isOpen && (
-        <div className={`fixed right-5 ${buttonBottomClass} z-50 group`}>
+        <div className={`fixed ${buttonBottomClass} z-50 group`}>
           <button
             type="button"
             onClick={handleOpen}
@@ -506,10 +508,10 @@ export function WebsiteGuideWidget() {
         <div
           role="dialog"
           aria-label="SkillBridge Assistant"
-          className={`fixed bottom-4 right-4 z-50 flex flex-col overflow-hidden rounded-2xl border-2 border-[var(--sb-navy)] bg-white shadow-navy transition-all duration-200 ${
+          className={`fixed bottom-3 right-3 left-3 sm:left-auto sm:bottom-4 sm:right-4 z-50 flex flex-col overflow-hidden rounded-2xl border-2 border-[var(--sb-navy)] bg-white shadow-navy transition-all duration-200 ${
             isMinimized
-              ? "h-14 w-72 sm:w-80"
-              : "h-[min(600px,calc(100vh-2rem))] w-[min(400px,calc(100vw-2rem))]"
+              ? "h-14 w-auto sm:w-80"
+              : "h-[min(600px,calc(100dvh-1.5rem))] w-auto sm:w-[400px]"
           }`}
         >
           {/* Panel Header */}

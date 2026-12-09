@@ -129,9 +129,9 @@ const SOCIAL_LINKS: Array<{
 export function Footer() {
   return (
     <footer className="relative overflow-hidden border-t-2 border-[#1E293B] bg-[#F8F5EC] text-[#1E293B] dark:border-white/10 dark:bg-[#0B0D12] dark:text-zinc-200">
-      <div className="relative z-10 max-w-7xl mx-auto px-6 pt-16 pb-10">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pt-12 sm:pt-16 pb-8 sm:pb-10">
         {/* Top 5-column layout */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-10">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-x-6 gap-y-8 sm:gap-10">
           {FOOTER_COLUMNS.map((col) => (
             <div key={col.heading}>
               <p className="text-xs font-semibold tracking-wide text-slate-500 dark:text-zinc-400 mb-4">
@@ -165,24 +165,26 @@ export function Footer() {
           ))}
 
           {/* Right column: App Badges + Copyright */}
-          <div className="col-span-2 sm:col-span-1 flex flex-col gap-3">
-            <div className="inline-flex items-center gap-3 rounded-xl border border-[#1E293B]/20 bg-white px-4 py-2.5 shadow-sm dark:border-white/15 dark:bg-white/[0.04] dark:shadow-none">
-              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-emerald-400 via-sky-400 to-amber-400 text-[#0B0D12]">
-                <Play className="h-4 w-4 fill-current" />
+          <div className="col-span-2 sm:col-span-2 lg:col-span-1 flex flex-col gap-3">
+            <div className="grid grid-cols-1 min-[420px]:grid-cols-2 lg:flex lg:flex-col gap-3">
+              <div className="inline-flex items-center gap-3 rounded-xl border border-[#1E293B]/20 bg-white px-4 py-2.5 shadow-sm dark:border-white/15 dark:bg-white/[0.04] dark:shadow-none">
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-emerald-400 via-sky-400 to-amber-400 text-[#0B0D12]">
+                  <Play className="h-4 w-4 fill-current" />
+                </div>
+                <div className="leading-tight min-w-0">
+                  <p className="text-[10px] text-slate-500 dark:text-zinc-400">Coming soon on</p>
+                  <p className="text-sm font-bold text-[#1E293B] dark:text-white truncate">Google Play</p>
+                </div>
               </div>
-              <div className="leading-tight">
-                <p className="text-[10px] text-slate-500 dark:text-zinc-400">Coming soon on</p>
-                <p className="text-sm font-bold text-[#1E293B] dark:text-white">Google Play</p>
-              </div>
-            </div>
 
-            <div className="inline-flex items-center gap-3 rounded-xl border border-[#1E293B]/20 bg-white px-4 py-2.5 shadow-sm dark:border-white/15 dark:bg-white/[0.04] dark:shadow-none">
-              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#1E293B] text-white dark:bg-white dark:text-[#0B0D12]">
-                <Smartphone className="h-4 w-4" />
-              </div>
-              <div className="leading-tight">
-                <p className="text-[10px] text-slate-500 dark:text-zinc-400">Coming soon on</p>
-                <p className="text-sm font-bold text-[#1E293B] dark:text-white">App Store</p>
+              <div className="inline-flex items-center gap-3 rounded-xl border border-[#1E293B]/20 bg-white px-4 py-2.5 shadow-sm dark:border-white/15 dark:bg-white/[0.04] dark:shadow-none">
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#1E293B] text-white dark:bg-white dark:text-[#0B0D12]">
+                  <Smartphone className="h-4 w-4" />
+                </div>
+                <div className="leading-tight min-w-0">
+                  <p className="text-[10px] text-slate-500 dark:text-zinc-400">Coming soon on</p>
+                  <p className="text-sm font-bold text-[#1E293B] dark:text-white truncate">App Store</p>
+                </div>
               </div>
             </div>
 
@@ -244,7 +246,7 @@ export function Footer() {
         aria-hidden="true"
         className="pointer-events-none select-none overflow-hidden px-4 pt-2"
       >
-        <p className="text-center font-extrabold tracking-tight leading-[0.78] text-[clamp(3.2rem,13.5vw,11.5rem)] text-[#1E293B]/[0.05] dark:text-white/[0.04] whitespace-nowrap">
+        <p className="text-center font-extrabold tracking-tight leading-[0.78] text-[clamp(2.25rem,13vw,11.5rem)] text-[#1E293B]/[0.05] dark:text-white/[0.04] whitespace-nowrap">
           SkillBridge AI
         </p>
       </div>
