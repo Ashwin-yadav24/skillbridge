@@ -1,7 +1,7 @@
 "use client";
 
-import { useSignUp } from "@clerk/nextjs";
-import { useState } from "react";
+import { useAuth, useSignUp } from "@clerk/nextjs";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -28,8 +28,15 @@ const BENEFITS = [
 type Step = "form" | "verify";
 
 export default function SignUpPage() {
+  const { isLoaded, isSignedIn } = useAuth();
   const { signUp } = useSignUp();
   const router = useRouter();
+
+  useEffect(() => {
+    if (isLoaded && isSignedIn) {
+      router.replace("/");
+    }
+  }, [isLoaded, isSignedIn, router]);
 
   const [step, setStep] = useState<Step>("form");
   const [form, setForm] = useState({ name: "", email: "", password: "", confirm: "" });
