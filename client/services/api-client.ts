@@ -1482,3 +1482,41 @@ export const adminOpportunitiesApi = {
       { method: "DELETE" }
     ),
 };
+
+// ── Website Guide Assistant (Floating Chatbot + Voice Assistant) ───────────
+
+export interface ApiWebsiteGuideStatus {
+  ready: boolean;
+  aiConfigured: boolean;
+  knowledgeBasePages: number;
+}
+
+export interface ApiWebsiteGuideResponse {
+  answer: string;
+  suggestedActions: Array<{ label: string; route: string }>;
+  relatedPages: Array<{ title: string; route: string }>;
+  mode: "gemini" | "fallback";
+  conversationId: string;
+}
+
+export const websiteAssistantApi = {
+  status: () =>
+    request<{ success: boolean; data: ApiWebsiteGuideStatus }>(
+      "/api/website-assistant/status",
+      null
+    ),
+  chat: (
+    payload: {
+      message: string;
+      currentPage: string;
+      conversationId?: string;
+      history?: Array<{ role: "user" | "assistant"; content: string }>;
+    },
+    token?: string | null
+  ) =>
+    request<{ success: boolean; data: ApiWebsiteGuideResponse }>(
+      "/api/website-assistant/chat",
+      token ?? null,
+      { method: "POST", body: payload }
+    ),
+};

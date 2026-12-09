@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, Space_Mono } from "next/font/google";
 import { ClerkProvider } from "@clerk/nextjs";
 import { ThemeProvider } from "@/components/shared/theme-provider";
+import { WebsiteGuideWidget } from "@/components/shared/website-guide-widget";
 import "./globals.css";
 
 const plusJakarta = Plus_Jakarta_Sans({
@@ -54,7 +55,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           />
         </head>
         <body className="min-h-full flex flex-col">
-          <ThemeProvider>{children}</ThemeProvider>
+          <ThemeProvider>
+            {children}
+            <WebsiteGuideWidget />
+          </ThemeProvider>
         </body>
       </html>
     </ClerkProvider>
