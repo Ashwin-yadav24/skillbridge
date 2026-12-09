@@ -1,4 +1,6 @@
+import { Suspense } from "react";
 import { Navbar } from "@/components/layout/navbar";
+import { WelcomeTourModal } from "@/components/shared/welcome-tour-modal";
 import { Footer } from "@/components/layout/footer";
 import { HeroSection } from "@/components/layout/hero-section";
 import { StatsSection } from "@/components/landing/stats-section";
@@ -22,6 +24,9 @@ export default function HomePage() {
         <FaqSection />
       </main>
       <Footer />
+      <Suspense fallback={null}>
+        <WelcomeTourModal />
+      </Suspense>
     </div>
   );
 }

@@ -18,7 +18,7 @@ export default function SSOCallbackPage() {
         signInUrl="/sign-in"
         signUpUrl="/sign-up"
         signInFallbackRedirectUrl="/"
-        signUpFallbackRedirectUrl="/"
+        signUpFallbackRedirectUrl="/?welcome=1"
         continueSignUpUrl="/sign-up"
       />
     </div>
