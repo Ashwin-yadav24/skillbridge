@@ -13,4 +13,5 @@ export const env = {
   // CLERK_SECRET_KEY must be set in .env (never committed)
   CLERK_SECRET_KEY: process.env.CLERK_SECRET_KEY || "",
   GEMINI_API_KEY: process.env.GEMINI_API_KEY || "",
+  ARCJET_KEY: process.env.ARCJET_KEY || "",
 } as const;

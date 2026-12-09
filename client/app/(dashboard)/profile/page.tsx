@@ -58,7 +58,6 @@ export default function ProfilePage() {
     }
   }, [getToken]);
 
-  // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => { fetchProfile(); }, [fetchProfile]);
 
   // ── Save changes ──────────────────────────────────────────────────────

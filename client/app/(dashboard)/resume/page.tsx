@@ -129,7 +129,6 @@ export default function ResumePage() {
   }, [getToken, selected]);
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     fetchResumes();
   }, [fetchResumes]);
 

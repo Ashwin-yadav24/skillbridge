@@ -20,7 +20,6 @@ import { PageHeader } from "@/components/shared/page-header";
 import { StatusBadge } from "@/components/shared/status-badge";
 import {
   assistantApi,
-  type ApiChatConversation,
   type ApiChatMessage,
 } from "@/services/api-client";
 
