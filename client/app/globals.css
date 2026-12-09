@@ -193,6 +193,17 @@
   border-color: #2E2E36 !important;
 }
 
+.dark .bg-\[var\(--sb-navy\)\] {
+  background-color: #121216 !important;
+  color: #FAFAFA !important;
+  border-color: #27272A !important;
+}
+
+.dark .hover\:bg-gray-50:hover,
+.dark .hover\:bg-gray-100:hover {
+  background-color: #1F1F27 !important;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
